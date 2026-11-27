@@ -270,6 +270,21 @@
       align-items: center;
     }
 
+    /* Vertical stack for Opening Screen buttons */
+    .hero-controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      max-width: 340px;
+      width: 100%;
+    }
+
+    .hero-controls-stack button {
+      width: 100%;
+      text-align: center;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #d97706, #f59e0b);
       color: #090b12;
@@ -668,6 +683,9 @@
         font-size: 0.9rem;
         padding: 8px 10px;
       }
+      .hero-controls-stack {
+        max-width: 100%;
+      }
       .controls-row button {
         flex: 1 1 auto;
         font-size: 0.84rem;
@@ -778,7 +796,7 @@
         </svg>
       </div>
 
-      <div class="controls-row">
+      <div class="hero-controls-stack">
         <button class="btn-secondary" onclick="pourLiquidWaxHero()">🫗 יציקת שעווה נוזלית לכלי</button>
         <button class="btn-secondary" onclick="observeAfter5HoursHero()">⏳ תצפית בכלי אחרי 5 שעות</button>
         <button class="btn-primary" onclick="startInvestigation()">מתחילים בחקירה ←</button>
@@ -1107,7 +1125,7 @@
               <path d="M88 -72 L74 -86 M88 -72 L86 -92 M88 -72 L100 -88" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round" />
             </g>
 
-            <!-- גוף וראש (ממורכזים סביב 0,0 כדי שההגדלה תתקרב יפה לקדמת המסך) -->
+            <!-- גוף וראש -->
             <path d="M-50 59 Q-57 -53 0 -79 Q57 -53 50 59 Q25 45 0 61 Q-25 45 -50 59 Z" fill="#1e1730" stroke="#7c62b3" stroke-width="2.2" />
             <path d="M-37 -67 L-57 -111 L-19 -77 Z" fill="#1e1730" stroke="#7c62b3" stroke-width="1.6" />
             <path d="M37 -67 L59 -111 L19 -77 Z" fill="#1e1730" stroke="#7c62b3" stroke-width="1.6" />
