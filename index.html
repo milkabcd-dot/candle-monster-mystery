@@ -201,23 +201,6 @@
       font-size: 0.96rem;
     }
 
-    .paraffin-info-card {
-      margin-top: 12px;
-      background: rgba(147, 197, 253, 0.1);
-      border: 1px solid rgba(147, 197, 253, 0.32);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-    }
-
-    .paraffin-info-title {
-      font-weight: 800;
-      color: var(--accent-sky);
-      margin-bottom: 4px;
-      font-size: 0.95rem;
-    }
-
     h2.station-title {
       font-size: clamp(1.25rem, 3.2vw, 1.9rem);
       font-weight: 800;
@@ -861,18 +844,12 @@
         <h1 class="hero-title">תעלומת מפלצת הנרות</h1>
         <p class="hero-question">האם מפלצת הנרות אכלה חלק מהשעווה?</p>
         <p class="hero-subtitle">
-          יצקו שעוות פרפין נוזלית לתוך כלי זכוכית מלבני שקוף. אחרי כמה שעות, לאחר שהתקררה והתמצקה, נדמה שחלק ממנה חסר – ובמרכז נוצר שקע. נצא לחקור מה באמת קרה.
+          יצקו שעווה נוזלית לתוך כלי זכוכית מלבני שקוף. אחרי כמה שעות, לאחר שהתקררה והתמצקה, נדמה שחלק ממנה חסר – ובמרכז נוצר שקע. נצא לחקור מה באמת קרה.
         </p>
-        <div class="paraffin-info-card">
-          <div class="paraffin-info-title">מה זה פרפין ואיך זה קשור לנרות?</div>
-          <p>
-            <strong>פרפין</strong> הוא תערובת של פחמימנים שמופקת בעיקר מתזקיקי נפט. בטמפרטורת החדר הפרפין הוא מוצק <strong>לבן</strong> (או חצי שקוף), רך למגע ואינו מתמוסס במים. כשמחממים אותו הוא הופך לנוזל שקוף או בהיר, וכשהוא מתקרר הוא חוזר למצב מוצק. בזכות תכונותיו – בעירה נקייה יחסית, זמינות ויכולת להתעצב בקלות – פרפין הוא אחד החומרים הנפוצים ביותר לייצור נרות.
-          </p>
-        </div>
       </div>
 
       <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 310" role="img" aria-label="סצנת לילה שקטה עם כלי זכוכית מלבני שקוף ובו שעוות פרפין לבנה שהתמצקה ונוצר בה שקע במרכז">
+        <svg class="scene-svg" viewBox="0 0 720 310" role="img" aria-label="סצנת לילה שקטה עם כלי זכוכית מלבני שקוף ובו שעווה שהתמצקה ונוצר בה שקע במרכז">
           <defs>
             <radialGradient id="nightCalmGlow" cx="50%" cy="45%" r="58%">
               <stop offset="0%" stop-color="#362f59" stop-opacity="0.65" />
@@ -889,25 +866,23 @@
           <rect x="0" y="0" width="720" height="310" fill="url(#nightCalmGlow)" />
           <ellipse cx="360" cy="272" rx="210" ry="18" fill="rgba(8,11,22,0.55)" />
 
-          <!-- כלי זכוכית מלבני שקוף עם פרפין לבן לאחר התמצקות ושקע קעור במרכז -->
+          <!-- כלי זכוכית מלבני שקוף עם שעווה לאחר התמצקות ושקע קעור במרכז -->
           <rect x="235" y="128" width="250" height="132" rx="12" fill="url(#glassCalmTint)" stroke="rgba(186,230,253,0.62)" stroke-width="2.2" />
           <line x1="240" y1="152" x2="480" y2="152" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.8" />
-          <text x="360" y="144" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0.9">מפלס הפרפין הנוזלי בתחילת הניסוי</text>
+          <text x="360" y="144" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0.9">מפלס השעווה הנוזלית בתחילת הניסוי</text>
 
-          <path d="M240 162 L318 162 Q360 184 402 162 L480 162 L480 255 L240 255 Z" fill="#f8fafc" />
-          <path d="M318 162 Q360 184 402 162 Q360 172 318 162 Z" fill="#cbd5e1" opacity="0.85" />
-          <line x1="248" y1="138" x2="248" y2="248" stroke="rgba(255,255,255,0.45)" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M240 162 L318 162 Q360 184 402 162 L480 162 L480 255 L240 255 Z" fill="#f59e0b" />
+          <path d="M318 162 Q360 184 402 162 Q360 172 318 162 Z" fill="#92400e" opacity="0.45" />
+          <line x1="248" y1="138" x2="248" y2="248" stroke="rgba(255,255,255,0.35)" stroke-width="2.6" stroke-linecap="round" />
 
           <text x="360" y="34" text-anchor="middle" fill="#fcd34d" font-size="15.5" font-weight="bold">
-            יצקו שעוות פרפין לבנה נוזלית – ואחרי שהתקררה והתמצקה נדמה שחלק ממנה חסר
+            יצקו שעווה נוזלית – ואחרי שהתקררה והתמצקה נדמה שחלק ממנה חסר
           </text>
         </svg>
       </div>
 
       <div class="hero-controls-stack">
         <button type="button" class="btn-primary" onclick="startInvestigation()">מתחילים בחקירה ←</button>
-        <button type="button" class="btn-secondary" onclick="goToScreen(1)">צפייה בניסוי (תחנה 1)</button>
-        <button type="button" class="btn-secondary" onclick="goToScreen(2)">פגישה עם החשודה (תחנה 2)</button>
       </div>
 
       <div class="credit-line">מילכה ברקו גרש</div>
@@ -917,23 +892,23 @@
     <section id="screen-1" class="screen">
       <div class="screen-header">
         <span class="station-tag">תחנה 1 מתוך 5 • תצפית והשערה</span>
-        <h2 class="station-title">מה קרה לפרפין אחרי שהתקרר והתמצק?</h2>
+        <h2 class="station-title">מה קרה לשעווה אחרי שהתקררה והתמצקה?</h2>
       </div>
 
       <div class="narration-box">
         <span class="narration-label">תיעוד התצפית</span>
-        יצקנו שעוות פרפין נוזלית (שמסתה ההתחלתית <strong>120.0 גרם</strong>) לתוך כלי הזכוכית המלבני. אחרי כמה שעות, כשהיא התקררה והתמצקה למוצק לבן, נוצר שקע במרכז ונדמה שחלק ממנה חסר.
+        יצקנו שעוות פרפין נוזלית (שמסתה ההתחלתית <strong>120.0 גרם</strong>) לתוך כלי הזכוכית המלבני. אחרי כמה שעות, כשהיא התקררה והתמצקה, נוצר שקע במרכז ונדמה שחלק מהשעווה חסר.
       </div>
 
       <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="אנימציה של יציקת פרפין לכלי מלבני שקוף ותצפית לאחר התקררות והתמצקות">
+        <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="אנימציה של יציקת שעווה לכלי מלבני שקוף ותצפית לאחר התקררות והתמצקות">
           <rect x="0" y="0" width="720" height="320" fill="#151b30" />
           <ellipse cx="360" cy="285" rx="205" ry="20" fill="rgba(8,11,22,0.55)" />
 
           <!-- כלי מזיגה מלבני שקוף -->
           <g id="pour-pitcher">
             <rect x="135" y="54" width="68" height="54" rx="8" transform="rotate(24 169 81)" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2" />
-            <path d="M202 82 Q292 108 355 186" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round" id="pour-stream" opacity="0" />
+            <path d="M202 82 Q292 108 355 186" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" id="pour-stream" opacity="0" />
           </g>
 
           <!-- כלי זכוכית מלבני שקוף ואחיד -->
@@ -943,21 +918,21 @@
           <line id="s1-orig-line" x1="240" y1="168" x2="480" y2="168" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0" />
           <text id="s1-orig-label" x="360" y="160" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0">מפלס נוזלי התחלתי</text>
 
-          <!-- פרפין לבן בתוך הכלי המלבני -->
-          <path id="s1-wax-surface" d="M240 168 L480 168 L480 267 L240 267 Z" fill="#f8fafc" />
-          <path id="s1-hollow-shade" d="" fill="#cbd5e1" opacity="0.85" />
+          <!-- שעווה בתוך הכלי המלבני (צבע אחיד #f59e0b, שקע קעור קטן יחסית) -->
+          <path id="s1-wax-surface" d="M240 168 L480 168 L480 267 L240 267 Z" fill="#f59e0b" />
+          <path id="s1-hollow-shade" d="" fill="#92400e" opacity="0.45" />
 
           <!-- הברקת זכוכית קדמית -->
-          <line x1="248" y1="152" x2="248" y2="262" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" />
+          <line x1="248" y1="152" x2="248" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
 
           <text id="s1-phase-text" x="360" y="34" text-anchor="middle" fill="#fcd34d" font-size="16" font-weight="bold">
-            שלב 1: יציקת פרפין נוזלי לכלי
+            שלב 1: יציקת שעוות פרפין נוזלית לכלי
           </text>
         </svg>
       </div>
 
       <div class="controls-row">
-        <button type="button" class="btn-secondary" onclick="replayStation1Pour()">🫗 יציקת פרפין נוזלי לכלי</button>
+        <button type="button" class="btn-secondary" onclick="replayStation1Pour()">🫗 יציקת שעווה נוזלית לכלי</button>
         <button type="button" class="btn-secondary" onclick="showStation1AfterCooling()">⏳ תצפית לאחר התקררות והתמצקות</button>
       </div>
 
@@ -971,7 +946,7 @@
             ב. מפלצת הנרות אכלה חלק מהשעווה
           </button>
           <button type="button" class="hyp-btn" data-hyp="particles" onclick="selectHypothesis(this)">
-            ג. המרחק או הסידור של החלקיקים השתנה כשהפרפין התקרר
+            ג. המרחק או הסידור של החלקיקים השתנה כשהשעווה התקררה
           </button>
         </div>
         <div id="hyp-feedback" class="hyp-feedback" role="status" aria-live="polite"></div>
@@ -1009,11 +984,11 @@
           <rect x="0" y="0" width="720" height="325" fill="url(#s2Spot)" />
           <ellipse cx="360" cy="286" rx="220" ry="20" fill="rgba(8,11,22,0.58)" />
 
-          <!-- כלי זכוכית מלבני שקוף ואחיד ובו פרפין לבן עם שקע קעור קטן -->
+          <!-- כלי זכוכית מלבני שקוף ואחיד ובו שעווה עם שקע קעור קטן -->
           <rect x="190" y="155" width="235" height="120" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-          <path d="M195 178 L268 178 Q307.5 196 347 178 L420 178 L420 270 L195 270 Z" fill="#f8fafc" />
-          <path d="M268 178 Q307.5 196 347 178 Q307.5 186 268 178 Z" fill="#cbd5e1" opacity="0.85" />
-          <line x1="202" y1="164" x2="202" y2="262" stroke="rgba(255,255,255,0.48)" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M195 178 L268 178 Q307.5 196 347 178 L420 178 L420 270 L195 270 Z" fill="#f59e0b" />
+          <path d="M268 178 Q307.5 196 347 178 Q307.5 186 268 178 Z" fill="#92400e" opacity="0.45" />
+          <line x1="202" y1="164" x2="202" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round" />
 
           <!-- דמות המפלצת בתנועה מסתורית עם ידיים מונפשות -->
           <g id="s2-monster-group" class="anim-stalk">
@@ -1070,15 +1045,15 @@
 
       <div class="nav-footer">
         <button type="button" class="btn-secondary" onclick="goToScreen(1)">חזרה לתחנה 1</button>
-        <button type="button" class="btn-primary" onclick="goToScreen(3)">המשך לתחנה 3: פרפין נוזלי ←</button>
+        <button type="button" class="btn-primary" onclick="goToScreen(3)">המשך לתחנה 3: שעווה נוזלית ←</button>
       </div>
     </section>
 
-    <!-- תחנה 3 – דגם המחשה: פרפין במצב נוזלי -->
+    <!-- תחנה 3 – דגם המחשה: שעווה במצב נוזלי -->
     <section id="screen-3" class="screen">
       <div class="screen-header">
         <span class="station-tag">תחנה 3 מתוך 5 • דגם המחשה חלקיקי</span>
-        <h2 class="station-title">דגם המחשה: פרפין במצב נוזלי</h2>
+        <h2 class="station-title">דגם המחשה: שעווה במצב נוזלי</h2>
       </div>
 
       <div class="narration-box">
@@ -1088,19 +1063,19 @@
 
       <div class="sim-grid">
         <div class="sim-panel">
-          <div class="sim-panel-title">כלי זכוכית מלבני שקוף ובו פרפין נוזלי</div>
-          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="כלי זכוכית מלבני שקוף ובו פרפין נוזלי">
+          <div class="sim-panel-title">כלי זכוכית מלבני שקוף ובו שעווה נוזלית</div>
+          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="כלי זכוכית מלבני שקוף ובו שעווה נוזלית">
             <rect x="45" y="42" width="190" height="145" rx="12" fill="rgba(186, 230, 253, 0.1)" stroke="#bae6fd" stroke-width="2.5" />
-            <rect x="49" y="92" width="182" height="91" rx="8" fill="#f8fafc" />
-            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" />
-            <text x="140" y="144" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">פרפין נוזלי</text>
+            <rect x="49" y="92" width="182" height="91" rx="8" fill="#f59e0b" />
+            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
+            <text x="140" y="144" text-anchor="middle" fill="#271302" font-size="14.5" font-weight="bold">שעוות פרפין נוזלית</text>
           </svg>
         </div>
 
         <div class="sim-panel">
-          <div class="sim-panel-title">חלקיקי הפרפין – מצב נוזלי</div>
+          <div class="sim-panel-title">חלקיקי שעוות הפרפין – מצב נוזלי</div>
           <span class="model-disclaimer">הערה: זהו דגם המחשה בלבד</span>
-          <canvas id="liquidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי פרפין נוזלי"></canvas>
+          <canvas id="liquidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי שעווה נוזלית"></canvas>
         </div>
       </div>
 
@@ -1114,7 +1089,7 @@
 
       <div class="checkpoint-card">
         <div class="checkpoint-title">אתגר קצר במודל החלקיקים (נוזל):</div>
-        <p class="scale-desc">איך מתנהגים החלקיקים בפרפין הנוזלי לעומת מוצק מסודר?</p>
+        <p class="scale-desc">איך מתנהגים החלקיקים בשעווה הנוזלית לעומת מוצק מסודר?</p>
         <div class="controls-row controls-row--flush">
           <button type="button" class="mini-choice" data-liq-q="slide" onclick="answerLiquidChallenge(this)">
             קרובים ומחליקים זה לצד זה בלי סריג קבוע
@@ -1136,36 +1111,36 @@
       </div>
     </section>
 
-    <!-- תחנה 4 – דגם המחשה: פרפין במצב מוצק ובדיקה במאזניים -->
+    <!-- תחנה 4 – דגם המחשה: שעווה במצב מוצק ובדיקה במאזניים -->
     <section id="screen-4" class="screen">
       <div class="screen-header">
         <span class="station-tag">תחנה 4 מתוך 5 • התקררות, מצב צבירה ומאזניים</span>
-        <h2 class="station-title">דגם המחשה: פרפין מוצק (לבן) ובדיקה במאזניים</h2>
+        <h2 class="station-title">דגם המחשה: שעווה במצב מוצק ובדיקה במאזניים</h2>
       </div>
 
       <div class="narration-box">
         <span class="narration-label">מה קורה כששעוות הפרפין מתקררת ומתמצקת?</span>
-        כאשר הפרפין מתקרר ומתמצק למוצק לבן, אותם חלקיקים בדיוק מתקרבים זה לזה, מסתדרים במבנה צפוף ומאורגן יותר, ורוטטים סביב מקומם.
+        כאשר שעוות הפרפין מתקררת ומתמצקת, אותם חלקיקים בדיוק מתקרבים זה לזה, מסתדרים במבנה צפוף ומאורגן יותר, ורוטטים סביב מקומם.
       </div>
 
       <div class="sim-grid">
         <div class="sim-panel">
-          <div class="sim-panel-title">פרפין מוצק לבן בכלי זכוכית מלבני שקוף</div>
-          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="פרפין מוצק לבן בכלי זכוכית מלבני שקוף">
+          <div class="sim-panel-title">שעוות פרפין מוצקה בכלי זכוכית מלבני שקוף</div>
+          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="שעוות פרפין מוצקה בכלי זכוכית מלבני שקוף">
             <rect x="45" y="42" width="190" height="145" rx="12" fill="rgba(186, 230, 253, 0.1)" stroke="#bae6fd" stroke-width="2.5" />
             <line x1="50" y1="92" x2="230" y2="92" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.85" />
             <text x="140" y="84" text-anchor="middle" fill="#fef08a" font-size="11">מפלס נוזלי קודם</text>
-            <path d="M49 102 L106 102 Q140 116 174 102 L231 102 L231 183 L49 183 Z" fill="#f8fafc" />
-            <path d="M106 102 Q140 116 174 102 Q140 108 106 102 Z" fill="#cbd5e1" opacity="0.85" />
-            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" />
-            <text x="140" y="152" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">פרפין מוצק</text>
+            <path d="M49 102 L106 102 Q140 116 174 102 L231 102 L231 183 L49 183 Z" fill="#f59e0b" />
+            <path d="M106 102 Q140 116 174 102 Q140 108 106 102 Z" fill="#92400e" opacity="0.45" />
+            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
+            <text x="140" y="152" text-anchor="middle" fill="#271302" font-size="14.5" font-weight="bold">שעוות פרפין מוצקה</text>
           </svg>
         </div>
 
         <div class="sim-panel">
-          <div class="sim-panel-title">חלקיקי הפרפין – רטט במקום</div>
+          <div class="sim-panel-title">חלקיקי שעוות הפרפין – רטט במקום</div>
           <span class="model-disclaimer">הערה: זהו דגם המחשה בלבד</span>
-          <canvas id="solidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי פרפין מוצק הרוטטים במקום"></canvas>
+          <canvas id="solidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי שעווה מוצקה הרוטטים במקום"></canvas>
         </div>
       </div>
 
@@ -1178,7 +1153,7 @@
       <div class="scale-box">
         <div class="scale-header">⚖️ ניבוי ובדיקה במאזניים: מה תהיה המסה אחרי ההתמצקות?</div>
         <p class="scale-desc">
-          תחילה נבאו מה יראו המאזניים כשנניח עליהם את הכלי עם הפרפין המוצק, ואז לחצו על כפתור השקילה:
+          תחילה נבאו מה יראו המאזניים כשנניח עליהם את הכלי עם השעווה המוצקה, ואז לחצו על כפתור השקילה:
         </p>
         <div class="controls-row controls-row--flush">
           <button type="button" class="mini-choice" data-pred="less" onclick="predictMass(this)">פחות מ-120.0 גרם</button>
@@ -1191,26 +1166,26 @@
           <div>
             <div class="controls-row controls-row--flush">
               <button type="button" id="weighLiquidBtn" class="btn-secondary active-choice" onclick="weighWax('liquid')">
-                הנח כלי עם פרפין נוזלי
+                הנח כלי עם שעווה נוזלית
               </button>
               <button type="button" id="weighSolidBtn" class="btn-secondary" onclick="weighWax('solid')">
-                הנח כלי עם פרפין מוצק
+                הנח כלי עם שעווה מוצקה
               </button>
             </div>
             <div id="scale-result-text" class="scale-result">
-              מסת הכלי עם הפרפין הנוזלי: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).
+              מסת הכלי עם השעווה הנוזלית: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).
             </div>
             <div>
-              <span class="mass-badge">⚖️ מסת הפרפין אינה משתנה במעבר מנוזל למוצק!</span>
+              <span class="mass-badge">⚖️ מסת השעווה אינה משתנה במעבר מנוזל למוצק!</span>
             </div>
           </div>
 
           <div class="scale-center">
             <svg class="scale-svg" viewBox="0 0 280 185" role="img" aria-label="מאזניים דיגיטליים המציגים 120.0 גרם">
               <rect x="76" y="20" width="128" height="82" rx="10" fill="rgba(186,230,253,0.12)" stroke="#bae6fd" stroke-width="2.2" />
-              <path id="scale-wax-shape" d="M80 46 L200 46 L200 98 L80 98 Z" fill="#f8fafc" />
-              <path id="scale-wax-shade" d="" fill="#cbd5e1" opacity="0.85" />
-              <line x1="86" y1="28" x2="86" y2="94" stroke="rgba(255,255,255,0.48)" stroke-width="2.5" stroke-linecap="round" />
+              <path id="scale-wax-shape" d="M80 46 L200 46 L200 98 L80 98 Z" fill="#f59e0b" />
+              <path id="scale-wax-shade" d="" fill="#92400e" opacity="0.45" />
+              <line x1="86" y1="28" x2="86" y2="94" stroke="rgba(255,255,255,0.38)" stroke-width="2.5" stroke-linecap="round" />
 
               <rect x="64" y="103" width="152" height="8" rx="4" fill="#94a3b8" />
               <rect x="128" y="111" width="24" height="12" fill="#64748b" />
@@ -1254,7 +1229,7 @@
             המפלצת אכלה חלק מהשעווה ולכן המסה קטנה
           </button>
           <button type="button" class="mini-choice" data-conc="solidify" onclick="chooseConclusion(this)">
-            הפרפין התקרר והתמצק, חלקיקיו התקרבו והסתדרו, נוצר שקע במרכז והמסה נשארה 120.0 גרם
+            השעווה התקררה והתמצקה, חלקיקיה התקרבו והסתדרו, נוצר שקע במרכז והמסה נשארה 120.0 גרם
           </button>
         </div>
         <div id="conclusion-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
@@ -1265,12 +1240,12 @@
           <rect x="0" y="0" width="720" height="320" fill="#151b30" />
           <ellipse cx="360" cy="282" rx="220" ry="20" fill="rgba(8,11,22,0.55)" />
 
-          <!-- כלי זכוכית מלבני שקוף ואחיד ובו הפרפין הלבן השקוע קלות -->
+          <!-- כלי זכוכית מלבני שקוף ואחיד ובו הנר השקוע קלות -->
           <rect x="175" y="155" width="235" height="120" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-          <path d="M180 178 L253 178 Q292.5 196 332 178 L405 178 L405 270 L180 270 Z" fill="#f8fafc" />
-          <path d="M253 178 Q292.5 196 332 178 Q292.5 186 253 178 Z" fill="#cbd5e1" opacity="0.85" />
+          <path d="M180 178 L253 178 Q292.5 196 332 178 L405 178 L405 270 L180 270 Z" fill="#f59e0b" />
+          <path d="M253 178 Q292.5 196 332 178 Q292.5 186 253 178 Z" fill="#92400e" opacity="0.45" />
           <line x1="180" y1="168" x2="405" y2="168" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.75" />
-          <line x1="188" y1="164" x2="188" y2="262" stroke="rgba(255,255,255,0.48)" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="188" y1="164" x2="188" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round" />
 
           <!-- המפלצת מתקרבת, קורצת ובורחת לצד הימני -->
           <g id="s5-monster-group" transform="translate(495, 195) scale(1)">
@@ -1312,9 +1287,9 @@
       </div>
 
       <div class="ending-banner">
-        <div class="big-ending">התעלומה נפתרה – לא מפלצת, אלא התקררות והתמצקות של הפרפין!</div>
+        <div class="big-ending">התעלומה נפתרה – לא מפלצת, אלא התקררות והתמצקות של החומר!</div>
         <p class="ending-summary">
-          שעוות הפרפין נשארה בדיוק אותו חומר ומסתה נשמרה במלואה (120.0 גרם); כשהיא התקררה והתמצקה, חלקיקיה התקרבו והסתדרו בצפיפות רבה יותר, ולכן נוצר השקע.
+          השעווה נשארה בדיוק אותו חומר ומסתה נשמרה במלואה (120.0 גרם); כשהיא התקררה והתמצקה, חלקיקיה התקרבו והסתדרו בצפיפות רבה יותר, ולכן נוצר השקע.
         </p>
       </div>
 
@@ -1330,8 +1305,8 @@
   <script>
     const HYPOTHESIS_FEEDBACK = {
       evaporation: "השערה מעניינת! נבדוק בהמשך אם השעווה באמת התאדתה או שמשהו אחר קרה לחלקיקים שלה (ונשווה את המסה של 120.0 גרם).",
-      monster: "השערה דרמטית! המפלצת היא החשודה המרכזית, אבל לפני שמאשימים – נבדוק מה קורה לפרפין כשהוא מתקרר ומתמצק.",
-      particles: "כיוון חקירה מצוין! נמשיך לתחנות הבאות כדי לבדוק מה משתנה בפרפין כשהוא מתקרר ומתמצק."
+      monster: "השערה דרמטית! המפלצת היא החשודה המרכזית, אבל לפני שמאשימים – נבדוק מה קורה לחומר כשהוא מתקרר ומתמצק.",
+      particles: "כיוון חקירה מצוין! נמשיך לתחנות הבאות כדי לבדוק מה משתנה בחומר כשהוא מתקרר ומתמצק."
     };
 
     const evidenceChoices = { 1: null, 2: null };
@@ -1498,7 +1473,7 @@
       origLine.setAttribute("opacity", "0");
       origLabel.setAttribute("opacity", "0");
       shade.setAttribute("d", "");
-      label.textContent = "שלב 1: יציקת פרפין נוזלי (120.0 גרם) לכלי השקוף...";
+      label.textContent = "שלב 1: יציקת שעוות פרפין נוזלית (120.0 גרם) לכלי השקוף...";
 
       let fill = 0;
       s1Timer = setInterval(() => {
@@ -1509,7 +1484,7 @@
           clearInterval(s1Timer);
           s1Timer = null;
           stream.setAttribute("opacity", "0");
-          label.textContent = "הכלי מלא בפרפין נוזלי (120.0 גרם) – לחצו על \"תצפית לאחר התקררות והתמצקות\".";
+          label.textContent = "הכלי מלא בשעווה נוזלית (120.0 גרם) – לחצו על \"תצפית לאחר התקררות והתמצקות\".";
         }
       }, 45);
     }
@@ -1527,7 +1502,7 @@
       stream.setAttribute("opacity", "0");
       origLine.setAttribute("opacity", "0.85");
       origLabel.setAttribute("opacity", "0.95");
-      label.textContent = "לאחר שהתקרר והתמצק: נוצר שקע במרכז ונדמה שחלק מהפרפין חסר.";
+      label.textContent = "לאחר שהתקררה והתמצקה: נוצר שקע במרכז ונדמה שחלק מהשעווה חסר.";
 
       surface.setAttribute("d", "M240 176 L318 176 Q360 198 402 176 L480 176 L480 267 L240 267 Z");
       shade.setAttribute("d", "M318 176 Q360 198 402 176 Q360 186 318 176 Z");
@@ -1611,7 +1586,7 @@
       });
       const fb = document.getElementById("mass-prediction-fb");
       if (pred === "same") {
-        fb.textContent = "ניבוי מצוין! מכיוון שכל 48 החלקיקים נשארו בכלי ולא נוסף או נגרע פרפין, המסה נשארת 120.0 גרם. נסו ללחוץ על שקילת הפרפין המוצק.";
+        fb.textContent = "ניבוי מצוין! מכיוון שכל 48 החלקיקים נשארו בכלי ולא נוספה או נגרעה שעווה, המסה נשארת 120.0 גרם. נסו ללחוץ על שקילת השעווה המוצקה.";
       } else {
         fb.textContent = "נבדוק במאזניים! שינוי בסידור ובמרחק בין החלקיקים משנה את הנפח ויוצר שקע – אבל האם מספר החלקיקים השתנה?";
       }
@@ -1626,7 +1601,7 @@
       });
       const fb = document.getElementById("conclusion-fb");
       if (choice === "solidify") {
-        fb.textContent = "מסקנה מדעית מדויקת: הפרפין התקרר והתמצק, חלקיקיו התקרבו והסתדרו, נוצר שקע במרכז – והמסה נשארה 120.0 גרם.";
+        fb.textContent = "מסקנה מדעית מדויקת: השעווה התקררה והתמצקה, חלקיקיה התקרבו והסתדרו, נוצר שקע במרכז – והמסה נשארה 120.0 גרם.";
       } else {
         fb.textContent = "המאזניים הראו 120.0 גרם גם אחרי ההתמצקות – כלומר השעווה לא נאכלה ולא נעלמה, אלא התקררה והתמצקה.";
       }
@@ -1648,14 +1623,14 @@
         waxShape.setAttribute("d", "M80 46 L200 46 L200 98 L80 98 Z");
         waxShade.setAttribute("d", "");
         readout.textContent = "120.0 g";
-        resultText.innerHTML = "מסת הכלי עם הפרפין הנוזלי: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).";
+        resultText.innerHTML = "מסת הכלי עם השעווה הנוזלית: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).";
       } else {
         btnSol.classList.add("active-choice");
         btnLiq.classList.remove("active-choice");
         waxShape.setAttribute("d", "M80 51 L118 51 Q140 62 162 51 L200 51 L200 98 L80 98 Z");
         waxShade.setAttribute("d", "M118 51 Q140 62 162 51 Q140 56 118 51 Z");
         readout.textContent = "120.0 g";
-        resultText.innerHTML = "מסת הכלי עם הפרפין המוצק אחרי שהתקרר והתמצק: <strong>120.0 גרם</strong> – בדיוק אותה מסה!";
+        resultText.innerHTML = "מסת הכלי עם השעווה המוצקה אחרי שהתקררה והתמצקה: <strong>120.0 גרם</strong> – בדיוק אותה מסה!";
       }
     }
 
@@ -1841,7 +1816,7 @@
       ctx.fillStyle = "rgba(186, 230, 253, 0.06)";
       ctx.fillRect(BOX_LEFT, 28, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - 28);
 
-      ctx.fillStyle = "rgba(248, 250, 252, 0.14)";
+      ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
       ctx.fillRect(BOX_LEFT, liquidLevelY, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - liquidLevelY);
 
       ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
@@ -1866,8 +1841,8 @@
       ctx.arc(x, y, PARTICLE_RADIUS, 0, Math.PI * 2);
       ctx.fillStyle = fillColor;
       ctx.fill();
-      ctx.lineWidth = 1.4;
-      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = "#fef9c3";
       ctx.stroke();
     }
 
@@ -1883,7 +1858,7 @@
           }
           drawTransparentVessel(lCtx, LOGICAL_W, LOGICAL_H, LIQUID_TOP, "חלקיקים קרובים ומחליקים זה לצד זה (נוזל)");
           for (let i = 0; i < liquidParticles.length; i++) {
-            drawParticleCircle(lCtx, liquidParticles[i].x, liquidParticles[i].y, "#f8fafc");
+            drawParticleCircle(lCtx, liquidParticles[i].x, liquidParticles[i].y, "#f59e0b");
           }
         }
       } else if (currentScreen === 4) {
@@ -1916,7 +1891,7 @@
 
           drawTransparentVessel(sCtx, LOGICAL_W, LOGICAL_H, poolTop, statusLabel);
           for (let i = 0; i < solidCurrent.length; i++) {
-            drawParticleCircle(sCtx, solidCurrent[i].x, solidCurrent[i].y, "#f8fafc");
+            drawParticleCircle(sCtx, solidCurrent[i].x, solidCurrent[i].y, "#f59e0b");
           }
         }
       }
