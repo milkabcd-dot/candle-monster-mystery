@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מי אכל את השעווה? – תעלומת מפלצת הנרות</title>
+  <title>תעלומת מפלצת הנרות – מי אכל את השעווה?</title>
   <style>
     :root {
-      --bg-dark: #090b12;
-      --bg-panel: #121624;
-      --bg-card: #181e30;
+      --bg-night: #14192b;
+      --bg-night-deep: #0f1322;
+      --bg-surface: #1d243b;
+      --bg-card: #242d47;
       --accent-amber: #f59e0b;
-      --accent-gold: #fbbf24;
-      --accent-crimson: #ef4444;
-      --accent-teal: #38bdf8;
-      --text-main: #f3f4f6;
-      --text-muted: #a1a8bd;
-      --border-subtle: rgba(255, 255, 255, 0.1);
+      --accent-gold: #fcd34d;
+      --accent-lavender: #c4b5fd;
+      --accent-sage: #86efac;
+      --accent-sky: #93c5fd;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --border-soft: rgba(226, 232, 240, 0.16);
     }
 
     * {
@@ -24,21 +26,30 @@
       padding: 0;
     }
 
-    html, body {
+    html {
       min-height: 100%;
       max-width: 100%;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-night-deep);
       color: var(--text-main);
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
     body {
-      background: radial-gradient(circle at 50% 15%, #1d1930 0%, #0d101b 55%, #07090f 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 100%;
+      background: radial-gradient(circle at 50% 12%, #262242 0%, #161b2e 55%, #0e1220 100%);
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 2px;
     }
 
     /* Top Bar */
@@ -46,9 +57,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 14, 24, 0.94);
+      background: rgba(20, 25, 43, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-soft);
       padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
@@ -63,6 +74,9 @@
       color: var(--accent-gold);
       letter-spacing: 0.2px;
       cursor: pointer;
+      background: transparent;
+      border: none;
+      font-family: inherit;
     }
 
     .nav-steps {
@@ -75,7 +89,7 @@
     .nav-btn {
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       padding: 5px 10px;
       font-size: 0.78rem;
@@ -85,20 +99,20 @@
 
     .nav-btn:hover {
       color: var(--text-main);
-      border-color: rgba(251, 191, 36, 0.45);
+      border-color: rgba(252, 211, 77, 0.5);
     }
 
     .nav-btn.active {
       background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #090b12;
+      color: #14192b;
       font-weight: 700;
       border-color: transparent;
     }
 
     .audio-btn {
-      background: rgba(251, 191, 36, 0.14);
+      background: rgba(252, 211, 77, 0.14);
       color: #fef3c7;
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      border: 1px solid rgba(252, 211, 77, 0.45);
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 0.8rem;
@@ -108,7 +122,7 @@
     }
 
     .audio-btn:hover {
-      background: rgba(251, 191, 36, 0.25);
+      background: rgba(252, 211, 77, 0.25);
     }
 
     /* Main Container */
@@ -125,10 +139,10 @@
     .screen {
       display: none;
       width: 100%;
-      background: linear-gradient(180deg, rgba(22, 27, 44, 0.94) 0%, rgba(13, 17, 29, 0.97) 100%);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(31, 38, 62, 0.95) 0%, rgba(20, 25, 43, 0.98) 100%);
+      border: 1px solid var(--border-soft);
       border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
       padding: 18px;
       animation: fadeSlideIn 0.35s ease;
     }
@@ -150,7 +164,7 @@
 
     .screen-header {
       margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 10px;
     }
 
@@ -159,20 +173,49 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
       border-radius: 999px;
       padding: 2px 10px;
       margin-bottom: 6px;
     }
 
     h1.hero-title {
-      font-size: clamp(1.7rem, 5vw, 3rem);
+      font-size: clamp(2.15rem, 6.2vw, 3.6rem);
       font-weight: 900;
-      line-height: 1.15;
+      line-height: 1.12;
       color: #fffbeb;
-      text-shadow: 0 0 28px rgba(245, 158, 11, 0.35);
-      margin-bottom: 6px;
+      text-shadow: 0 2px 18px rgba(245, 158, 11, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .hero-question {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-top: 4px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .paraffin-info-card {
+      margin-top: 12px;
+      background: rgba(147, 197, 253, 0.1);
+      border: 1px solid rgba(147, 197, 253, 0.32);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .paraffin-info-title {
+      font-weight: 800;
+      color: var(--accent-sky);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
     }
 
     h2.station-title {
@@ -182,7 +225,7 @@
     }
 
     .narration-box {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border-right: 4px solid var(--accent-amber);
       border-radius: 10px;
       padding: 10px 14px;
@@ -203,15 +246,15 @@
     .scene-box {
       position: relative;
       width: 100%;
-      background: radial-gradient(circle at 50% 35%, #231d38 0%, #0d101b 75%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 50% 35%, #27223d 0%, #151a2e 75%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
       overflow: hidden;
       min-height: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.5);
     }
 
     .scene-svg {
@@ -221,10 +264,27 @@
       display: block;
     }
 
+    .vessel-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    .scale-svg {
+      width: 100%;
+      max-width: 270px;
+      height: auto;
+    }
+
+    .scale-center {
+      display: flex;
+      justify-content: center;
+    }
+
     .light-flash-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.45), transparent 65%);
+      background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.35), transparent 65%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -234,13 +294,32 @@
       opacity: 1;
     }
 
+    /* Spotlight overlay over the monster in Station 2 */
+    .spotlight-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        circle 92px at 66% 52%,
+        rgba(254, 249, 195, 0.22) 0%,
+        rgba(254, 240, 138, 0.08) 55%,
+        rgba(15, 19, 34, 0.62) 100%
+      );
+    }
+
+    .spotlight-overlay.active {
+      opacity: 1;
+    }
+
     /* Mass Conservation Badge */
     .mass-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(147, 197, 253, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.35);
       color: #e0f2fe;
       border-radius: 999px;
       padding: 5px 12px;
@@ -252,7 +331,7 @@
     .model-disclaimer {
       display: inline-block;
       font-size: 0.78rem;
-      color: #fde68a;
+      color: #fef3c7;
       background: rgba(245, 158, 11, 0.15);
       border: 1px solid rgba(245, 158, 11, 0.4);
       border-radius: 8px;
@@ -270,7 +349,10 @@
       align-items: center;
     }
 
-    /* Vertical stack for Opening Screen buttons */
+    .controls-row--flush {
+      margin-top: 0;
+    }
+
     .hero-controls-stack {
       display: flex;
       flex-direction: column;
@@ -287,20 +369,20 @@
 
     .btn-primary {
       background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #090b12;
+      color: #14192b;
       font-weight: 800;
       font-size: 0.95rem;
       border: none;
       border-radius: 10px;
       padding: 10px 18px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      filter: brightness(1.06);
+      filter: brightness(1.05);
     }
 
     .btn-secondary {
@@ -317,7 +399,7 @@
 
     .btn-secondary:hover,
     .btn-secondary.active-choice {
-      background: rgba(251, 191, 36, 0.2);
+      background: rgba(252, 211, 77, 0.2);
       border-color: var(--accent-gold);
       color: #fffbeb;
     }
@@ -329,10 +411,21 @@
       gap: 10px;
       margin-top: 18px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* Inquiry Cards (Station 1) */
+    .inquiry-block {
+      margin-top: 14px;
+    }
+
+    .inquiry-prompt {
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
     .hypothesis-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -354,12 +447,12 @@
 
     .hyp-btn:hover {
       border-color: var(--accent-gold);
-      background: rgba(251, 191, 36, 0.09);
+      background: rgba(252, 211, 77, 0.1);
     }
 
     .hyp-btn.selected {
       border-color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.22);
       font-weight: 700;
     }
 
@@ -367,14 +460,79 @@
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(147, 197, 253, 0.12);
+      border: 1px solid rgba(147, 197, 253, 0.35);
       color: #e0f2fe;
       font-size: 0.9rem;
       display: none;
     }
 
     .hyp-feedback.show {
+      display: block;
+    }
+
+    /* Active Inquiry Checkpoints */
+    .checkpoint-card {
+      margin-top: 14px;
+      background: rgba(20, 26, 46, 0.85);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .checkpoint-title {
+      font-weight: 800;
+      color: var(--accent-lavender);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .evidence-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .evidence-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-choice {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .mini-choice.picked {
+      background: rgba(196, 181, 253, 0.24);
+      border-color: var(--accent-lavender);
+      font-weight: 700;
+    }
+
+    .checkpoint-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      background: rgba(134, 239, 172, 0.12);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: #dcfce7;
+      display: none;
+    }
+
+    .checkpoint-status.show {
       display: block;
     }
 
@@ -387,8 +545,8 @@
     }
 
     .sim-panel {
-      background: rgba(10, 14, 24, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(18, 23, 40, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 12px;
       display: flex;
@@ -410,16 +568,16 @@
       height: auto;
       aspect-ratio: 320 / 230;
       border-radius: 10px;
-      background: radial-gradient(circle at 50% 30%, #161d30 0%, #090c14 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at 50% 30%, #222945 0%, #13182b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       display: block;
     }
 
     /* Digital Scale Section (Station 4) */
     .scale-box {
       margin-top: 14px;
-      background: rgba(14, 20, 34, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(20, 27, 46, 0.92);
+      border: 1px solid rgba(147, 197, 253, 0.32);
       border-radius: 14px;
       padding: 14px;
     }
@@ -432,6 +590,19 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .scale-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .scale-result {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #e0f2fe;
+      font-weight: 600;
     }
 
     .scale-layout {
@@ -449,8 +620,8 @@
 
     .caption-strip {
       margin-top: 12px;
-      background: rgba(251, 191, 36, 0.11);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(252, 211, 77, 0.12);
+      border: 1px solid rgba(252, 211, 77, 0.35);
       border-radius: 10px;
       padding: 10px 14px;
       font-weight: 700;
@@ -463,8 +634,8 @@
       margin-top: 14px;
       padding: 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.14));
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(147, 197, 253, 0.15));
+      border: 1px solid rgba(252, 211, 77, 0.45);
       text-align: center;
     }
 
@@ -475,10 +646,15 @@
       margin-bottom: 4px;
     }
 
+    .ending-summary {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
     .credit-line {
       margin-top: 14px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       text-align: center;
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -486,62 +662,26 @@
     }
 
     /* Monster & Hand Animations */
-    @keyframes monsterPeek {
-      0%, 100% {
-        transform: translate(0px, 0px) scale(1);
-      }
-      35% {
-        transform: translate(-18px, -6px) scale(1.03);
-      }
-      70% {
-        transform: translate(12px, -3px) scale(0.98);
-      }
-    }
-
-    @keyframes handPeekLeft {
-      0%, 100% {
-        transform: translate(0px, 0px) rotate(0deg);
-      }
-      35% {
-        transform: translate(-12px, -10px) rotate(-14deg);
-      }
-      70% {
-        transform: translate(6px, -4px) rotate(6deg);
-      }
-    }
-
-    @keyframes handPeekRight {
-      0%, 100% {
-        transform: translate(0px, 0px) rotate(0deg);
-      }
-      35% {
-        transform: translate(12px, -8px) rotate(12deg);
-      }
-      70% {
-        transform: translate(-8px, -2px) rotate(-8deg);
-      }
-    }
-
     @keyframes monsterStalk {
       0% {
-        opacity: 0.28;
-        transform: translate(85px, 24px) scale(0.8);
+        opacity: 0.35;
+        transform: translate(85px, 24px) scale(0.82);
       }
       25% {
-        opacity: 0.94;
+        opacity: 0.95;
         transform: translate(26px, 6px) scale(0.96);
       }
       55% {
         opacity: 1;
-        transform: translate(-14px, -8px) scale(1.08);
+        transform: translate(-14px, -8px) scale(1.06);
       }
       80% {
-        opacity: 0.52;
-        transform: translate(-55px, 10px) scale(0.9);
+        opacity: 0.58;
+        transform: translate(-55px, 10px) scale(0.92);
       }
       100% {
-        opacity: 0.28;
-        transform: translate(85px, 24px) scale(0.8);
+        opacity: 0.35;
+        transform: translate(85px, 24px) scale(0.82);
       }
     }
 
@@ -599,23 +739,6 @@
       }
     }
 
-    .anim-peek {
-      animation: monsterPeek 4.6s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .anim-hand-peek-l {
-      animation: handPeekLeft 4.6s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: right center;
-    }
-
-    .anim-hand-peek-r {
-      animation: handPeekRight 4.6s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: left center;
-    }
-
     .anim-stalk {
       animation: monsterStalk 5.8s ease-in-out infinite;
       transform-origin: center;
@@ -651,6 +774,21 @@
     .hands-startled .anim-hand-reach {
       transform: translate(24px, -28px) rotate(35deg) !important;
       animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen,
+      .anim-stalk,
+      .anim-hand-reach,
+      .anim-hand-back,
+      .anim-hand-wave,
+      .anim-eyes,
+      .anim-camera {
+        animation: none !important;
+      }
+      * {
+        scroll-behavior: auto !important;
+      }
     }
 
     @media (max-width: 600px) {
@@ -703,129 +841,99 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-mini" onclick="goToScreen(0)">🕯️ תעלומת מפלצת הנרות</div>
+    <button type="button" class="brand-mini" onclick="goToScreen(0)">🕯️ תעלומת מפלצת הנרות</button>
     <nav class="nav-steps" aria-label="ניווט בין מסכי הלומדה">
-      <button class="nav-btn active" data-step="0" onclick="goToScreen(0)">פתיחה</button>
-      <button class="nav-btn" data-step="1" onclick="goToScreen(1)">1. מה קרה?</button>
-      <button class="nav-btn" data-step="2" onclick="goToScreen(2)">2. החשודה</button>
-      <button class="nav-btn" data-step="3" onclick="goToScreen(3)">3. נוזל</button>
-      <button class="nav-btn" data-step="4" onclick="goToScreen(4)">4. מוצק ומאזניים</button>
-      <button class="nav-btn" data-step="5" onclick="goToScreen(5)">5. פתרון</button>
+      <button type="button" class="nav-btn active" aria-current="step" data-step="0" onclick="goToScreen(0)">פתיחה</button>
+      <button type="button" class="nav-btn" data-step="1" onclick="goToScreen(1)">1. מה קרה?</button>
+      <button type="button" class="nav-btn" data-step="2" onclick="goToScreen(2)">2. החשודה</button>
+      <button type="button" class="nav-btn" data-step="3" onclick="goToScreen(3)">3. נוזל</button>
+      <button type="button" class="nav-btn" data-step="4" onclick="goToScreen(4)">4. מוצק ומאזניים</button>
+      <button type="button" class="nav-btn" data-step="5" onclick="goToScreen(5)">5. פתרון</button>
     </nav>
-    <button id="audioToggleBtn" class="audio-btn" onclick="toggleSound()">🔊 צליל פעיל</button>
+    <button type="button" id="audioToggleBtn" class="audio-btn" aria-pressed="false" onclick="toggleSound()">🔊 צליל פעיל</button>
   </header>
 
   <main class="stage-wrapper">
     <!-- מסך פתיחה -->
     <section id="screen-0" class="screen active">
       <div class="screen-header">
-        <span class="station-tag">חקירה מדעית • שעוות פרפין</span>
-        <h1 class="hero-title">מי אכל את השעווה?</h1>
-        <p id="hero-subtitle" style="color: var(--text-muted); font-size: 0.95rem;">
-          שלב 1: יצקו שעוות פרפין נוזלית לתוך כלי הזכוכית המלבני השקוף, ולאחר מכן צפו בכלי אחרי 5 שעות.
+        <span class="station-tag">חקירה מדעית בלילה • שעוות פרפין</span>
+        <h1 class="hero-title">תעלומת מפלצת הנרות</h1>
+        <p class="hero-question">האם מפלצת הנרות אכלה חלק מהשעווה?</p>
+        <p class="hero-subtitle">
+          יצקו שעוות פרפין נוזלית לתוך כלי זכוכית מלבני שקוף. אחרי כמה שעות, לאחר שהתקררה והתמצקה, נדמה שחלק ממנה חסר – ובמרכז נוצר שקע. נצא לחקור מה באמת קרה.
         </p>
+        <div class="paraffin-info-card">
+          <div class="paraffin-info-title">מה זה פרפין ואיך זה קשור לנרות?</div>
+          <p>
+            <strong>פרפין</strong> הוא תערובת של פחמימנים שמופקת בעיקר מתזקיקי נפט. בטמפרטורת החדר הפרפין הוא מוצק <strong>לבן</strong> (או חצי שקוף), רך למגע ואינו מתמוסס במים. כשמחממים אותו הוא הופך לנוזל שקוף או בהיר, וכשהוא מתקרר הוא חוזר למצב מוצק. בזכות תכונותיו – בעירה נקייה יחסית, זמינות ויכולת להתעצב בקלות – פרפין הוא אחד החומרים הנפוצים ביותר לייצור נרות.
+          </p>
+        </div>
       </div>
 
       <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 330" role="img" aria-label="כלי זכוכית מלבני שקוף ליציקת שעוות פרפין נוזלית ותצפית אחרי 5 שעות">
+        <svg class="scene-svg" viewBox="0 0 720 310" role="img" aria-label="סצנת לילה שקטה עם כלי זכוכית מלבני שקוף ובו שעוות פרפין לבנה שהתמצקה ונוצר בה שקע במרכז">
           <defs>
-            <radialGradient id="amberGlow" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28" />
-              <stop offset="65%" stop-color="#b45309" stop-opacity="0.08" />
-              <stop offset="100%" stop-color="#090b12" stop-opacity="0" />
+            <radialGradient id="nightCalmGlow" cx="50%" cy="45%" r="58%">
+              <stop offset="0%" stop-color="#362f59" stop-opacity="0.65" />
+              <stop offset="70%" stop-color="#1a2038" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#14192b" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="glassTint" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(224,242,254,0.26)" />
-              <stop offset="20%" stop-color="rgba(224,242,254,0.06)" />
-              <stop offset="80%" stop-color="rgba(224,242,254,0.06)" />
-              <stop offset="100%" stop-color="rgba(224,242,254,0.24)" />
+            <linearGradient id="glassCalmTint" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(186,230,253,0.22)" />
+              <stop offset="50%" stop-color="rgba(186,230,253,0.06)" />
+              <stop offset="100%" stop-color="rgba(186,230,253,0.22)" />
             </linearGradient>
           </defs>
 
-          <rect x="0" y="0" width="720" height="330" fill="url(#amberGlow)" />
-          <ellipse cx="360" cy="285" rx="220" ry="22" fill="rgba(0,0,0,0.65)" />
+          <rect x="0" y="0" width="720" height="310" fill="url(#nightCalmGlow)" />
+          <ellipse cx="360" cy="272" rx="210" ry="18" fill="rgba(8,11,22,0.55)" />
 
-          <!-- מפלצת מציצה מהצללים (מופיעה בתצפית אחרי 5 שעות) -->
-          <g id="hero-monster" class="anim-peek" style="display: none;">
-            <g class="anim-hand-peek-l">
-              <path d="M412 175 Q372 152 346 168" fill="none" stroke="#4c3a6e" stroke-width="11" stroke-linecap="round" />
-              <path d="M346 168 L330 156 M346 168 L328 170 M346 168 L334 182" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" />
-            </g>
-            <g class="anim-hand-peek-r">
-              <path d="M538 178 Q574 156 594 176" fill="none" stroke="#4c3a6e" stroke-width="11" stroke-linecap="round" />
-              <path d="M594 176 L610 166 M594 176 L612 180 M594 176 L604 190" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" />
-            </g>
-            <ellipse cx="475" cy="182" rx="72" ry="86" fill="#181224" stroke="#4c3a6e" stroke-width="2" />
-            <path d="M425 110 L408 70 L444 102 Z" fill="#181224" stroke="#5b4685" stroke-width="1.5" />
-            <path d="M518 110 L542 72 L502 102 Z" fill="#181224" stroke="#5b4685" stroke-width="1.5" />
-            <g class="anim-eyes">
-              <ellipse cx="452" cy="150" rx="11" ry="7" fill="#fef08a" />
-              <circle cx="452" cy="150" r="3.5" fill="#dc2626" />
-              <ellipse cx="494" cy="150" rx="11" ry="7" fill="#fef08a" />
-              <circle cx="494" cy="150" r="3.5" fill="#dc2626" />
-            </g>
-            <path d="M446 192 Q473 208 500 192" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" />
-          </g>
+          <!-- כלי זכוכית מלבני שקוף עם פרפין לבן לאחר התמצקות ושקע קעור במרכז -->
+          <rect x="235" y="128" width="250" height="132" rx="12" fill="url(#glassCalmTint)" stroke="rgba(186,230,253,0.62)" stroke-width="2.2" />
+          <line x1="240" y1="152" x2="480" y2="152" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.8" />
+          <text x="360" y="144" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0.9">מפלס הפרפין הנוזלי בתחילת הניסוי</text>
 
-          <!-- כלי מזיגה מלבני שקוף ליציקת השעווה -->
-          <g id="hero-pitcher">
-            <rect x="135" y="54" width="68" height="54" rx="8" transform="rotate(24 169 81)" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2.2" />
-            <path id="hero-pour-stream" d="M202 82 Q292 108 355 186" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" opacity="0" />
-          </g>
+          <path d="M240 162 L318 162 Q360 184 402 162 L480 162 L480 255 L240 255 Z" fill="#f8fafc" />
+          <path d="M318 162 Q360 184 402 162 Q360 172 318 162 Z" fill="#cbd5e1" opacity="0.85" />
+          <line x1="248" y1="138" x2="248" y2="248" stroke="rgba(255,255,255,0.45)" stroke-width="2.6" stroke-linecap="round" />
 
-          <!-- כלי זכוכית מלבני שקוף ואחיד -->
-          <g id="hero-mold">
-            <rect x="235" y="142" width="250" height="130" rx="12" fill="url(#glassTint)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-
-            <!-- שעווה בתוך הכלי המלבני השקוף (צבע אחיד #f59e0b) -->
-            <path id="hero-wax-body" d="M240 267 L480 267 L480 267 L240 267 Z" fill="#f59e0b" />
-            <path id="hero-hollow-shade" d="" fill="#92400e" opacity="0.45" />
-
-            <!-- קו מפלס נוזלי מקורי להמחשת השקיעה אחרי 5 שעות -->
-            <line id="hero-orig-line" x1="240" y1="168" x2="480" y2="168" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="6 5" opacity="0" />
-            <text id="hero-orig-label" x="360" y="160" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0">מפלס השעווה הנוזלית המקורי</text>
-
-            <!-- החזרי אור על דופן הזכוכית המלבנית -->
-            <line x1="248" y1="152" x2="248" y2="262" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" />
-            <line x1="468" y1="152" x2="468" y2="262" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" />
-          </g>
-
-          <text id="hero-status-text" x="360" y="34" text-anchor="middle" fill="#fbbf24" font-size="16.5" font-weight="bold">
-            לחצו על "יציקת שעווה נוזלית לכלי" כדי להתחיל
+          <text x="360" y="34" text-anchor="middle" fill="#fcd34d" font-size="15.5" font-weight="bold">
+            יצקו שעוות פרפין לבנה נוזלית – ואחרי שהתקררה והתמצקה נדמה שחלק ממנה חסר
           </text>
         </svg>
       </div>
 
       <div class="hero-controls-stack">
-        <button class="btn-secondary" onclick="pourLiquidWaxHero()">🫗 יציקת שעווה נוזלית לכלי</button>
-        <button class="btn-secondary" onclick="observeAfter5HoursHero()">⏳ תצפית בכלי אחרי 5 שעות</button>
-        <button class="btn-primary" onclick="startInvestigation()">מתחילים בחקירה ←</button>
+        <button type="button" class="btn-primary" onclick="startInvestigation()">מתחילים בחקירה ←</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(1)">צפייה בניסוי (תחנה 1)</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(2)">פגישה עם החשודה (תחנה 2)</button>
       </div>
 
-      <div class="credit-line">עריכה: מילכה ברקו גרש</div>
+      <div class="credit-line">מילכה ברקו גרש</div>
     </section>
 
     <!-- תחנה 1 – מה קרה לנר? -->
     <section id="screen-1" class="screen">
       <div class="screen-header">
         <span class="station-tag">תחנה 1 מתוך 5 • תצפית והשערה</span>
-        <h2 class="station-title">מה קרה לנר אחרי 5 שעות?</h2>
+        <h2 class="station-title">מה קרה לפרפין אחרי שהתקרר והתמצק?</h2>
       </div>
 
       <div class="narration-box">
         <span class="narration-label">תיעוד התצפית</span>
-        מזגנו שעווה נוזלית לתוך כלי הזכוכית המלבני וחיכינו 5 שעות שתתקרר. כשהיא התקשתה, גילינו שבמרכז פניה נוצר שקע קעור! לאן נעלמה השעווה?
+        יצקנו שעוות פרפין נוזלית (שמסתה ההתחלתית <strong>120.0 גרם</strong>) לתוך כלי הזכוכית המלבני. אחרי כמה שעות, כשהיא התקררה והתמצקה למוצק לבן, נוצר שקע במרכז ונדמה שחלק ממנה חסר.
       </div>
 
       <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="אנימציה של יציקת שעווה לכלי מלבני שקוף ותצפית כעבור 5 שעות עם שקע קעור קטן">
-          <rect x="0" y="0" width="720" height="320" fill="#0d1220" />
-          <ellipse cx="360" cy="285" rx="205" ry="20" fill="rgba(0,0,0,0.6)" />
+        <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="אנימציה של יציקת פרפין לכלי מלבני שקוף ותצפית לאחר התקררות והתמצקות">
+          <rect x="0" y="0" width="720" height="320" fill="#151b30" />
+          <ellipse cx="360" cy="285" rx="205" ry="20" fill="rgba(8,11,22,0.55)" />
 
           <!-- כלי מזיגה מלבני שקוף -->
           <g id="pour-pitcher">
             <rect x="135" y="54" width="68" height="54" rx="8" transform="rotate(24 169 81)" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2" />
-            <path d="M202 82 Q292 108 355 186" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" id="pour-stream" opacity="0" />
+            <path d="M202 82 Q292 108 355 186" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round" id="pour-stream" opacity="0" />
           </g>
 
           <!-- כלי זכוכית מלבני שקוף ואחיד -->
@@ -835,43 +943,43 @@
           <line id="s1-orig-line" x1="240" y1="168" x2="480" y2="168" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0" />
           <text id="s1-orig-label" x="360" y="160" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0">מפלס נוזלי התחלתי</text>
 
-          <!-- שעווה בתוך הכלי המלבני (צבע אחיד #f59e0b, שקע קעור קטן יחסית) -->
-          <path id="s1-wax-surface" d="M240 168 L480 168 L480 267 L240 267 Z" fill="#f59e0b" />
-          <path id="s1-hollow-shade" d="" fill="#92400e" opacity="0.45" />
+          <!-- פרפין לבן בתוך הכלי המלבני -->
+          <path id="s1-wax-surface" d="M240 168 L480 168 L480 267 L240 267 Z" fill="#f8fafc" />
+          <path id="s1-hollow-shade" d="" fill="#cbd5e1" opacity="0.85" />
 
           <!-- הברקת זכוכית קדמית -->
-          <line x1="248" y1="152" x2="248" y2="262" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" />
+          <line x1="248" y1="152" x2="248" y2="262" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" />
 
-          <text id="s1-phase-text" x="360" y="34" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="bold">
-            שלב 1: יציקת שעוות פרפין נוזלית לכלי
+          <text id="s1-phase-text" x="360" y="34" text-anchor="middle" fill="#fcd34d" font-size="16" font-weight="bold">
+            שלב 1: יציקת פרפין נוזלי לכלי
           </text>
         </svg>
       </div>
 
       <div class="controls-row">
-        <button class="btn-secondary" onclick="replayStation1Pour()">🫗 יציקת שעווה נוזלית לכלי</button>
-        <button class="btn-secondary" onclick="showStation1After5Hours()">⏳ תצפית בכלי אחרי 5 שעות</button>
+        <button type="button" class="btn-secondary" onclick="replayStation1Pour()">🫗 יציקת פרפין נוזלי לכלי</button>
+        <button type="button" class="btn-secondary" onclick="showStation1AfterCooling()">⏳ תצפית לאחר התקררות והתמצקות</button>
       </div>
 
-      <div style="margin-top: 14px;">
-        <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 6px; font-size: 0.95rem;">שאלת חקר: מה לדעתכם קרה?</div>
+      <div class="inquiry-block">
+        <div class="inquiry-prompt">שאלת חקר: מה לדעתכם קרה?</div>
         <div class="hypothesis-grid">
-          <button class="hyp-btn" onclick="selectHypothesis(this, 'השערה מעניינת! נבדוק בהמשך אם השעווה באמת התאדתה או שמשהו אחר קרה לחלקיקים שלה.')">
+          <button type="button" class="hyp-btn" data-hyp="evaporation" onclick="selectHypothesis(this)">
             א. השעווה התאדתה לאוויר בלי שנרגיש
           </button>
-          <button class="hyp-btn" onclick="selectHypothesis(this, 'השערה דרמטית! המפלצת היא החשודה המרכזית, אבל לפני שמאשימים – נבדוק מה קורה לחומר.')">
+          <button type="button" class="hyp-btn" data-hyp="monster" onclick="selectHypothesis(this)">
             ב. מפלצת הנרות אכלה חלק מהשעווה
           </button>
-          <button class="hyp-btn" onclick="selectHypothesis(this, 'כיוון חקירה מצוין! נמשיך לתחנות הבאות כדי לבדוק מה משתנה בחומר כשהוא מתקרר ומשנה מצב צבירה.')">
-            ג. המרחק או הסידור של החלקיקים השתנה כשהשעווה התקררה
+          <button type="button" class="hyp-btn" data-hyp="particles" onclick="selectHypothesis(this)">
+            ג. המרחק או הסידור של החלקיקים השתנה כשהפרפין התקרר
           </button>
         </div>
-        <div id="hyp-feedback" class="hyp-feedback"></div>
+        <div id="hyp-feedback" class="hyp-feedback" role="status" aria-live="polite"></div>
       </div>
 
       <div class="nav-footer">
-        <button class="btn-secondary" onclick="goToScreen(0)">חזרה לפתיחה</button>
-        <button class="btn-primary" onclick="goToScreen(2)">המשך לתחנה 2: החשודה ←</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(0)">חזרה לפתיחה</button>
+        <button type="button" class="btn-primary" onclick="goToScreen(2)">המשך לתחנה 2: החשודה ←</button>
       </div>
     </section>
 
@@ -884,102 +992,138 @@
 
       <div class="narration-box">
         <span class="narration-label">דיווח מהזירה</span>
-        יש לנו חשודה! אבל האם באמת היא אכלה את השעווה? לפני שמאשימים, נבדוק מה קרה לחומר.
+        יש לנו חשודה! אפשר להאיר עליה בעיגול תאורה של פנס כדי לבדוק אותה מקרוב – אבל לפני שמאשימים, נבחן את הראיות.
       </div>
 
       <div class="scene-box">
         <div id="s2-flash" class="light-flash-overlay"></div>
-        <svg class="scene-svg anim-camera" viewBox="0 0 720 325" role="img" aria-label="המפלצת המסתורית מושיטה ידיים לעבר כלי הזכוכית המלבני השקוף ובו שעווה שקועה">
+        <div id="s2-spotlight" class="spotlight-overlay"></div>
+        <svg class="scene-svg anim-camera" viewBox="0 0 720 325" role="img" aria-label="המפלצת המסתורית בסצנת לילה לצד כלי הזכוכית המלבני השקוף">
           <defs>
-            <radialGradient id="s2Spot" cx="45%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#312450" stop-opacity="0.7" />
-              <stop offset="100%" stop-color="#090b12" stop-opacity="0.96" />
+            <radialGradient id="s2Spot" cx="48%" cy="45%" r="58%">
+              <stop offset="0%" stop-color="#362b54" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#14192b" stop-opacity="0.92" />
             </radialGradient>
           </defs>
 
           <rect x="0" y="0" width="720" height="325" fill="url(#s2Spot)" />
-          <ellipse cx="360" cy="286" rx="220" ry="22" fill="rgba(0,0,0,0.75)" />
+          <ellipse cx="360" cy="286" rx="220" ry="20" fill="rgba(8,11,22,0.58)" />
 
-          <!-- כלי זכוכית מלבני שקוף ואחיד ובו שעווה עם שקע קעור קטן -->
+          <!-- כלי זכוכית מלבני שקוף ואחיד ובו פרפין לבן עם שקע קעור קטן -->
           <rect x="190" y="155" width="235" height="120" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-          <path d="M195 178 L268 178 Q307.5 196 347 178 L420 178 L420 270 L195 270 Z" fill="#f59e0b" />
-          <path d="M268 178 Q307.5 196 347 178 Q307.5 186 268 178 Z" fill="#92400e" opacity="0.45" />
-          <line x1="202" y1="164" x2="202" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M195 178 L268 178 Q307.5 196 347 178 L420 178 L420 270 L195 270 Z" fill="#f8fafc" />
+          <path d="M268 178 Q307.5 196 347 178 Q307.5 186 268 178 Z" fill="#cbd5e1" opacity="0.85" />
+          <line x1="202" y1="164" x2="202" y2="262" stroke="rgba(255,255,255,0.48)" stroke-width="2.8" stroke-linecap="round" />
 
           <!-- דמות המפלצת בתנועה מסתורית עם ידיים מונפשות -->
           <g id="s2-monster-group" class="anim-stalk">
-            <ellipse cx="475" cy="272" rx="68" ry="14" fill="rgba(0,0,0,0.8)" />
+            <ellipse cx="475" cy="272" rx="68" ry="14" fill="rgba(8,11,22,0.65)" />
 
             <g class="anim-hand-reach">
-              <path d="M422 174 Q382 158 352 182" fill="none" stroke="#6d549e" stroke-width="11" stroke-linecap="round" />
-              <path d="M352 182 L334 174 M352 182 L334 188 M352 182 L342 198" stroke="#c4b5fd" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M422 174 Q382 158 352 182" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round" />
+              <path d="M352 182 L334 174 M352 182 L334 188 M352 182 L342 198" stroke="#ddd6fe" stroke-width="2.8" stroke-linecap="round" />
             </g>
 
             <g class="anim-hand-back">
-              <path d="M526 176 Q562 162 582 184" fill="none" stroke="#5b4685" stroke-width="10" stroke-linecap="round" />
-              <path d="M582 184 L598 176 M582 184 L598 188 M582 184 L592 198" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M526 176 Q562 162 582 184" fill="none" stroke="#7861a8" stroke-width="10" stroke-linecap="round" />
+              <path d="M582 184 L598 176 M582 184 L598 188 M582 184 L592 198" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round" />
             </g>
 
-            <path d="M420 254 Q412 135 475 108 Q538 135 530 254 Q504 240 475 256 Q446 240 420 254 Z" fill="#171124" stroke="#5b4685" stroke-width="2" />
-            <path d="M434 122 L412 74 L454 110 Z" fill="#171124" stroke="#6d549e" stroke-width="1.5" />
-            <path d="M516 122 L542 74 L496 110 Z" fill="#171124" stroke="#6d549e" stroke-width="1.5" />
+            <path d="M420 254 Q412 135 475 108 Q538 135 530 254 Q504 240 475 256 Q446 240 420 254 Z" fill="#231c38" stroke="#8b74ba" stroke-width="2" />
+            <path d="M434 122 L412 74 L454 110 Z" fill="#231c38" stroke="#8b74ba" stroke-width="1.5" />
+            <path d="M516 122 L542 74 L496 110 Z" fill="#231c38" stroke="#8b74ba" stroke-width="1.5" />
 
             <g class="anim-eyes">
-              <ellipse cx="452" cy="148" rx="12" ry="7.5" fill="#fde047" />
-              <circle cx="452" cy="148" r="4" fill="#ef4444" />
-              <ellipse cx="498" cy="148" rx="12" ry="7.5" fill="#fde047" />
-              <circle cx="498" cy="148" r="4" fill="#ef4444" />
+              <ellipse cx="452" cy="148" rx="12" ry="7.5" fill="#fef08a" />
+              <circle cx="452" cy="148" r="4" fill="#e11d48" />
+              <ellipse cx="498" cy="148" rx="12" ry="7.5" fill="#fef08a" />
+              <circle cx="498" cy="148" r="4" fill="#e11d48" />
             </g>
           </g>
         </svg>
       </div>
 
       <div class="controls-row">
-        <button class="btn-secondary" onclick="triggerFlash()">🔦 הבזק אור לזיהוי</button>
+        <button type="button" id="spotlightToggleBtn" class="btn-secondary" aria-pressed="false" onclick="toggleMonsterSpotlight()">🔦 פנס על המפלצת</button>
+        <button type="button" class="btn-secondary" onclick="triggerFlash()">⚡ הבזק אור לזיהוי</button>
+      </div>
+
+      <!-- לוח בדיקת ראיות -->
+      <div class="checkpoint-card">
+        <div class="checkpoint-title">לוח בדיקת ראיות: סווגו כל ראיה מהזירה</div>
+        <div class="evidence-item">
+          <span>1. השקע נוצר במרכז הכלי אחרי התקררות והתמצקות, בלי סימני נשיכה או פרורים בחוץ.</span>
+          <div class="evidence-actions">
+            <button type="button" class="mini-choice" data-ev="1" data-val="cooling" onclick="pickEvidence(this)">קשור להתקררות</button>
+            <button type="button" class="mini-choice" data-ev="1" data-val="monster" onclick="pickEvidence(this)">תומך במפלצת</button>
+          </div>
+        </div>
+        <div class="evidence-item">
+          <span>2. צל מסתורי מופיע בלילה ליד הכלי השקוף.</span>
+          <div class="evidence-actions">
+            <button type="button" class="mini-choice" data-ev="2" data-val="cooling" onclick="pickEvidence(this)">קשור להתקררות</button>
+            <button type="button" class="mini-choice" data-ev="2" data-val="monster" onclick="pickEvidence(this)">תומך במפלצת</button>
+          </div>
+        </div>
+        <div id="evidence-feedback" class="checkpoint-status" role="status" aria-live="polite"></div>
       </div>
 
       <div class="nav-footer">
-        <button class="btn-secondary" onclick="goToScreen(1)">חזרה לתחנה 1</button>
-        <button class="btn-primary" onclick="goToScreen(3)">המשך לתחנה 3: שעווה נוזלית ←</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(1)">חזרה לתחנה 1</button>
+        <button type="button" class="btn-primary" onclick="goToScreen(3)">המשך לתחנה 3: פרפין נוזלי ←</button>
       </div>
     </section>
 
-    <!-- תחנה 3 – דגם המחשה: שעווה במצב נוזלי -->
+    <!-- תחנה 3 – דגם המחשה: פרפין במצב נוזלי -->
     <section id="screen-3" class="screen">
       <div class="screen-header">
         <span class="station-tag">תחנה 3 מתוך 5 • דגם המחשה חלקיקי</span>
-        <h2 class="station-title">דגם המחשה: שעווה במצב נוזלי</h2>
+        <h2 class="station-title">דגם המחשה: פרפין במצב נוזלי</h2>
       </div>
 
       <div class="narration-box">
         <span class="narration-label">בדיקת החומר במצב נוזלי</span>
-        שעוות פרפין במצב נוזלי: החלקיקים קרובים זה לזה עם רווחים מזעריים בלבד, אינם מסודרים בסריג קבוע, ומחליקים זה לצד זה בתחתית הכלי השקוף תוך שמירה על נפח מוגדר ומסה קבועה.
+        שעוות פרפין במצב נוזלי: החלקיקים קרובים זה לזה עם רווחים מזעריים בלבד, אינם מסודרים בסריג קבוע, ומחליקים זה לצד זה בתחתית הכלי השקוף תוך שמירה על נפח מוגדר ומסה קבועה (<strong>120.0 גרם</strong>).
       </div>
 
       <div class="sim-grid">
         <div class="sim-panel">
-          <div class="sim-panel-title">כלי זכוכית מלבני שקוף ובו שעווה נוזלית</div>
-          <svg viewBox="0 0 280 220" width="100%" style="max-width: 280px; height: auto;">
+          <div class="sim-panel-title">כלי זכוכית מלבני שקוף ובו פרפין נוזלי</div>
+          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="כלי זכוכית מלבני שקוף ובו פרפין נוזלי">
             <rect x="45" y="42" width="190" height="145" rx="12" fill="rgba(186, 230, 253, 0.1)" stroke="#bae6fd" stroke-width="2.5" />
-            <rect x="49" y="92" width="182" height="91" rx="8" fill="#f59e0b" />
-            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
-            <text x="140" y="144" text-anchor="middle" fill="#271302" font-size="14.5" font-weight="bold">שעוות פרפין נוזלית</text>
+            <rect x="49" y="92" width="182" height="91" rx="8" fill="#f8fafc" />
+            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" />
+            <text x="140" y="144" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">פרפין נוזלי</text>
           </svg>
         </div>
 
         <div class="sim-panel">
-          <div class="sim-panel-title">חלקיקי שעוות הפרפין – מצב נוזלי</div>
+          <div class="sim-panel-title">חלקיקי הפרפין – מצב נוזלי</div>
           <span class="model-disclaimer">הערה: זהו דגם המחשה בלבד</span>
-          <canvas id="liquidCanvas" class="sim-canvas" width="320" height="230"></canvas>
+          <canvas id="liquidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי פרפין נוזלי"></canvas>
         </div>
       </div>
 
       <div>
-        <span class="mass-badge">⚖️ שימור המסה: 48 חלקיקי פרפין בכלי (אף חלקיק לא נעלם)</span>
+        <span class="mass-badge">⚖️ שימור המסה: 48 חלקיקי פרפין בכלי (120.0 גרם – אף חלקיק לא נעלם)</span>
       </div>
 
       <div class="controls-row">
-        <button id="liquidToggleBtn" class="btn-secondary" onclick="toggleLiquidSim()">השהה תנועה</button>
+        <button type="button" id="liquidToggleBtn" class="btn-secondary" onclick="toggleLiquidSim()">השהה תנועה</button>
+      </div>
+
+      <div class="checkpoint-card">
+        <div class="checkpoint-title">אתגר קצר במודל החלקיקים (נוזל):</div>
+        <p class="scale-desc">איך מתנהגים החלקיקים בפרפין הנוזלי לעומת מוצק מסודר?</p>
+        <div class="controls-row controls-row--flush">
+          <button type="button" class="mini-choice" data-liq-q="slide" onclick="answerLiquidChallenge(this)">
+            קרובים ומחליקים זה לצד זה בלי סריג קבוע
+          </button>
+          <button type="button" class="mini-choice" data-liq-q="far" onclick="answerLiquidChallenge(this)">
+            רחוקים מאוד כמו בגז ועפים לכל הכיוונים
+          </button>
+        </div>
+        <div id="liquid-challenge-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
       </div>
 
       <div class="caption-strip">
@@ -987,87 +1131,91 @@
       </div>
 
       <div class="nav-footer">
-        <button class="btn-secondary" onclick="goToScreen(2)">חזרה לתחנה 2</button>
-        <button class="btn-primary" onclick="goToScreen(4)">המשך לתחנה 4: מוצק ומאזניים ←</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(2)">חזרה לתחנה 2</button>
+        <button type="button" class="btn-primary" onclick="goToScreen(4)">המשך לתחנה 4: מוצק ומאזניים ←</button>
       </div>
     </section>
 
-    <!-- תחנה 4 – דגם המחשה: שעווה במצב מוצק ובדיקה במאזניים -->
+    <!-- תחנה 4 – דגם המחשה: פרפין במצב מוצק ובדיקה במאזניים -->
     <section id="screen-4" class="screen">
       <div class="screen-header">
         <span class="station-tag">תחנה 4 מתוך 5 • התקררות, מצב צבירה ומאזניים</span>
-        <h2 class="station-title">דגם המחשה: שעווה במצב מוצק ובדיקה במאזניים</h2>
+        <h2 class="station-title">דגם המחשה: פרפין מוצק (לבן) ובדיקה במאזניים</h2>
       </div>
 
       <div class="narration-box">
-        <span class="narration-label">מה קורה כששעוות הפרפין מתקררת?</span>
-        כאשר שעוות הפרפין מתקררת ועוברת למצב צבירה מוצק, אותם חלקיקים בדיוק מתקרבים זה לזה, מסתדרים במבנה צפוף ומאורגן יותר, ורוטטים במקום.
+        <span class="narration-label">מה קורה כששעוות הפרפין מתקררת ומתמצקת?</span>
+        כאשר הפרפין מתקרר ומתמצק למוצק לבן, אותם חלקיקים בדיוק מתקרבים זה לזה, מסתדרים במבנה צפוף ומאורגן יותר, ורוטטים סביב מקומם.
       </div>
 
       <div class="sim-grid">
         <div class="sim-panel">
-          <div class="sim-panel-title">שעוות פרפין מוצקה בכלי זכוכית מלבני שקוף</div>
-          <svg viewBox="0 0 280 220" width="100%" style="max-width: 280px; height: auto;">
+          <div class="sim-panel-title">פרפין מוצק לבן בכלי זכוכית מלבני שקוף</div>
+          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="פרפין מוצק לבן בכלי זכוכית מלבני שקוף">
             <rect x="45" y="42" width="190" height="145" rx="12" fill="rgba(186, 230, 253, 0.1)" stroke="#bae6fd" stroke-width="2.5" />
             <line x1="50" y1="92" x2="230" y2="92" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.85" />
             <text x="140" y="84" text-anchor="middle" fill="#fef08a" font-size="11">מפלס נוזלי קודם</text>
-            <path d="M49 102 L106 102 Q140 116 174 102 L231 102 L231 183 L49 183 Z" fill="#f59e0b" />
-            <path d="M106 102 Q140 116 174 102 Q140 108 106 102 Z" fill="#92400e" opacity="0.45" />
-            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
-            <text x="140" y="152" text-anchor="middle" fill="#271302" font-size="14.5" font-weight="bold">שעוות פרפין מוצקה</text>
+            <path d="M49 102 L106 102 Q140 116 174 102 L231 102 L231 183 L49 183 Z" fill="#f8fafc" />
+            <path d="M106 102 Q140 116 174 102 Q140 108 106 102 Z" fill="#cbd5e1" opacity="0.85" />
+            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" />
+            <text x="140" y="152" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">פרפין מוצק</text>
           </svg>
         </div>
 
         <div class="sim-panel">
-          <div class="sim-panel-title">חלקיקי שעוות הפרפין – רטט במקום</div>
+          <div class="sim-panel-title">חלקיקי הפרפין – רטט במקום</div>
           <span class="model-disclaimer">הערה: זהו דגם המחשה בלבד</span>
-          <canvas id="solidCanvas" class="sim-canvas" width="320" height="230"></canvas>
+          <canvas id="solidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי פרפין מוצק הרוטטים במקום"></canvas>
         </div>
       </div>
 
       <div class="controls-row">
-        <button id="solidPlayBtn" class="btn-secondary" onclick="toggleSolidSim()">השהה תנועה</button>
-        <button class="btn-secondary" onclick="replayCoolingTransition()">הפעל מעבר התקררות מחדש</button>
+        <button type="button" id="solidPlayBtn" class="btn-secondary" onclick="toggleSolidSim()">השהה תנועה</button>
+        <button type="button" class="btn-secondary" onclick="replayCoolingTransition()">הפעל מעבר התקררות מחדש</button>
       </div>
 
-      <!-- בדיקה במאזניים דיגיטליים -->
+      <!-- ניבוי לפני שקילה במאזניים דיגיטליים -->
       <div class="scale-box">
-        <div class="scale-header">⚖️ נניח את הכלים על מאזניים: בדיקת המסה</div>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
-          הניחו כל כלי על המאזניים ובדקו האם המסה השתנתה לאחר המעבר מנוזל למוצק:
+        <div class="scale-header">⚖️ ניבוי ובדיקה במאזניים: מה תהיה המסה אחרי ההתמצקות?</div>
+        <p class="scale-desc">
+          תחילה נבאו מה יראו המאזניים כשנניח עליהם את הכלי עם הפרפין המוצק, ואז לחצו על כפתור השקילה:
         </p>
-        <div class="scale-layout">
+        <div class="controls-row controls-row--flush">
+          <button type="button" class="mini-choice" data-pred="less" onclick="predictMass(this)">פחות מ-120.0 גרם</button>
+          <button type="button" class="mini-choice" data-pred="same" onclick="predictMass(this)">בדיוק 120.0 גרם</button>
+          <button type="button" class="mini-choice" data-pred="more" onclick="predictMass(this)">יותר מ-120.0 גרם</button>
+        </div>
+        <div id="mass-prediction-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
+
+        <div class="scale-layout" style="margin-top: 12px;">
           <div>
-            <div class="controls-row" style="margin-top: 0;">
-              <button id="weighLiquidBtn" class="btn-secondary active-choice" onclick="weighWax('liquid')">
-                הנח כלי עם שעווה נוזלית
+            <div class="controls-row controls-row--flush">
+              <button type="button" id="weighLiquidBtn" class="btn-secondary active-choice" onclick="weighWax('liquid')">
+                הנח כלי עם פרפין נוזלי
               </button>
-              <button id="weighSolidBtn" class="btn-secondary" onclick="weighWax('solid')">
-                הנח כלי עם שעווה מוצקה
+              <button type="button" id="weighSolidBtn" class="btn-secondary" onclick="weighWax('solid')">
+                הנח כלי עם פרפין מוצק
               </button>
             </div>
-            <div id="scale-result-text" style="margin-top: 10px; font-size: 0.92rem; color: #e0f2fe; font-weight: 600;">
-              מסת הכלי עם השעווה הנוזלית: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).
+            <div id="scale-result-text" class="scale-result">
+              מסת הכלי עם הפרפין הנוזלי: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).
             </div>
             <div>
-              <span class="mass-badge">⚖️ מסת השעווה אינה משתנה במעבר מנוזל למוצק!</span>
+              <span class="mass-badge">⚖️ מסת הפרפין אינה משתנה במעבר מנוזל למוצק!</span>
             </div>
           </div>
 
-          <div style="display: flex; justify-content: center;">
-            <svg viewBox="0 0 280 185" width="100%" style="max-width: 270px; height: auto;">
-              <!-- כלי זכוכית מלבני שקוף על צלחת המאזניים -->
+          <div class="scale-center">
+            <svg class="scale-svg" viewBox="0 0 280 185" role="img" aria-label="מאזניים דיגיטליים המציגים 120.0 גרם">
               <rect x="76" y="20" width="128" height="82" rx="10" fill="rgba(186,230,253,0.12)" stroke="#bae6fd" stroke-width="2.2" />
-              <path id="scale-wax-shape" d="M80 46 L200 46 L200 98 L80 98 Z" fill="#f59e0b" />
-              <path id="scale-wax-shade" d="" fill="#92400e" opacity="0.45" />
-              <line x1="86" y1="28" x2="86" y2="94" stroke="rgba(255,255,255,0.38)" stroke-width="2.5" stroke-linecap="round" />
+              <path id="scale-wax-shape" d="M80 46 L200 46 L200 98 L80 98 Z" fill="#f8fafc" />
+              <path id="scale-wax-shade" d="" fill="#cbd5e1" opacity="0.85" />
+              <line x1="86" y1="28" x2="86" y2="94" stroke="rgba(255,255,255,0.48)" stroke-width="2.5" stroke-linecap="round" />
 
-              <!-- צלחת וגוף המאזניים -->
               <rect x="64" y="103" width="152" height="8" rx="4" fill="#94a3b8" />
               <rect x="128" y="111" width="24" height="12" fill="#64748b" />
               <rect x="44" y="123" width="192" height="52" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2" />
 
-              <!-- צג דיגיטלי -->
               <rect x="78" y="133" width="124" height="32" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
               <text id="scale-digital-readout" x="140" y="155" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="18" font-weight="bold">
                 120.0 g
@@ -1082,102 +1230,129 @@
       </div>
 
       <div class="nav-footer">
-        <button class="btn-secondary" onclick="goToScreen(3)">חזרה לתחנה 3</button>
-        <button class="btn-primary" onclick="goToScreen(5)">המשך לתחנה 5: פתרון התעלומה ←</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(3)">חזרה לתחנה 3</button>
+        <button type="button" class="btn-primary" onclick="goToScreen(5)">המשך לתחנה 5: פתרון התעלומה ←</button>
       </div>
     </section>
 
     <!-- תחנה 5 – פתרון התעלומה -->
     <section id="screen-5" class="screen">
       <div class="screen-header">
-        <span class="station-tag">תחנה 5 מתוך 5 • סיום החקירה</span>
+        <span class="station-tag">תחנה 5 מתוך 5 • כרטיס מסקנה וסיום החקירה</span>
         <h2 class="station-title">פתרון התעלומה</h2>
       </div>
 
       <div class="narration-box">
-        <span class="narration-label">מסקנת החקירה</span>
-        המפלצת חפה מפשע! השעווה נשארה בדיוק אותו חומר, והמסה שלה לא השתנתה כלל (120.0 גרם). כשהיא מתקררת ומשנה מצב צבירה מנוזל למוצק, החלקיקים קרובים יותר זה לזה ומסודרים יותר – ולכן נוצר השקע הקעור.
+        <span class="narration-label">בדיקת מסקנה מדעית</span>
+        בחרו את ההסבר המדעי המדויק ביותר למה שראינו מהיציקה ועד להתמצקות:
+      </div>
+
+      <div class="checkpoint-card" style="margin-top: 0; margin-bottom: 14px;">
+        <div class="checkpoint-title">כרטיס מסקנה: איזה הסבר הכי מדויק?</div>
+        <div class="controls-row controls-row--flush">
+          <button type="button" class="mini-choice" data-conc="eaten" onclick="chooseConclusion(this)">
+            המפלצת אכלה חלק מהשעווה ולכן המסה קטנה
+          </button>
+          <button type="button" class="mini-choice" data-conc="solidify" onclick="chooseConclusion(this)">
+            הפרפין התקרר והתמצק, חלקיקיו התקרבו והסתדרו, נוצר שקע במרכז והמסה נשארה 120.0 גרם
+          </button>
+        </div>
+        <div id="conclusion-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
       </div>
 
       <div class="scene-box">
         <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="כלי הזכוכית המלבני השקוף והמפלצת מתקרבת, קורצת בעין ובורחת לצד הימני">
-          <rect x="0" y="0" width="720" height="320" fill="#0d1220" />
-          <ellipse cx="360" cy="282" rx="220" ry="20" fill="rgba(0,0,0,0.65)" />
+          <rect x="0" y="0" width="720" height="320" fill="#151b30" />
+          <ellipse cx="360" cy="282" rx="220" ry="20" fill="rgba(8,11,22,0.55)" />
 
-          <!-- כלי זכוכית מלבני שקוף ואחיד ובו הנר השקוע קלות -->
+          <!-- כלי זכוכית מלבני שקוף ואחיד ובו הפרפין הלבן השקוע קלות -->
           <rect x="175" y="155" width="235" height="120" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-          <path d="M180 178 L253 178 Q292.5 196 332 178 L405 178 L405 270 L180 270 Z" fill="#f59e0b" />
-          <path d="M253 178 Q292.5 196 332 178 Q292.5 186 253 178 Z" fill="#92400e" opacity="0.45" />
+          <path d="M180 178 L253 178 Q292.5 196 332 178 L405 178 L405 270 L180 270 Z" fill="#f8fafc" />
+          <path d="M253 178 Q292.5 196 332 178 Q292.5 186 253 178 Z" fill="#cbd5e1" opacity="0.85" />
           <line x1="180" y1="168" x2="405" y2="168" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.75" />
-          <line x1="188" y1="164" x2="188" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="188" y1="164" x2="188" y2="262" stroke="rgba(255,255,255,0.48)" stroke-width="2.8" stroke-linecap="round" />
 
           <!-- המפלצת מתקרבת, קורצת ובורחת לצד הימני -->
           <g id="s5-monster-group" transform="translate(495, 195) scale(1)">
-            <!-- יד שמאל מנופפת לשלום -->
             <g class="anim-hand-wave">
-              <path d="M-47 -13 Q-82 -44 -92 -76" fill="none" stroke="#7c62b3" stroke-width="11" stroke-linecap="round" />
+              <path d="M-47 -13 Q-82 -44 -92 -76" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round" />
               <path d="M-92 -76 L-104 -92 M-92 -76 L-90 -96 M-92 -76 L-78 -90" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round" />
             </g>
 
-            <!-- יד ימין מורמת בהפתעה -->
             <g>
-              <path d="M47 -13 Q80 -42 88 -72" fill="none" stroke="#7c62b3" stroke-width="11" stroke-linecap="round" />
+              <path d="M47 -13 Q80 -42 88 -72" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round" />
               <path d="M88 -72 L74 -86 M88 -72 L86 -92 M88 -72 L100 -88" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round" />
             </g>
 
-            <!-- גוף וראש -->
-            <path d="M-50 59 Q-57 -53 0 -79 Q57 -53 50 59 Q25 45 0 61 Q-25 45 -50 59 Z" fill="#1e1730" stroke="#7c62b3" stroke-width="2.2" />
-            <path d="M-37 -67 L-57 -111 L-19 -77 Z" fill="#1e1730" stroke="#7c62b3" stroke-width="1.6" />
-            <path d="M37 -67 L59 -111 L19 -77 Z" fill="#1e1730" stroke="#7c62b3" stroke-width="1.6" />
+            <path d="M-50 59 Q-57 -53 0 -79 Q57 -53 50 59 Q25 45 0 61 Q-25 45 -50 59 Z" fill="#251d3b" stroke="#8b74ba" stroke-width="2.2" />
+            <path d="M-37 -67 L-57 -111 L-19 -77 Z" fill="#251d3b" stroke="#8b74ba" stroke-width="1.6" />
+            <path d="M37 -67 L59 -111 L19 -77 Z" fill="#251d3b" stroke="#8b74ba" stroke-width="1.6" />
 
-            <!-- עין שמאל פתוחה -->
             <circle cx="-20" cy="-42" r="10.5" fill="#fef08a" />
-            <circle cx="-20" cy="-42" r="3.8" fill="#111827" />
+            <circle cx="-20" cy="-42" r="3.8" fill="#14192b" />
 
-            <!-- עין ימין פתוחה -->
             <g id="s5-right-eye-open">
               <circle cx="20" cy="-42" r="10.5" fill="#fef08a" />
-              <circle cx="20" cy="-42" r="3.8" fill="#111827" />
+              <circle cx="20" cy="-42" r="3.8" fill="#14192b" />
             </g>
 
-            <!-- עין ימין קורצת -->
             <g id="s5-right-eye-wink" style="display: none;">
               <path d="M10 -42 Q20 -51 30 -42" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round" />
               <path d="M27 -44 L34 -48 M28 -40 L35 -41" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
             </g>
 
-            <!-- פה מופתע -->
-            <ellipse id="s5-mouth-surprised" cx="0" cy="-10" rx="8" ry="11" fill="none" stroke="#c4b5fd" stroke-width="2.5" />
-            <!-- חיוך שובב בזמן הקריצה -->
+            <ellipse id="s5-mouth-surprised" cx="0" cy="-10" rx="8" ry="11" fill="none" stroke="#ddd6fe" stroke-width="2.5" />
             <path id="s5-mouth-smile" d="M-22 -14 Q0 6 22 -14" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" style="display: none;" />
           </g>
         </svg>
       </div>
 
       <div class="controls-row">
-        <button class="btn-secondary" onclick="replayEndingSequence()">🎬 הפעל אנימציה וקולות מחדש</button>
+        <button type="button" class="btn-secondary" onclick="replayEndingSequence()">🎬 הפעל אנימציה וקולות מחדש</button>
       </div>
 
       <div class="ending-banner">
-        <div class="big-ending">התעלומה נפתרה – לא מפלצת, אלא שינוי במצב הצבירה של החומר!</div>
-        <div style="color: var(--text-muted); font-size: 0.92rem;">
-          השעווה נשארה בדיוק אותו חומר ומסתה נשמרה במלואה (120.0 גרם); המעבר מנוזל למוצק קירב וסידר את חלקיקיה, ולכן נוצר השקע הקעור.
-        </div>
+        <div class="big-ending">התעלומה נפתרה – לא מפלצת, אלא התקררות והתמצקות של הפרפין!</div>
+        <p class="ending-summary">
+          שעוות הפרפין נשארה בדיוק אותו חומר ומסתה נשמרה במלואה (120.0 גרם); כשהיא התקררה והתמצקה, חלקיקיה התקרבו והסתדרו בצפיפות רבה יותר, ולכן נוצר השקע.
+        </p>
       </div>
 
-      <div class="credit-line">עריכה: מילכה ברקו גרש</div>
+      <div class="credit-line">מילכה ברקו גרש</div>
 
       <div class="nav-footer">
-        <button class="btn-secondary" onclick="goToScreen(4)">חזרה לתחנה 4</button>
-        <button class="btn-primary" onclick="goToScreen(0)">התחל חקירה מחדש</button>
+        <button type="button" class="btn-secondary" onclick="goToScreen(4)">חזרה לתחנה 4</button>
+        <button type="button" class="btn-primary" onclick="goToScreen(0)">התחל חקירה מחדש</button>
       </div>
     </section>
   </main>
 
   <script>
+    const HYPOTHESIS_FEEDBACK = {
+      evaporation: "השערה מעניינת! נבדוק בהמשך אם השעווה באמת התאדתה או שמשהו אחר קרה לחלקיקים שלה (ונשווה את המסה של 120.0 גרם).",
+      monster: "השערה דרמטית! המפלצת היא החשודה המרכזית, אבל לפני שמאשימים – נבדוק מה קורה לפרפין כשהוא מתקרר ומתמצק.",
+      particles: "כיוון חקירה מצוין! נמשיך לתחנות הבאות כדי לבדוק מה משתנה בפרפין כשהוא מתקרר ומתמצק."
+    };
+
+    const evidenceChoices = { 1: null, 2: null };
+
     let currentScreen = 0;
     let soundEnabled = true;
     let audioCtx = null;
+    let s1Timer = null;
+    let endingTimeouts = [];
+    let spotlightOn = false;
+
+    function clearAllActiveTimers() {
+      if (s1Timer) {
+        clearInterval(s1Timer);
+        s1Timer = null;
+      }
+      if (endingTimeouts.length > 0) {
+        endingTimeouts.forEach((id) => clearTimeout(id));
+        endingTimeouts = [];
+      }
+    }
 
     function ensureAudioContext() {
       if (!soundEnabled) return null;
@@ -1196,6 +1371,8 @@
     function toggleSound() {
       soundEnabled = !soundEnabled;
       const btn = document.getElementById("audioToggleBtn");
+      const isMuted = !soundEnabled;
+      btn.setAttribute("aria-pressed", String(isMuted));
       if (soundEnabled) {
         ensureAudioContext();
         btn.textContent = "🔊 צליל פעיל";
@@ -1270,82 +1447,31 @@
       playTone(392.0, 0.45, "triangle", 0.16, null, 0.2);
     }
 
-    // Hero Screen Interactive Steps: Pour -> Observe after 5 hours
-    let heroTimer = null;
-    function pourLiquidWaxHero() {
-      if (heroTimer) clearInterval(heroTimer);
-      playPourSound();
-
-      const stream = document.getElementById("hero-pour-stream");
-      const waxBody = document.getElementById("hero-wax-body");
-      const hollowShade = document.getElementById("hero-hollow-shade");
-      const origLine = document.getElementById("hero-orig-line");
-      const origLabel = document.getElementById("hero-orig-label");
-      const monster = document.getElementById("hero-monster");
-      const status = document.getElementById("hero-status-text");
-      const sub = document.getElementById("hero-subtitle");
-
-      monster.style.display = "none";
-      hollowShade.setAttribute("d", "");
-      origLine.setAttribute("opacity", "0");
-      origLabel.setAttribute("opacity", "0");
-      stream.setAttribute("opacity", "0.95");
-      status.textContent = "יוצקים שעוות פרפין נוזלית חמה לתוך הכלי השקוף...";
-      sub.textContent = "השעווה הנוזלית ממלאת את כלי הזכוכית המלבני השקוף עד למפלס ישר.";
-
-      let fill = 0;
-      heroTimer = setInterval(() => {
-        fill += 5;
-        const currentTop = Math.round(267 - (fill / 100) * (267 - 168));
-        waxBody.setAttribute("d", `M240 ${currentTop} L480 ${currentTop} L480 267 L240 267 Z`);
-        if (fill >= 100) {
-          clearInterval(heroTimer);
-          stream.setAttribute("opacity", "0");
-          status.textContent = "הכלי מלא בשעווה נוזלית! כעת לחצו על \"תצפית בכלי אחרי 5 שעות\".";
-        }
-      }, 45);
-    }
-
-    function observeAfter5HoursHero() {
-      if (heroTimer) clearInterval(heroTimer);
-      playSuspenseCue();
-
-      const stream = document.getElementById("hero-pour-stream");
-      const waxBody = document.getElementById("hero-wax-body");
-      const hollowShade = document.getElementById("hero-hollow-shade");
-      const origLine = document.getElementById("hero-orig-line");
-      const origLabel = document.getElementById("hero-orig-label");
-      const monster = document.getElementById("hero-monster");
-      const status = document.getElementById("hero-status-text");
-      const sub = document.getElementById("hero-subtitle");
-
-      stream.setAttribute("opacity", "0");
-      origLine.setAttribute("opacity", "0.85");
-      origLabel.setAttribute("opacity", "0.95");
-      monster.style.display = "block";
-
-      // Small concave depression in the center after 5 hours
-      waxBody.setAttribute("d", "M240 176 L318 176 Q360 198 402 176 L480 176 L480 267 L240 267 Z");
-      hollowShade.setAttribute("d", "M318 176 Q360 198 402 176 Q360 186 318 176 Z");
-
-      status.textContent = "תצפית אחרי 5 שעות: השעווה התקשתה, ונוצר שקע קעור במרכזה!";
-      sub.textContent = "מפלס השעווה ירד ונוצר שקע קעור קטן – וצל מסתורי מציץ מאחורי הכלי...";
-    }
-
     function goToScreen(stepIndex) {
+      clearAllActiveTimers();
       currentScreen = stepIndex;
+
       document.querySelectorAll(".screen").forEach((sec, idx) => {
         sec.classList.toggle("active", idx === stepIndex);
       });
       document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.step) === stepIndex);
+        const isCurrent = Number(btn.dataset.step) === stepIndex;
+        btn.classList.toggle("active", isCurrent);
+        if (isCurrent) {
+          btn.setAttribute("aria-current", "step");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
       });
 
       if (stepIndex === 1) {
         replayStation1Pour();
       } else if (stepIndex === 2) {
         playSuspenseCue();
+      } else if (stepIndex === 3) {
+        configureHiDPICanvas("liquidCanvas");
       } else if (stepIndex === 4) {
+        configureHiDPICanvas("solidCanvas");
         replayCoolingTransition();
         weighWax("liquid", true);
       } else if (stepIndex === 5) {
@@ -1358,10 +1484,8 @@
       goToScreen(1);
     }
 
-    // Station 1 Animation: Pouring -> Observation after 5 hours (small concave hollow)
-    let s1Timer = null;
     function replayStation1Pour() {
-      if (s1Timer) clearInterval(s1Timer);
+      clearAllActiveTimers();
       playPourSound();
       const stream = document.getElementById("pour-stream");
       const surface = document.getElementById("s1-wax-surface");
@@ -1374,7 +1498,7 @@
       origLine.setAttribute("opacity", "0");
       origLabel.setAttribute("opacity", "0");
       shade.setAttribute("d", "");
-      label.textContent = "שלב 1: יציקת שעוות פרפין נוזלית לכלי השקוף...";
+      label.textContent = "שלב 1: יציקת פרפין נוזלי (120.0 גרם) לכלי השקוף...";
 
       let fill = 0;
       s1Timer = setInterval(() => {
@@ -1383,14 +1507,15 @@
         surface.setAttribute("d", `M240 ${currentTop} L480 ${currentTop} L480 267 L240 267 Z`);
         if (fill >= 100) {
           clearInterval(s1Timer);
+          s1Timer = null;
           stream.setAttribute("opacity", "0");
-          label.textContent = "הכלי מלא בשעווה נוזלית – לחצו על \"תצפית בכלי אחרי 5 שעות\".";
+          label.textContent = "הכלי מלא בפרפין נוזלי (120.0 גרם) – לחצו על \"תצפית לאחר התקררות והתמצקות\".";
         }
       }, 45);
     }
 
-    function showStation1After5Hours() {
-      if (s1Timer) clearInterval(s1Timer);
+    function showStation1AfterCooling() {
+      clearAllActiveTimers();
       playSuspenseCue();
       const stream = document.getElementById("pour-stream");
       const surface = document.getElementById("s1-wax-surface");
@@ -1402,19 +1527,32 @@
       stream.setAttribute("opacity", "0");
       origLine.setAttribute("opacity", "0.85");
       origLabel.setAttribute("opacity", "0.95");
-      label.textContent = "אחרי 5 שעות: השעווה התקשתה ונוצר שקע קעור במרכזה!";
+      label.textContent = "לאחר שהתקרר והתמצק: נוצר שקע במרכז ונדמה שחלק מהפרפין חסר.";
 
       surface.setAttribute("d", "M240 176 L318 176 Q360 198 402 176 L480 176 L480 267 L240 267 Z");
       shade.setAttribute("d", "M318 176 Q360 198 402 176 Q360 186 318 176 Z");
     }
 
-    function selectHypothesis(btnEl, msg) {
+    function selectHypothesis(btnEl) {
+      const key = btnEl.dataset.hyp;
+      const msg = HYPOTHESIS_FEEDBACK[key] || "";
       playTone(520, 0.14, "sine", 0.14);
       document.querySelectorAll(".hyp-btn").forEach((b) => b.classList.remove("selected"));
       btnEl.classList.add("selected");
       const fb = document.getElementById("hyp-feedback");
       fb.textContent = msg;
       fb.classList.add("show");
+    }
+
+    function toggleMonsterSpotlight() {
+      spotlightOn = !spotlightOn;
+      const overlay = document.getElementById("s2-spotlight");
+      const btn = document.getElementById("spotlightToggleBtn");
+      overlay.classList.toggle("active", spotlightOn);
+      btn.setAttribute("aria-pressed", String(spotlightOn));
+      btn.classList.toggle("active-choice", spotlightOn);
+      btn.textContent = spotlightOn ? "🔦 כבה פנס על המפלצת" : "🔦 פנס על המפלצת";
+      playTone(spotlightOn ? 740 : 480, 0.12, "sine", 0.14);
     }
 
     function triggerFlash() {
@@ -1429,7 +1567,72 @@
       }, 500);
     }
 
-    // Station 4: Digital Scale weighing liquid vs solid wax
+    function pickEvidence(btnEl) {
+      const evId = Number(btnEl.dataset.ev);
+      const val = btnEl.dataset.val;
+      evidenceChoices[evId] = val;
+      playTone(560, 0.11, "sine", 0.12);
+
+      document.querySelectorAll(`.mini-choice[data-ev="${evId}"]`).forEach((b) => {
+        b.classList.toggle("picked", b === btnEl);
+      });
+
+      const fb = document.getElementById("evidence-feedback");
+      if (evidenceChoices[1] && evidenceChoices[2]) {
+        if (evidenceChoices[1] === "cooling" && evidenceChoices[2] === "monster") {
+          fb.textContent = "בדיקה מדויקת: צל בלילה הוא רק תצפית מעניינת, בעוד שהשקע במרכז אחרי התמצקות מצביע על תהליך בחומר עצמו. נמשיך למודל החלקיקים!";
+        } else {
+          fb.textContent = "כדאי לבדוק שוב: השקע המרכזי אחרי התמצקות קשור לשינוי בחומר בזמן הקירור, והצל בלילה הוא ראיה עקיפה בלבד.";
+        }
+        fb.classList.add("show");
+      }
+    }
+
+    function answerLiquidChallenge(btnEl) {
+      const ans = btnEl.dataset.liqQ;
+      playTone(580, 0.12, "sine", 0.13);
+      document.querySelectorAll(".mini-choice[data-liq-q]").forEach((b) => {
+        b.classList.toggle("picked", b === btnEl);
+      });
+      const fb = document.getElementById("liquid-challenge-fb");
+      if (ans === "slide") {
+        fb.textContent = "נכון! בנוזל החלקיקים קרובים מאוד ומחליקים זה לצד זה בתחתית הכלי – מספרם נשאר 48 והמסה 120.0 גרם.";
+      } else {
+        fb.textContent = "לא בדיוק: בגז החלקיקים רחוקים ונעים בחופשיות לכל הכיוונים. בנוזל הם קרובים ומחליקים זה לצד זה.";
+      }
+      fb.classList.add("show");
+    }
+
+    function predictMass(btnEl) {
+      const pred = btnEl.dataset.pred;
+      playTone(620, 0.12, "sine", 0.13);
+      document.querySelectorAll(".mini-choice[data-pred]").forEach((b) => {
+        b.classList.toggle("picked", b === btnEl);
+      });
+      const fb = document.getElementById("mass-prediction-fb");
+      if (pred === "same") {
+        fb.textContent = "ניבוי מצוין! מכיוון שכל 48 החלקיקים נשארו בכלי ולא נוסף או נגרע פרפין, המסה נשארת 120.0 גרם. נסו ללחוץ על שקילת הפרפין המוצק.";
+      } else {
+        fb.textContent = "נבדוק במאזניים! שינוי בסידור ובמרחק בין החלקיקים משנה את הנפח ויוצר שקע – אבל האם מספר החלקיקים השתנה?";
+      }
+      fb.classList.add("show");
+    }
+
+    function chooseConclusion(btnEl) {
+      const choice = btnEl.dataset.conc;
+      playTone(660, 0.13, "sine", 0.14);
+      document.querySelectorAll(".mini-choice[data-conc]").forEach((b) => {
+        b.classList.toggle("picked", b === btnEl);
+      });
+      const fb = document.getElementById("conclusion-fb");
+      if (choice === "solidify") {
+        fb.textContent = "מסקנה מדעית מדויקת: הפרפין התקרר והתמצק, חלקיקיו התקרבו והסתדרו, נוצר שקע במרכז – והמסה נשארה 120.0 גרם.";
+      } else {
+        fb.textContent = "המאזניים הראו 120.0 גרם גם אחרי ההתמצקות – כלומר השעווה לא נאכלה ולא נעלמה, אלא התקררה והתמצקה.";
+      }
+      fb.classList.add("show");
+    }
+
     function weighWax(state, silent = false) {
       if (!silent) playScaleBeep();
       const btnLiq = document.getElementById("weighLiquidBtn");
@@ -1445,22 +1648,19 @@
         waxShape.setAttribute("d", "M80 46 L200 46 L200 98 L80 98 Z");
         waxShade.setAttribute("d", "");
         readout.textContent = "120.0 g";
-        resultText.innerHTML = "מסת הכלי עם השעווה הנוזלית: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).";
+        resultText.innerHTML = "מסת הכלי עם הפרפין הנוזלי: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).";
       } else {
         btnSol.classList.add("active-choice");
         btnLiq.classList.remove("active-choice");
         waxShape.setAttribute("d", "M80 51 L118 51 Q140 62 162 51 L200 51 L200 98 L80 98 Z");
         waxShade.setAttribute("d", "M118 51 Q140 62 162 51 Q140 56 118 51 Z");
         readout.textContent = "120.0 g";
-        resultText.innerHTML = "מסת הכלי עם השעווה המוצקה אחרי 5 שעות: <strong>120.0 גרם</strong> – בדיוק אותה מסה!";
+        resultText.innerHTML = "מסת הכלי עם הפרפין המוצק אחרי שהתקרר והתמצק: <strong>120.0 גרם</strong> – בדיוק אותה מסה!";
       }
     }
 
-    // Station 5: Monster approaches close, winks, and runs away to the right
-    let endingTimeouts = [];
     function replayEndingSequence() {
-      endingTimeouts.forEach((id) => clearTimeout(id));
-      endingTimeouts = [];
+      clearAllActiveTimers();
 
       const monsterGroup = document.getElementById("s5-monster-group");
       const eyeOpen = document.getElementById("s5-right-eye-open");
@@ -1468,7 +1668,6 @@
       const mouthSurprised = document.getElementById("s5-mouth-surprised");
       const mouthSmile = document.getElementById("s5-mouth-smile");
 
-      // Step 1: Surprised on the right
       monsterGroup.style.transition = "none";
       monsterGroup.style.transform = "translate(505px, 198px) scale(0.95)";
       eyeOpen.style.display = "block";
@@ -1477,7 +1676,6 @@
       mouthSmile.style.display = "none";
       playVictoryChord();
 
-      // Step 2: Approaches close to the front center
       endingTimeouts.push(
         setTimeout(() => {
           monsterGroup.style.transition = "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)";
@@ -1485,7 +1683,6 @@
         }, 700)
       );
 
-      // Step 3: Winks playfully with a smile
       endingTimeouts.push(
         setTimeout(() => {
           eyeOpen.style.display = "none";
@@ -1496,7 +1693,6 @@
         }, 1950)
       );
 
-      // Step 4: Runs away quickly to the right side
       endingTimeouts.push(
         setTimeout(() => {
           playRunAwaySound();
@@ -1506,14 +1702,30 @@
       );
     }
 
-    // Particle Simulations (Stations 3 & 4)
+    const LOGICAL_W = 320;
+    const LOGICAL_H = 230;
     const PARTICLE_RADIUS = 8.5;
-    const NUM_PARTICLES = 48; // 8 columns x 6 rows
+    const NUM_PARTICLES = 48;
 
     const BOX_LEFT = 76;
     const BOX_RIGHT = 244;
     const BOX_BOTTOM = 205;
     const LIQUID_TOP = 104;
+
+    function configureHiDPICanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const targetW = Math.round(LOGICAL_W * dpr);
+      const targetH = Math.round(LOGICAL_H * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return ctx;
+    }
 
     class LiquidParticle {
       constructor(i) {
@@ -1547,24 +1759,34 @@
         this.y += this.vy;
       }
 
-      resolveNeighbors(particles) {
-        const minDist = PARTICLE_RADIUS * 2.04;
-        for (let i = 0; i < particles.length; i++) {
-          const other = particles[i];
-          if (other === this) continue;
-          const dx = this.x - other.x;
-          const dy = this.y - other.y;
+      clampToVessel() {
+        this.x = Math.max(BOX_LEFT + PARTICLE_RADIUS, Math.min(BOX_RIGHT - PARTICLE_RADIUS, this.x));
+        this.y = Math.max(LIQUID_TOP + PARTICLE_RADIUS, Math.min(BOX_BOTTOM - PARTICLE_RADIUS, this.y));
+      }
+    }
+
+    function resolveLiquidPairs(particles) {
+      const minDist = PARTICLE_RADIUS * 2.04;
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy) || 0.001;
           if (dist < minDist) {
             const overlap = (minDist - dist) * 0.42;
             const nx = dx / dist;
             const ny = dy / dist;
-            this.x += nx * overlap;
-            this.y += ny * overlap;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
           }
         }
-        this.x = Math.max(BOX_LEFT + PARTICLE_RADIUS, Math.min(BOX_RIGHT - PARTICLE_RADIUS, this.x));
-        this.y = Math.max(LIQUID_TOP + PARTICLE_RADIUS, Math.min(BOX_BOTTOM - PARTICLE_RADIUS, this.y));
+      }
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].clampToVessel();
       }
     }
 
@@ -1619,7 +1841,7 @@
       ctx.fillStyle = "rgba(186, 230, 253, 0.06)";
       ctx.fillRect(BOX_LEFT, 28, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - 28);
 
-      ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+      ctx.fillStyle = "rgba(248, 250, 252, 0.14)";
       ctx.fillRect(BOX_LEFT, liquidLevelY, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - liquidLevelY);
 
       ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
@@ -1644,58 +1866,58 @@
       ctx.arc(x, y, PARTICLE_RADIUS, 0, Math.PI * 2);
       ctx.fillStyle = fillColor;
       ctx.fill();
-      ctx.lineWidth = 1.3;
-      ctx.strokeStyle = "#fef9c3";
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "#94a3b8";
       ctx.stroke();
     }
 
     function animationLoop() {
-      const lCanvas = document.getElementById("liquidCanvas");
-      if (lCanvas) {
-        const lCtx = lCanvas.getContext("2d");
-        if (liquidRunning) {
-          for (let iter = 0; iter < 2; iter++) {
-            for (let i = 0; i < liquidParticles.length; i++) liquidParticles[i].step();
-            for (let i = 0; i < liquidParticles.length; i++) liquidParticles[i].resolveNeighbors(liquidParticles);
+      if (currentScreen === 3) {
+        const lCtx = configureHiDPICanvas("liquidCanvas");
+        if (lCtx) {
+          if (liquidRunning) {
+            for (let iter = 0; iter < 2; iter++) {
+              for (let i = 0; i < liquidParticles.length; i++) liquidParticles[i].step();
+              resolveLiquidPairs(liquidParticles);
+            }
+          }
+          drawTransparentVessel(lCtx, LOGICAL_W, LOGICAL_H, LIQUID_TOP, "חלקיקים קרובים ומחליקים זה לצד זה (נוזל)");
+          for (let i = 0; i < liquidParticles.length; i++) {
+            drawParticleCircle(lCtx, liquidParticles[i].x, liquidParticles[i].y, "#f8fafc");
           }
         }
-        drawTransparentVessel(lCtx, lCanvas.width, lCanvas.height, LIQUID_TOP, "חלקיקים קרובים ומחליקים זה לצד זה (נוזל)");
-        for (let i = 0; i < liquidParticles.length; i++) {
-          drawParticleCircle(lCtx, liquidParticles[i].x, liquidParticles[i].y, "#f59e0b");
-        }
-      }
+      } else if (currentScreen === 4) {
+        const sCtx = configureHiDPICanvas("solidCanvas");
+        if (sCtx) {
+          if (solidRunning) {
+            coolingProgress = Math.min(1, coolingProgress + 0.009);
 
-      const sCanvas = document.getElementById("solidCanvas");
-      if (sCanvas) {
-        const sCtx = sCanvas.getContext("2d");
-        if (solidRunning) {
-          coolingProgress = Math.min(1, coolingProgress + 0.009);
+            for (let i = 0; i < NUM_PARTICLES; i++) {
+              const target = solidTargets[i];
+              const cur = solidCurrent[i];
 
-          for (let i = 0; i < NUM_PARTICLES; i++) {
-            const target = solidTargets[i];
-            const cur = solidCurrent[i];
+              const baseX = cur.x + (target.x - cur.x) * 0.07;
+              const baseY = cur.y + (target.y - cur.y) * 0.07;
 
-            const baseX = cur.x + (target.x - cur.x) * 0.07;
-            const baseY = cur.y + (target.y - cur.y) * 0.07;
+              const jitterAmp = coolingProgress < 0.9 ? 1.5 : 1.05;
+              const jx = (Math.random() - 0.5) * jitterAmp;
+              const jy = (Math.random() - 0.5) * jitterAmp;
 
-            const jitterAmp = coolingProgress < 0.9 ? 1.5 : 1.05;
-            const jx = (Math.random() - 0.5) * jitterAmp;
-            const jy = (Math.random() - 0.5) * jitterAmp;
-
-            cur.x = baseX + jx;
-            cur.y = baseY + jy;
+              cur.x = baseX + jx;
+              cur.y = baseY + jy;
+            }
           }
-        }
 
-        const poolTop = LIQUID_TOP + coolingProgress * 10;
-        const statusLabel =
-          coolingProgress < 0.9
-            ? "מתקרר: החלקיקים מתקרבים ומסתדרים..."
-            : "מוצק: חלקיקים קרובים, מסודרים ורוטטים במקום";
+          const poolTop = LIQUID_TOP + coolingProgress * 10;
+          const statusLabel =
+            coolingProgress < 0.9
+              ? "מתקרר ומתמצק: החלקיקים מתקרבים ומסתדרים..."
+              : "מוצק: חלקיקים קרובים, מסודרים ורוטטים במקום";
 
-        drawTransparentVessel(sCtx, sCanvas.width, sCanvas.height, poolTop, statusLabel);
-        for (let i = 0; i < solidCurrent.length; i++) {
-          drawParticleCircle(sCtx, solidCurrent[i].x, solidCurrent[i].y, "#f59e0b");
+          drawTransparentVessel(sCtx, LOGICAL_W, LOGICAL_H, poolTop, statusLabel);
+          for (let i = 0; i < solidCurrent.length; i++) {
+            drawParticleCircle(sCtx, solidCurrent[i].x, solidCurrent[i].y, "#f8fafc");
+          }
         }
       }
 
