@@ -58,7 +58,7 @@ input[type=range]{width:100%;accent-color:#d2a354}
 .end b{display:block;font-size:1.15rem;color:#fffbeb;margin-bottom:4px}
 .credit{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:var(--mu);font-weight:600}
 .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:#000;margin-top:10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#xm{position:fixed;left:0;bottom:10vh;z-index:30;pointer-events:none;display:none;transform:translateX(calc(100vw - 240px))}#xm.show{display:block}#xm.go{animation:cross 7s linear forwards}
+#xm{position:fixed;left:0;bottom:10vh;z-index:30;pointer-events:none;display:none;transform:translateX(calc(100vw - 240px))}#xm.show{display:block}#xm.go{animation:cross 4.5s linear forwards}
 @keyframes cross{from{transform:translateX(calc(100vw - 240px))}to{transform:translateX(-300px)}}
 .susx .pup{animation:dart 3.4s ease-in-out infinite}.susx .claw{animation:reach 3.2s ease-in-out infinite;transform-origin:right center;transform-box:fill-box}.susx .eye{animation:glow 5s infinite}
 #cf{position:fixed;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;background:none;pointer-events:none;z-index:40;display:none}
@@ -207,9 +207,7 @@ function vessel(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${
 function wax(x,y,w,h,edge,dent,fill){return `<path d="M${x+5} ${y+h-5}V${edge}Q${x+w/2} ${edge+dent*2} ${x+w-5} ${edge}V${y+h-5}Z" fill="${fill}"/>`}
 $('#xm').innerHTML=`<svg viewBox="-140 -125 300 205" width="230">${monster('sus','susx','translate(0,0)')}</svg>`;
 let sq=[];
-function afterVideo(){sq.forEach(clearTimeout);sq=[];const xm=$('#xm');xm.className='';$('#sus0').style.display='none';$('#q0').style.display='block';tone(262,.3,.1);
- sq.push(setTimeout(()=>{$('#sus0').style.display='block';xm.className='show';eerie()},2500));
- sq.push(setTimeout(()=>{xm.className='show go'},4200))}
+function afterVideo(){sq.forEach(clearTimeout);sq=[];const xm=$('#xm');xm.className='';$('#q0').style.display='block';$('#sus0').style.display='block';void xm.offsetWidth;xm.className='show go';eerie();$('#sus0').scrollIntoView({behavior:'smooth',block:'center'})}
 /* ---------- anim helper ---------- */
 function Anim(dur,draw){let t=0,run=false,last=0;const tick=n=>{if(!run)return;t=Math.min(1,t+(n-last)/dur);last=n;draw(t);if(t>=1)run=false;else requestAnimationFrame(tick)};return{play(){if(t>=1)t=0;run=true;last=performance.now();requestAnimationFrame(tick)},pause(){run=false},reset(){run=false;t=0;draw(0)}}}
 /* ---------- station 1 ---------- */
