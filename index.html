@@ -1,1914 +1,292 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>תעלומת מפלצת הנרות – מי אכל את השעווה?</title>
-  <style>
-    :root {
-      --bg-night: #14192b;
-      --bg-night-deep: #0f1322;
-      --bg-surface: #1d243b;
-      --bg-card: #242d47;
-      --accent-amber: #f59e0b;
-      --accent-gold: #fcd34d;
-      --accent-lavender: #c4b5fd;
-      --accent-sage: #86efac;
-      --accent-sky: #93c5fd;
-      --text-main: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --border-soft: rgba(226, 232, 240, 0.16);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      min-height: 100%;
-      max-width: 100%;
-      background-color: var(--bg-night-deep);
-      color: var(--text-main);
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      max-width: 100%;
-      background: radial-gradient(circle at 50% 12%, #262242 0%, #161b2e 55%, #0e1220 100%);
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    button:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 3px solid var(--accent-gold);
-      outline-offset: 2px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(20, 25, 43, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 8px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-mini {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--accent-gold);
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      font-family: inherit;
-    }
-
-    .nav-steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      color: var(--text-main);
-      border-color: rgba(252, 211, 77, 0.5);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #14192b;
-      font-weight: 700;
-      border-color: transparent;
-    }
-
-    .audio-btn {
-      background: rgba(252, 211, 77, 0.14);
-      color: #fef3c7;
-      border: 1px solid rgba(252, 211, 77, 0.45);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .audio-btn:hover {
-      background: rgba(252, 211, 77, 0.25);
-    }
-
-    /* Main Container */
-    .stage-wrapper {
-      flex: 1;
-      width: 100%;
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 12px 12px 24px;
-      display: flex;
-      align-items: stretch;
-    }
-
-    .screen {
-      display: none;
-      width: 100%;
-      background: linear-gradient(180deg, rgba(31, 38, 62, 0.95) 0%, rgba(20, 25, 43, 0.98) 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
-      padding: 18px;
-      animation: fadeSlideIn 0.35s ease;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .screen-header {
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 10px;
-    }
-
-    .station-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      border-radius: 999px;
-      padding: 2px 10px;
-      margin-bottom: 6px;
-    }
-
-    h1.hero-title {
-      font-size: clamp(2.15rem, 6.2vw, 3.6rem);
-      font-weight: 900;
-      line-height: 1.12;
-      color: #fffbeb;
-      text-shadow: 0 2px 18px rgba(245, 158, 11, 0.25);
-      margin-bottom: 8px;
-    }
-
-    .hero-question {
-      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-top: 4px;
-    }
-
-    .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    h2.station-title {
-      font-size: clamp(1.25rem, 3.2vw, 1.9rem);
-      font-weight: 800;
-      color: #fffbeb;
-    }
-
-    .narration-box {
-      background: rgba(255, 255, 255, 0.05);
-      border-right: 4px solid var(--accent-amber);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin: 10px 0 14px;
-      font-size: 0.98rem;
-      color: var(--text-main);
-    }
-
-    .narration-label {
-      font-size: 0.74rem;
-      color: var(--accent-gold);
-      font-weight: 700;
-      margin-bottom: 2px;
-      display: block;
-    }
-
-    /* Visual Scene Frame */
-    .scene-box {
-      position: relative;
-      width: 100%;
-      background: radial-gradient(circle at 50% 35%, #27223d 0%, #151a2e 75%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      overflow: hidden;
-      min-height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.5);
-    }
-
-    .scene-svg {
-      width: 100%;
-      max-width: 720px;
-      height: auto;
-      display: block;
-    }
-
-    .vessel-svg {
-      width: 100%;
-      max-width: 280px;
-      height: auto;
-    }
-
-    .scale-svg {
-      width: 100%;
-      max-width: 270px;
-      height: auto;
-    }
-
-    .scale-center {
-      display: flex;
-      justify-content: center;
-    }
-
-    .light-flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.35), transparent 65%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .light-flash-overlay.active {
-      opacity: 1;
-    }
-
-    /* Spotlight overlay over the monster in Station 2 */
-    .spotlight-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      background: radial-gradient(
-        circle 92px at 66% 52%,
-        rgba(254, 249, 195, 0.22) 0%,
-        rgba(254, 240, 138, 0.08) 55%,
-        rgba(15, 19, 34, 0.62) 100%
-      );
-    }
-
-    .spotlight-overlay.active {
-      opacity: 1;
-    }
-
-    /* Mass Conservation Badge */
-    .mass-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(147, 197, 253, 0.14);
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      color: #e0f2fe;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-top: 10px;
-    }
-
-    .model-disclaimer {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: #fef3c7;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 8px;
-      padding: 3px 10px;
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    /* Controls & Buttons */
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      align-items: center;
-    }
-
-    .controls-row--flush {
-      margin-top: 0;
-    }
-
-    .hero-controls-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-      max-width: 340px;
-      width: 100%;
-    }
-
-    .hero-controls-stack button {
-      width: 100%;
-      text-align: center;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #14192b;
-      font-weight: 800;
-      font-size: 0.95rem;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.05);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 10px;
-      padding: 9px 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-secondary:hover,
-    .btn-secondary.active-choice {
-      background: rgba(252, 211, 77, 0.2);
-      border-color: var(--accent-gold);
-      color: #fffbeb;
-    }
-
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    /* Inquiry Cards (Station 1) */
-    .inquiry-block {
-      margin-top: 14px;
-    }
-
-    .inquiry-prompt {
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    .hypothesis-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .hyp-btn {
-      text-align: right;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text-main);
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .hyp-btn:hover {
-      border-color: var(--accent-gold);
-      background: rgba(252, 211, 77, 0.1);
-    }
-
-    .hyp-btn.selected {
-      border-color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.22);
-      font-weight: 700;
-    }
-
-    .hyp-feedback {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(147, 197, 253, 0.12);
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      color: #e0f2fe;
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .hyp-feedback.show {
-      display: block;
-    }
-
-    /* Active Inquiry Checkpoints */
-    .checkpoint-card {
-      margin-top: 14px;
-      background: rgba(20, 26, 46, 0.85);
-      border: 1px solid rgba(196, 181, 253, 0.28);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .checkpoint-title {
-      font-weight: 800;
-      color: var(--accent-lavender);
-      font-size: 0.96rem;
-      margin-bottom: 6px;
-    }
-
-    .evidence-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      margin-top: 8px;
-      font-size: 0.9rem;
-    }
-
-    .evidence-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mini-choice {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .mini-choice.picked {
-      background: rgba(196, 181, 253, 0.24);
-      border-color: var(--accent-lavender);
-      font-weight: 700;
-    }
-
-    .checkpoint-status {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      background: rgba(134, 239, 172, 0.12);
-      border: 1px solid rgba(134, 239, 172, 0.35);
-      color: #dcfce7;
-      display: none;
-    }
-
-    .checkpoint-status.show {
-      display: block;
-    }
-
-    /* Simulation Layout (Stations 3 & 4) */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .sim-panel {
-      background: rgba(18, 23, 40, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .sim-panel-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    canvas.sim-canvas {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      aspect-ratio: 320 / 230;
-      border-radius: 10px;
-      background: radial-gradient(circle at 50% 30%, #222945 0%, #13182b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      display: block;
-    }
-
-    /* Digital Scale Section (Station 4) */
-    .scale-box {
-      margin-top: 14px;
-      background: rgba(20, 27, 46, 0.92);
-      border: 1px solid rgba(147, 197, 253, 0.32);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .scale-header {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #e0f2fe;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .scale-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .scale-result {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: #e0f2fe;
-      font-weight: 600;
-    }
-
-    .scale-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      align-items: center;
-    }
-
-    @media (min-width: 680px) {
-      .scale-layout {
-        grid-template-columns: 1.1fr 0.9fr;
-      }
-    }
-
-    .caption-strip {
-      margin-top: 12px;
-      background: rgba(252, 211, 77, 0.12);
-      border: 1px solid rgba(252, 211, 77, 0.35);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      color: #fef3c7;
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    .ending-banner {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(147, 197, 253, 0.15));
-      border: 1px solid rgba(252, 211, 77, 0.45);
-      text-align: center;
-    }
-
-    .ending-banner .big-ending {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #fffbeb;
-      margin-bottom: 4px;
-    }
-
-    .ending-summary {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .credit-line {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Monster & Hand Animations */
-    @keyframes monsterStalk {
-      0% {
-        opacity: 0.35;
-        transform: translate(85px, 24px) scale(0.82);
-      }
-      25% {
-        opacity: 0.95;
-        transform: translate(26px, 6px) scale(0.96);
-      }
-      55% {
-        opacity: 1;
-        transform: translate(-14px, -8px) scale(1.06);
-      }
-      80% {
-        opacity: 0.58;
-        transform: translate(-55px, 10px) scale(0.92);
-      }
-      100% {
-        opacity: 0.35;
-        transform: translate(85px, 24px) scale(0.82);
-      }
-    }
-
-    @keyframes handReach {
-      0%, 100% {
-        transform: translate(0px, 0px) rotate(0deg);
-      }
-      45% {
-        transform: translate(-26px, 14px) rotate(-22deg);
-      }
-      75% {
-        transform: translate(-12px, 4px) rotate(-8deg);
-      }
-    }
-
-    @keyframes handStalkBack {
-      0%, 100% {
-        transform: translate(0px, 0px) rotate(0deg);
-      }
-      50% {
-        transform: translate(14px, -12px) rotate(18deg);
-      }
-    }
-
-    @keyframes handWave {
-      0%, 100% {
-        transform: rotate(0deg);
-      }
-      30% {
-        transform: rotate(22deg);
-      }
-      60% {
-        transform: rotate(-16deg);
-      }
-    }
-
-    @keyframes eyeScan {
-      0%, 100% {
-        transform: translateX(0px);
-      }
-      40% {
-        transform: translateX(-5px);
-      }
-      75% {
-        transform: translateX(5px);
-      }
-    }
-
-    @keyframes cameraPulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.02);
-      }
-    }
-
-    .anim-stalk {
-      animation: monsterStalk 5.8s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .anim-hand-reach {
-      animation: handReach 3.2s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: right top;
-    }
-
-    .anim-hand-back {
-      animation: handStalkBack 3.2s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: left top;
-    }
-
-    .anim-hand-wave {
-      animation: handWave 1.1s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: right bottom;
-    }
-
-    .anim-eyes {
-      animation: eyeScan 3.2s ease-in-out infinite;
-    }
-
-    .anim-camera {
-      animation: cameraPulse 6s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .hands-startled .anim-hand-reach {
-      transform: translate(24px, -28px) rotate(35deg) !important;
-      animation: none !important;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .screen,
-      .anim-stalk,
-      .anim-hand-reach,
-      .anim-hand-back,
-      .anim-hand-wave,
-      .anim-eyes,
-      .anim-camera {
-        animation: none !important;
-      }
-      * {
-        scroll-behavior: auto !important;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .topbar {
-        padding: 6px 8px;
-        gap: 6px;
-      }
-      .brand-mini {
-        font-size: 0.85rem;
-      }
-      .nav-btn {
-        padding: 4px 8px;
-        font-size: 0.72rem;
-      }
-      .audio-btn {
-        padding: 4px 8px;
-        font-size: 0.74rem;
-      }
-      .stage-wrapper {
-        padding: 8px 8px 18px;
-      }
-      .screen {
-        padding: 12px;
-        border-radius: 14px;
-      }
-      .scene-box {
-        min-height: 195px;
-      }
-      .narration-box {
-        font-size: 0.9rem;
-        padding: 8px 10px;
-      }
-      .hero-controls-stack {
-        max-width: 100%;
-      }
-      .controls-row button {
-        flex: 1 1 auto;
-        font-size: 0.84rem;
-        padding: 9px 10px;
-      }
-      .nav-footer {
-        flex-direction: column-reverse;
-        gap: 8px;
-      }
-      .nav-footer button {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תעלומת מפלצת הנרות – מי אכל את השעווה?</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1322;--sf:#1d243b;--amb:#d2a354;--gold:#e6cf94;--lav:#c4b5fd;--sky:#93c5fd;--tx:#f1f5f9;--mu:#cbd5e1;--bd:rgba(226,232,240,.16);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 10%,#2a2446,#161b2e 55%,#0e1220);color:var(--tx);font:16px/1.55 "Segoe UI",Tahoma,Arial,sans-serif;min-height:100dvh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(20,25,43,.95);border-bottom:1px solid var(--bd);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.top nav{display:flex;flex-wrap:wrap;gap:5px}
+.nb{background:rgba(255,255,255,.06);color:var(--mu);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px 10px;font-size:.8rem}
+.nb.on{background:linear-gradient(135deg,#b5832f,#d2a354);color:#14192b;font-weight:700;border-color:transparent}
+.snd{background:rgba(230,207,148,.14);color:#fef3c7;border:1px solid rgba(230,207,148,.45);border-radius:8px;padding:5px 10px;font-size:.8rem;font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 28px}
+.scr{display:none;background:linear-gradient(180deg,rgba(31,38,62,.95),rgba(20,25,43,.98));border:1px solid var(--bd);border-radius:18px;box-shadow:0 22px 54px rgba(0,0,0,.45);padding:18px}
+.scr.on{display:block;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;color:var(--gold);background:rgba(210,163,84,.16);border:1px solid rgba(210,163,84,.38);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);font-weight:900;line-height:1.12;color:#fffbeb;text-shadow:0 2px 18px rgba(210,163,84,.3)}
+h2{font-size:clamp(1.25rem,3.2vw,1.9rem);font-weight:800;color:#fffbeb;margin-bottom:8px}
+.q{font-weight:700;color:var(--gold);font-size:1.2rem;margin:4px 0}
+.nar{background:rgba(255,255,255,.05);border-right:4px solid var(--amb);border-radius:10px;padding:10px 14px;margin:10px 0 14px}
+.nar b.l{display:block;font-size:.75rem;color:var(--gold)}
+.scene{position:relative;background:radial-gradient(circle at 50% 35%,#27223d,#151a2e 75%);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 36px rgba(0,0,0,.5)}
+.scene svg{display:block;width:100%;height:auto;max-width:720px;margin:auto}
+.ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.ov.on{opacity:1}
+#spot{background:radial-gradient(circle 120px at 66% 50%,rgba(254,249,195,.25),rgba(254,240,138,.06) 60%,rgba(8,10,20,.7))}
+#flash{background:radial-gradient(circle at 50% 45%,rgba(254,240,138,.5),transparent 65%);transition:opacity .2s}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.bp{background:linear-gradient(135deg,#b5832f,#d2a354);color:#14192b;font-weight:800;border:0;border-radius:10px;padding:10px 18px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.bs{background:rgba(255,255,255,.08);color:var(--tx);font-weight:600;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:9px 14px}
+.bs.on,.bs:hover{background:rgba(230,207,148,.2);border-color:var(--gold)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.card{margin-top:14px;background:rgba(20,26,46,.85);border:1px solid rgba(196,181,253,.28);border-radius:12px;padding:12px 14px}
+.card h3{font-size:.98rem;color:var(--lav);margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.o{text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px;color:var(--tx);font-size:.92rem}
+.o.on{border-color:var(--gold);background:rgba(210,163,84,.22);font-weight:700}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(147,197,253,.12);border:1px solid rgba(147,197,253,.35);color:#e0f2fe;font-size:.92rem}
+.fb.on{display:block}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps span{font-size:.92rem;padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.18);color:var(--mu)}
+.steps span.on{background:var(--amb);color:#14192b;font-weight:700;border-color:var(--amb)}
+canvas{display:block;width:100%;max-width:520px;aspect-ratio:320/230;margin:8px auto;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#161c30}
+.cap{margin-top:12px;background:rgba(230,207,148,.12);border:1px solid rgba(230,207,148,.35);border-radius:10px;padding:10px 14px;font-weight:700;color:#fef3c7;text-align:center}
+.rd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:700}
+.rd span{background:rgba(147,197,253,.14);border:1px solid rgba(147,197,253,.35);border-radius:99px;padding:4px 12px;font-size:.86rem;color:#e0f2fe}
+.warn{display:inline-block;font-size:.78rem;color:#fef3c7;background:rgba(210,163,84,.15);border:1px solid rgba(210,163,84,.4);border-radius:8px;padding:3px 10px;font-weight:700}
+input[type=range]{width:100%;accent-color:#d2a354}
+.lcd{font:700 1.8rem monospace;color:#6ee7b7;background:#064e3b;border:2px solid #10b981;border-radius:8px;padding:4px 18px;display:inline-block}
+.end{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,rgba(210,163,84,.18),rgba(147,197,253,.15));border:1px solid rgba(230,207,148,.45);text-align:center}
+.end b{display:block;font-size:1.15rem;color:#fffbeb;margin-bottom:4px}
+.credit{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:var(--mu);font-weight:600}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:#000;margin-top:10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#xm{position:fixed;left:0;bottom:10vh;z-index:30;pointer-events:none;display:none;transform:translateX(calc(100vw - 240px))}#xm.show{display:block}#xm.go{animation:cross 7s linear forwards}
+@keyframes cross{from{transform:translateX(calc(100vw - 240px))}to{transform:translateX(-300px)}}
+.susx .pup{animation:dart 3.4s ease-in-out infinite}.susx .claw{animation:reach 3.2s ease-in-out infinite;transform-origin:right center;transform-box:fill-box}.susx .eye{animation:glow 5s infinite}
+#cf{position:fixed;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;background:none;pointer-events:none;z-index:40;display:none}
+/* monster */
+.mon{transform-box:fill-box}
+@keyframes creep{0%{transform:translate(70px,10px);opacity:1}30%{transform:translate(20px,0)}33%{transform:translate(23px,-4px)}36%{transform:translate(18px,2px)}62%{transform:translate(-16px,-6px)}65%{transform:translate(-12px,0)}74%{transform:translate(30px,8px);opacity:1}80%{transform:translate(62px,12px);opacity:0}92%{transform:translate(70px,10px);opacity:0}100%{transform:translate(70px,10px);opacity:1}}
+@keyframes dart{0%,100%{transform:translateX(-4px)}20%{transform:translateX(-4px)}25%{transform:translateX(5px)}55%{transform:translateX(5px)}60%{transform:translateX(-6px)}}
+@keyframes reach{0%,100%{transform:rotate(0)}45%{transform:rotate(-14deg) translateX(-18px)}50%{transform:rotate(-10deg) translateX(-16px)}}
+@keyframes glow{0%,88%,100%{opacity:1}91%{opacity:.25}94%{opacity:1}97%{opacity:.4}}
+.sus{animation:creep 6.5s ease-in-out infinite}
+.sus .pup{animation:dart 3.4s ease-in-out infinite}
+.sus .claw{animation:reach 3.2s ease-in-out infinite;transform-origin:right center;transform-box:fill-box}
+.sus .eye{animation:glow 5s infinite}
+.peek{animation:creep 8s ease-in-out infinite}
+.startle .claw{animation:none;transform:rotate(30deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){body{font-size:17.5px}.nar,.o,.bs,.bp,.cap,.fb{font-size:1.03rem}.nb{font-size:.84rem}.rd span{font-size:.95rem}.scr{padding:12px}.foot{flex-direction:column-reverse}.foot button{width:100%}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <button type="button" class="brand-mini" onclick="goToScreen(0)">🕯️ תעלומת מפלצת הנרות</button>
-    <nav class="nav-steps" aria-label="ניווט בין מסכי הלומדה">
-      <button type="button" class="nav-btn active" aria-current="step" data-step="0" onclick="goToScreen(0)">פתיחה</button>
-      <button type="button" class="nav-btn" data-step="1" onclick="goToScreen(1)">1. מה קרה?</button>
-      <button type="button" class="nav-btn" data-step="2" onclick="goToScreen(2)">2. החשודה</button>
-      <button type="button" class="nav-btn" data-step="3" onclick="goToScreen(3)">3. נוזל</button>
-      <button type="button" class="nav-btn" data-step="4" onclick="goToScreen(4)">4. מוצק ומאזניים</button>
-      <button type="button" class="nav-btn" data-step="5" onclick="goToScreen(5)">5. פתרון</button>
-    </nav>
-    <button type="button" id="audioToggleBtn" class="audio-btn" aria-pressed="false" onclick="toggleSound()">🔊 צליל פעיל</button>
-  </header>
-
-  <main class="stage-wrapper">
-    <!-- מסך פתיחה -->
-    <section id="screen-0" class="screen active">
-      <div class="screen-header">
-        <span class="station-tag">חקירה מדעית בלילה • שעוות פרפין</span>
-        <h1 class="hero-title">תעלומת מפלצת הנרות</h1>
-        <p class="hero-question">האם מפלצת הנרות אכלה חלק מהשעווה?</p>
-        <p class="hero-subtitle">
-          יצקו שעווה נוזלית לתוך כלי זכוכית מלבני שקוף. אחרי כמה שעות, לאחר שהתקררה והתמצקה, נדמה שחלק ממנה חסר – ובמרכז נוצר שקע. נצא לחקור מה באמת קרה.
-        </p>
-        <div class="narration-box">
-          <span class="narration-label">מהי שעוות פרפין?</span>
-          שעוות פרפין היא תערובת מוצקה של פחמימנים, חסרת צבע וריח, המופקת בתהליך זיקוק של נפט גולמי. טמפרטורת ההתכה שלה נמוכה יחסית (כ-46 עד 68 מעלות צלזיוס), והיא משמשת כחומר הגלם הנפוץ ביותר לייצור נרות.
-        </div>
-
-      </div>
-
-      <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 310" role="img" aria-label="סצנת לילה שקטה עם כלי זכוכית מלבני שקוף ובו שעווה שהתמצקה ונוצר בה שקע במרכז">
-          <defs>
-            <radialGradient id="nightCalmGlow" cx="50%" cy="45%" r="58%">
-              <stop offset="0%" stop-color="#362f59" stop-opacity="0.65" />
-              <stop offset="70%" stop-color="#1a2038" stop-opacity="0.3" />
-              <stop offset="100%" stop-color="#14192b" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="glassCalmTint" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(186,230,253,0.22)" />
-              <stop offset="50%" stop-color="rgba(186,230,253,0.06)" />
-              <stop offset="100%" stop-color="rgba(186,230,253,0.22)" />
-            </linearGradient>
-          </defs>
-
-          <rect x="0" y="0" width="720" height="310" fill="url(#nightCalmGlow)" />
-          <ellipse cx="360" cy="272" rx="210" ry="18" fill="rgba(8,11,22,0.55)" />
-
-          <!-- כלי זכוכית מלבני שקוף עם שעווה לאחר התמצקות ושקע קעור במרכז -->
-          <rect x="235" y="128" width="250" height="132" rx="12" fill="url(#glassCalmTint)" stroke="rgba(186,230,253,0.62)" stroke-width="2.2" />
-          <line x1="240" y1="152" x2="480" y2="152" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.8" />
-          <text x="360" y="144" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0.9">מפלס השעווה הנוזלית בתחילת הניסוי</text>
-
-          <path d="M240 162 L318 162 Q360 184 402 162 L480 162 L480 255 L240 255 Z" fill="#f8fafc" />
-          <path d="M318 162 Q360 184 402 162 Q360 172 318 162 Z" fill="#cbd5e1" opacity="0.45" />
-          <line x1="248" y1="138" x2="248" y2="248" stroke="rgba(255,255,255,0.35)" stroke-width="2.6" stroke-linecap="round" />
-
-          <text x="360" y="34" text-anchor="middle" fill="#fcd34d" font-size="15.5" font-weight="bold">
-            יצקו שעווה נוזלית – ואחרי שהתקררה והתמצקה נדמה שחלק ממנה חסר
-          </text>
-        </svg>
-      </div>
-
-      <div class="hero-controls-stack">
-        <button type="button" class="btn-primary" onclick="startInvestigation()">מתחילים בחקירה ←</button>
-      </div>
-
-      <div class="credit-line">מילכה ברקו גרש</div>
-    </section>
-
-    <!-- תחנה 1 – מה קרה לנר? -->
-    <section id="screen-1" class="screen">
-      <div class="screen-header">
-        <span class="station-tag">תחנה 1 מתוך 5 • תצפית והשערה</span>
-        <h2 class="station-title">מה קרה לשעווה אחרי שהתקררה והתמצקה?</h2>
-      </div>
-
-      <div class="narration-box">
-        <span class="narration-label">תיעוד התצפית</span>
-        יצקנו שעוות פרפין נוזלית (שמסתה ההתחלתית <strong>120.0 גרם</strong>) לתוך כלי הזכוכית המלבני. אחרי כמה שעות, כשהיא התקררה והתמצקה, נוצר שקע במרכז ונדמה שחלק מהשעווה חסר.
-      </div>
-
-      <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="אנימציה של יציקת שעווה לכלי מלבני שקוף ותצפית לאחר התקררות והתמצקות">
-          <rect x="0" y="0" width="720" height="320" fill="#151b30" />
-          <ellipse cx="360" cy="285" rx="205" ry="20" fill="rgba(8,11,22,0.55)" />
-
-          <!-- כלי מזיגה מלבני שקוף -->
-          <g id="pour-pitcher">
-            <rect x="135" y="54" width="68" height="54" rx="8" transform="rotate(24 169 81)" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2" />
-            <path d="M202 82 Q292 108 355 186" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round" id="pour-stream" opacity="0" />
-          </g>
-
-          <!-- כלי זכוכית מלבני שקוף ואחיד -->
-          <rect x="235" y="142" width="250" height="130" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-
-          <!-- קו מפלס התחלתי מקווקו -->
-          <line id="s1-orig-line" x1="240" y1="168" x2="480" y2="168" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0" />
-          <text id="s1-orig-label" x="360" y="160" text-anchor="middle" fill="#fef08a" font-size="11.5" opacity="0">מפלס נוזלי התחלתי</text>
-
-          <!-- שעווה בתוך הכלי המלבני (צבע אחיד #f59e0b, שקע קעור קטן יחסית) -->
-          <path id="s1-wax-surface" d="M240 168 L480 168 L480 267 L240 267 Z" fill="#f8fafc" />
-          <path id="s1-hollow-shade" d="" fill="#cbd5e1" opacity="0.45" />
-
-          <!-- הברקת זכוכית קדמית -->
-          <line x1="248" y1="152" x2="248" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
-
-          <text id="s1-phase-text" x="360" y="34" text-anchor="middle" fill="#fcd34d" font-size="16" font-weight="bold">
-            שלב 1: יציקת שעוות פרפין נוזלית לכלי
-          </text>
-        </svg>
-      </div>
-
-      <div class="controls-row">
-        <button type="button" class="btn-secondary" onclick="replayStation1Pour()">🫗 יציקת שעווה נוזלית לכלי</button>
-        <button type="button" class="btn-secondary" onclick="showStation1AfterCooling()">⏳ תצפית לאחר התקררות והתמצקות</button>
-      </div>
-
-      <div class="inquiry-block">
-        <div class="inquiry-prompt">שאלת חקר: מה לדעתכם קרה?</div>
-        <div class="hypothesis-grid">
-          <button type="button" class="hyp-btn" data-hyp="evaporation" onclick="selectHypothesis(this)">
-            א. השעווה התאדתה לאוויר בלי שנרגיש
-          </button>
-          <button type="button" class="hyp-btn" data-hyp="monster" onclick="selectHypothesis(this)">
-            ב. מפלצת הנרות אכלה חלק מהשעווה
-          </button>
-          <button type="button" class="hyp-btn" data-hyp="particles" onclick="selectHypothesis(this)">
-            ג. המרחק או הסידור של החלקיקים השתנה כשהשעווה התקררה
-          </button>
-        </div>
-        <div id="hyp-feedback" class="hyp-feedback" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="nav-footer">
-        <button type="button" class="btn-secondary" onclick="goToScreen(0)">חזרה לפתיחה</button>
-        <button type="button" class="btn-primary" onclick="goToScreen(2)">המשך לתחנה 2: החשודה ←</button>
-      </div>
-    </section>
-
-    <!-- תחנה 2 – החשודה -->
-    <section id="screen-2" class="screen">
-      <div class="screen-header">
-        <span class="station-tag">תחנה 2 מתוך 5 • חקירת החשודה</span>
-        <h2 class="station-title">החשודה</h2>
-      </div>
-
-      <div class="narration-box">
-        <span class="narration-label">דיווח מהזירה</span>
-        יש לנו חשודה! אפשר להאיר עליה בעיגול תאורה של פנס כדי לבדוק אותה מקרוב – אבל לפני שמאשימים, נבחן את הראיות.
-      </div>
-
-      <div class="scene-box">
-        <div id="s2-flash" class="light-flash-overlay"></div>
-        <div id="s2-spotlight" class="spotlight-overlay"></div>
-        <svg class="scene-svg anim-camera" viewBox="0 0 720 325" role="img" aria-label="המפלצת המסתורית בסצנת לילה לצד כלי הזכוכית המלבני השקוף">
-          <defs>
-            <radialGradient id="s2Spot" cx="48%" cy="45%" r="58%">
-              <stop offset="0%" stop-color="#362b54" stop-opacity="0.65" />
-              <stop offset="100%" stop-color="#14192b" stop-opacity="0.92" />
-            </radialGradient>
-          </defs>
-
-          <rect x="0" y="0" width="720" height="325" fill="url(#s2Spot)" />
-          <ellipse cx="360" cy="286" rx="220" ry="20" fill="rgba(8,11,22,0.58)" />
-
-          <!-- כלי זכוכית מלבני שקוף ואחיד ובו שעווה עם שקע קעור קטן -->
-          <rect x="190" y="155" width="235" height="120" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-          <path d="M195 178 L268 178 Q307.5 196 347 178 L420 178 L420 270 L195 270 Z" fill="#f8fafc" />
-          <path d="M268 178 Q307.5 196 347 178 Q307.5 186 268 178 Z" fill="#cbd5e1" opacity="0.45" />
-          <line x1="202" y1="164" x2="202" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round" />
-
-          <!-- דמות המפלצת בתנועה מסתורית עם ידיים מונפשות -->
-          <g id="s2-monster-group" class="anim-stalk">
-            <ellipse cx="475" cy="272" rx="68" ry="14" fill="rgba(8,11,22,0.65)" />
-
-            <g class="anim-hand-reach">
-              <path d="M422 174 Q382 158 352 182" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round" />
-              <path d="M352 182 L334 174 M352 182 L334 188 M352 182 L342 198" stroke="#ddd6fe" stroke-width="2.8" stroke-linecap="round" />
-            </g>
-
-            <g class="anim-hand-back">
-              <path d="M526 176 Q562 162 582 184" fill="none" stroke="#7861a8" stroke-width="10" stroke-linecap="round" />
-              <path d="M582 184 L598 176 M582 184 L598 188 M582 184 L592 198" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round" />
-            </g>
-
-            <path d="M420 254 Q412 135 475 108 Q538 135 530 254 Q504 240 475 256 Q446 240 420 254 Z" fill="#231c38" stroke="#8b74ba" stroke-width="2" />
-            <path d="M434 122 L412 74 L454 110 Z" fill="#231c38" stroke="#8b74ba" stroke-width="1.5" />
-            <path d="M516 122 L542 74 L496 110 Z" fill="#231c38" stroke="#8b74ba" stroke-width="1.5" />
-
-            <g class="anim-eyes">
-              <ellipse cx="452" cy="148" rx="12" ry="7.5" fill="#fef08a" />
-              <circle cx="452" cy="148" r="4" fill="#e11d48" />
-              <ellipse cx="498" cy="148" rx="12" ry="7.5" fill="#fef08a" />
-              <circle cx="498" cy="148" r="4" fill="#e11d48" />
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <div class="controls-row">
-        <button type="button" id="spotlightToggleBtn" class="btn-secondary" aria-pressed="false" onclick="toggleMonsterSpotlight()">🔦 פנס על המפלצת</button>
-        <button type="button" class="btn-secondary" onclick="triggerFlash()">⚡ הבזק אור לזיהוי</button>
-      </div>
-
-      <!-- לוח בדיקת ראיות -->
-      <div class="checkpoint-card">
-        <div class="checkpoint-title">לוח בדיקת ראיות: סווגו כל ראיה מהזירה</div>
-        <div class="evidence-item">
-          <span>1. השקע נוצר במרכז הכלי אחרי התקררות והתמצקות, בלי סימני נשיכה או פרורים בחוץ.</span>
-          <div class="evidence-actions">
-            <button type="button" class="mini-choice" data-ev="1" data-val="cooling" onclick="pickEvidence(this)">קשור להתקררות</button>
-            <button type="button" class="mini-choice" data-ev="1" data-val="monster" onclick="pickEvidence(this)">תומך במפלצת</button>
-          </div>
-        </div>
-        <div class="evidence-item">
-          <span>2. צל מסתורי מופיע בלילה ליד הכלי השקוף.</span>
-          <div class="evidence-actions">
-            <button type="button" class="mini-choice" data-ev="2" data-val="cooling" onclick="pickEvidence(this)">קשור להתקררות</button>
-            <button type="button" class="mini-choice" data-ev="2" data-val="monster" onclick="pickEvidence(this)">תומך במפלצת</button>
-          </div>
-        </div>
-        <div id="evidence-feedback" class="checkpoint-status" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="nav-footer">
-        <button type="button" class="btn-secondary" onclick="goToScreen(1)">חזרה לתחנה 1</button>
-        <button type="button" class="btn-primary" onclick="goToScreen(3)">המשך לתחנה 3: שעווה נוזלית ←</button>
-      </div>
-    </section>
-
-    <!-- תחנה 3 – דגם המחשה: שעווה במצב נוזלי -->
-    <section id="screen-3" class="screen">
-      <div class="screen-header">
-        <span class="station-tag">תחנה 3 מתוך 5 • דגם המחשה חלקיקי</span>
-        <h2 class="station-title">דגם המחשה: שעווה במצב נוזלי</h2>
-      </div>
-
-      <div class="narration-box">
-        <span class="narration-label">בדיקת החומר במצב נוזלי</span>
-        שעוות פרפין במצב נוזלי: החלקיקים קרובים זה לזה עם רווחים מזעריים בלבד, אינם מסודרים בסריג קבוע, ומחליקים זה לצד זה בתחתית הכלי השקוף תוך שמירה על נפח מוגדר ומסה קבועה (<strong>120.0 גרם</strong>).
-      </div>
-
-      <div class="sim-grid">
-        <div class="sim-panel">
-          <div class="sim-panel-title">כלי זכוכית מלבני שקוף ובו שעווה נוזלית</div>
-          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="כלי זכוכית מלבני שקוף ובו שעווה נוזלית">
-            <rect x="45" y="42" width="190" height="145" rx="12" fill="rgba(186, 230, 253, 0.1)" stroke="#bae6fd" stroke-width="2.5" />
-            <rect x="49" y="92" width="182" height="91" rx="8" fill="#f8fafc" />
-            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
-            <text x="140" y="144" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">שעוות פרפין נוזלית</text>
-          </svg>
-        </div>
-
-        <div class="sim-panel">
-          <div class="sim-panel-title">חלקיקי שעוות הפרפין – מצב נוזלי</div>
-          <span class="model-disclaimer">הערה: זהו דגם המחשה בלבד</span>
-          <canvas id="liquidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי שעווה נוזלית"></canvas>
-        </div>
-      </div>
-
-      <div>
-        <span class="mass-badge">⚖️ שימור המסה: 48 חלקיקי פרפין בכלי (120.0 גרם – אף חלקיק לא נעלם)</span>
-      </div>
-
-      <div class="controls-row">
-        <button type="button" id="liquidToggleBtn" class="btn-secondary" onclick="toggleLiquidSim()">השהה תנועה</button>
-      </div>
-
-      <div class="checkpoint-card">
-        <div class="checkpoint-title">אתגר קצר במודל החלקיקים (נוזל):</div>
-        <p class="scale-desc">איך מתנהגים החלקיקים בשעווה הנוזלית לעומת מוצק מסודר?</p>
-        <div class="controls-row controls-row--flush">
-          <button type="button" class="mini-choice" data-liq-q="slide" onclick="answerLiquidChallenge(this)">
-            קרובים ומחליקים זה לצד זה בלי סריג קבוע
-          </button>
-          <button type="button" class="mini-choice" data-liq-q="far" onclick="answerLiquidChallenge(this)">
-            רחוקים מאוד כמו בגז ועפים לכל הכיוונים
-          </button>
-        </div>
-        <div id="liquid-challenge-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="caption-strip">
-        בנוזל – החלקיקים קרובים ונעים זה לצד זה.
-      </div>
-
-      <div class="nav-footer">
-        <button type="button" class="btn-secondary" onclick="goToScreen(2)">חזרה לתחנה 2</button>
-        <button type="button" class="btn-primary" onclick="goToScreen(4)">המשך לתחנה 4: מוצק ומאזניים ←</button>
-      </div>
-    </section>
-
-    <!-- תחנה 4 – דגם המחשה: שעווה במצב מוצק ובדיקה במאזניים -->
-    <section id="screen-4" class="screen">
-      <div class="screen-header">
-        <span class="station-tag">תחנה 4 מתוך 5 • התקררות, מצב צבירה ומאזניים</span>
-        <h2 class="station-title">דגם המחשה: שעווה במצב מוצק ובדיקה במאזניים</h2>
-      </div>
-
-      <div class="narration-box">
-        <span class="narration-label">מה קורה כששעוות הפרפין מתקררת ומתמצקת?</span>
-        כאשר שעוות הפרפין מתקררת ומתמצקת, אותם חלקיקים בדיוק מתקרבים זה לזה, מסתדרים במבנה צפוף ומאורגן יותר, ורוטטים סביב מקומם.
-      </div>
-
-      <div class="sim-grid">
-        <div class="sim-panel">
-          <div class="sim-panel-title">שעוות פרפין מוצקה בכלי זכוכית מלבני שקוף</div>
-          <svg class="vessel-svg" viewBox="0 0 280 220" role="img" aria-label="שעוות פרפין מוצקה בכלי זכוכית מלבני שקוף">
-            <rect x="45" y="42" width="190" height="145" rx="12" fill="rgba(186, 230, 253, 0.1)" stroke="#bae6fd" stroke-width="2.5" />
-            <line x1="50" y1="92" x2="230" y2="92" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.85" />
-            <text x="140" y="84" text-anchor="middle" fill="#fef08a" font-size="11">מפלס נוזלי קודם</text>
-            <path d="M49 102 L106 102 Q140 116 174 102 L231 102 L231 183 L49 183 Z" fill="#f8fafc" />
-            <path d="M106 102 Q140 116 174 102 Q140 108 106 102 Z" fill="#cbd5e1" opacity="0.45" />
-            <line x1="58" y1="52" x2="58" y2="178" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" />
-            <text x="140" y="152" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">שעוות פרפין מוצקה</text>
-          </svg>
-        </div>
-
-        <div class="sim-panel">
-          <div class="sim-panel-title">חלקיקי שעוות הפרפין – רטט במקום</div>
-          <span class="model-disclaimer">הערה: זהו דגם המחשה בלבד</span>
-          <canvas id="solidCanvas" class="sim-canvas" width="320" height="230" aria-label="דגם המחשה של חלקיקי שעווה מוצקה הרוטטים במקום"></canvas>
-        </div>
-      </div>
-
-      <div class="controls-row">
-        <button type="button" id="solidPlayBtn" class="btn-secondary" onclick="toggleSolidSim()">השהה תנועה</button>
-        <button type="button" class="btn-secondary" onclick="replayCoolingTransition()">הפעל מעבר התקררות מחדש</button>
-      </div>
-
-      <!-- ניבוי לפני שקילה במאזניים דיגיטליים -->
-      <div class="scale-box">
-        <div class="scale-header">⚖️ ניבוי ובדיקה במאזניים: מה תהיה המסה אחרי ההתמצקות?</div>
-        <p class="scale-desc">
-          תחילה נבאו מה יראו המאזניים כשנניח עליהם את הכלי עם השעווה המוצקה, ואז לחצו על כפתור השקילה:
-        </p>
-        <div class="controls-row controls-row--flush">
-          <button type="button" class="mini-choice" data-pred="less" onclick="predictMass(this)">פחות מ-120.0 גרם</button>
-          <button type="button" class="mini-choice" data-pred="same" onclick="predictMass(this)">בדיוק 120.0 גרם</button>
-          <button type="button" class="mini-choice" data-pred="more" onclick="predictMass(this)">יותר מ-120.0 גרם</button>
-        </div>
-        <div id="mass-prediction-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
-
-        <div class="scale-layout" style="margin-top: 12px;">
-          <div>
-            <div class="controls-row controls-row--flush">
-              <button type="button" id="weighLiquidBtn" class="btn-secondary active-choice" onclick="weighWax('liquid')">
-                הנח כלי עם שעווה נוזלית
-              </button>
-              <button type="button" id="weighSolidBtn" class="btn-secondary" onclick="weighWax('solid')">
-                הנח כלי עם שעווה מוצקה
-              </button>
-            </div>
-            <div id="scale-result-text" class="scale-result">
-              מסת הכלי עם השעווה הנוזלית: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).
-            </div>
-            <div>
-              <span class="mass-badge">⚖️ מסת השעווה אינה משתנה במעבר מנוזל למוצק!</span>
-            </div>
-          </div>
-
-          <div class="scale-center">
-            <svg class="scale-svg" viewBox="0 0 280 185" role="img" aria-label="מאזניים דיגיטליים המציגים 120.0 גרם">
-              <rect x="76" y="20" width="128" height="82" rx="10" fill="rgba(186,230,253,0.12)" stroke="#bae6fd" stroke-width="2.2" />
-              <path id="scale-wax-shape" d="M80 46 L200 46 L200 98 L80 98 Z" fill="#f8fafc" />
-              <path id="scale-wax-shade" d="" fill="#cbd5e1" opacity="0.45" />
-              <line x1="86" y1="28" x2="86" y2="94" stroke="rgba(255,255,255,0.38)" stroke-width="2.5" stroke-linecap="round" />
-
-              <rect x="64" y="103" width="152" height="8" rx="4" fill="#94a3b8" />
-              <rect x="128" y="111" width="24" height="12" fill="#64748b" />
-              <rect x="44" y="123" width="192" height="52" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2" />
-
-              <rect x="78" y="133" width="124" height="32" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
-              <text id="scale-digital-readout" x="140" y="155" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="18" font-weight="bold">
-                120.0 g
-              </text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="caption-strip">
-        בנוזל – החלקיקים קרובים ונעים זה לצד זה. במוצק – הם קרובים יותר, מסודרים ורוטטים סביב מקומם.
-      </div>
-
-      <div class="nav-footer">
-        <button type="button" class="btn-secondary" onclick="goToScreen(3)">חזרה לתחנה 3</button>
-        <button type="button" class="btn-primary" onclick="goToScreen(5)">המשך לתחנה 5: פתרון התעלומה ←</button>
-      </div>
-    </section>
-
-    <!-- תחנה 5 – פתרון התעלומה -->
-    <section id="screen-5" class="screen">
-      <div class="screen-header">
-        <span class="station-tag">תחנה 5 מתוך 5 • כרטיס מסקנה וסיום החקירה</span>
-        <h2 class="station-title">פתרון התעלומה</h2>
-      </div>
-
-      <div class="narration-box">
-        <span class="narration-label">בדיקת מסקנה מדעית</span>
-        בחרו את ההסבר המדעי המדויק ביותר למה שראינו מהיציקה ועד להתמצקות:
-      </div>
-
-      <div class="checkpoint-card" style="margin-top: 0; margin-bottom: 14px;">
-        <div class="checkpoint-title">כרטיס מסקנה: איזה הסבר הכי מדויק?</div>
-        <div class="controls-row controls-row--flush">
-          <button type="button" class="mini-choice" data-conc="eaten" onclick="chooseConclusion(this)">
-            המפלצת אכלה חלק מהשעווה ולכן המסה קטנה
-          </button>
-          <button type="button" class="mini-choice" data-conc="solidify" onclick="chooseConclusion(this)">
-            השעווה התקררה והתמצקה, חלקיקיה התקרבו והסתדרו, נוצר שקע במרכז והמסה נשארה 120.0 גרם
-          </button>
-        </div>
-        <div id="conclusion-fb" class="checkpoint-status" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="scene-box">
-        <svg class="scene-svg" viewBox="0 0 720 320" role="img" aria-label="כלי הזכוכית המלבני השקוף והמפלצת מתקרבת, קורצת בעין ובורחת לצד הימני">
-          <rect x="0" y="0" width="720" height="320" fill="#151b30" />
-          <ellipse cx="360" cy="282" rx="220" ry="20" fill="rgba(8,11,22,0.55)" />
-
-          <!-- כלי זכוכית מלבני שקוף ואחיד ובו הנר השקוע קלות -->
-          <rect x="175" y="155" width="235" height="120" rx="12" fill="rgba(186,230,253,0.12)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-          <path d="M180 178 L253 178 Q292.5 196 332 178 L405 178 L405 270 L180 270 Z" fill="#f8fafc" />
-          <path d="M253 178 Q292.5 196 332 178 Q292.5 186 253 178 Z" fill="#cbd5e1" opacity="0.45" />
-          <line x1="180" y1="168" x2="405" y2="168" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.75" />
-          <line x1="188" y1="164" x2="188" y2="262" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round" />
-
-          <!-- המפלצת מתקרבת, קורצת ובורחת לצד הימני -->
-          <g id="s5-monster-group" transform="translate(495, 195) scale(1)">
-            <g class="anim-hand-wave">
-              <path d="M-47 -13 Q-82 -44 -92 -76" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round" />
-              <path d="M-92 -76 L-104 -92 M-92 -76 L-90 -96 M-92 -76 L-78 -90" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round" />
-            </g>
-
-            <g>
-              <path d="M47 -13 Q80 -42 88 -72" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round" />
-              <path d="M88 -72 L74 -86 M88 -72 L86 -92 M88 -72 L100 -88" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round" />
-            </g>
-
-            <path d="M-50 59 Q-57 -53 0 -79 Q57 -53 50 59 Q25 45 0 61 Q-25 45 -50 59 Z" fill="#251d3b" stroke="#8b74ba" stroke-width="2.2" />
-            <path d="M-37 -67 L-57 -111 L-19 -77 Z" fill="#251d3b" stroke="#8b74ba" stroke-width="1.6" />
-            <path d="M37 -67 L59 -111 L19 -77 Z" fill="#251d3b" stroke="#8b74ba" stroke-width="1.6" />
-
-            <circle cx="-20" cy="-42" r="10.5" fill="#fef08a" />
-            <circle cx="-20" cy="-42" r="3.8" fill="#14192b" />
-
-            <g id="s5-right-eye-open">
-              <circle cx="20" cy="-42" r="10.5" fill="#fef08a" />
-              <circle cx="20" cy="-42" r="3.8" fill="#14192b" />
-            </g>
-
-            <g id="s5-right-eye-wink" style="display: none;">
-              <path d="M10 -42 Q20 -51 30 -42" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round" />
-              <path d="M27 -44 L34 -48 M28 -40 L35 -41" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <ellipse id="s5-mouth-surprised" cx="0" cy="-10" rx="8" ry="11" fill="none" stroke="#ddd6fe" stroke-width="2.5" />
-            <path id="s5-mouth-smile" d="M-22 -14 Q0 6 22 -14" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" style="display: none;" />
-          </g>
-        </svg>
-      </div>
-
-      <div class="controls-row">
-        <button type="button" class="btn-secondary" onclick="replayEndingSequence()">🎬 הפעל אנימציה וקולות מחדש</button>
-      </div>
-
-      <div class="ending-banner">
-        <div class="big-ending">התעלומה נפתרה – לא מפלצת, אלא התקררות והתמצקות של החומר!</div>
-        <p class="ending-summary">
-          השעווה נשארה בדיוק אותו חומר ומסתה נשמרה במלואה (120.0 גרם); כשהיא התקררה והתמצקה, חלקיקיה התקרבו והסתדרו בצפיפות רבה יותר, ולכן נוצר השקע. בזמן ששעוות הפרפין מתקררת ומתקשה (עוברת מנוזל למוצק), החלקיקים שלה מצטופפים ונפחה קטן מעט – תכונה שמקלה על חילוץ הנר מתבניות היציקה (וגם יוצרת את השקע המוכר במרכז הנר).
-        </p>
-      </div>
-
-      <div class="credit-line">מילכה ברקו גרש</div>
-
-      <div class="nav-footer">
-        <button type="button" class="btn-secondary" onclick="goToScreen(4)">חזרה לתחנה 4</button>
-        <button type="button" class="btn-primary" onclick="goToScreen(0)">התחל חקירה מחדש</button>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const HYPOTHESIS_FEEDBACK = {
-      evaporation: "השערה מעניינת! נבדוק בהמשך אם השעווה באמת התאדתה או שמשהו אחר קרה לחלקיקים שלה (ונשווה את המסה של 120.0 גרם).",
-      monster: "השערה דרמטית! המפלצת היא החשודה המרכזית, אבל לפני שמאשימים – נבדוק מה קורה לחומר כשהוא מתקרר ומתמצק.",
-      particles: "כיוון חקירה מצוין! נמשיך לתחנות הבאות כדי לבדוק מה משתנה בחומר כשהוא מתקרר ומתמצק."
-    };
-
-    const evidenceChoices = { 1: null, 2: null };
-
-    let currentScreen = 0;
-    let soundEnabled = true;
-    let audioCtx = null;
-    let s1Timer = null;
-    let endingTimeouts = [];
-    let spotlightOn = false;
-
-    function clearAllActiveTimers() {
-      if (s1Timer) {
-        clearInterval(s1Timer);
-        s1Timer = null;
-      }
-      if (endingTimeouts.length > 0) {
-        endingTimeouts.forEach((id) => clearTimeout(id));
-        endingTimeouts = [];
-      }
-    }
-
-    function ensureAudioContext() {
-      if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      const btn = document.getElementById("audioToggleBtn");
-      const isMuted = !soundEnabled;
-      btn.setAttribute("aria-pressed", String(isMuted));
-      if (soundEnabled) {
-        ensureAudioContext();
-        btn.textContent = "🔊 צליל פעיל";
-        playTone(440, 0.14, "sine", 0.14);
-      } else {
-        btn.textContent = "🔇 צליל כבוי";
-      }
-    }
-
-    function playTone(freq, duration = 0.25, type = "triangle", volume = 0.16, endFreq = null, delay = 0) {
-      if (!soundEnabled) return;
-      const ctx = ensureAudioContext();
-      if (!ctx) return;
-      try {
-        const startTime = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, startTime);
-        if (endFreq) {
-          osc.frequency.exponentialRampToValueAtTime(endFreq, startTime + duration);
-        }
-
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.03);
-      } catch (e) {}
-    }
-
-    function playPourSound() {
-      const notes = [280, 330, 300, 360, 320, 390, 350, 420];
-      notes.forEach((f, idx) => {
-        playTone(f, 0.14, "sine", 0.13, f * 1.15, idx * 0.11);
-      });
-    }
-
-    function playSuspenseCue() {
-      playTone(155, 0.42, "triangle", 0.18, 118, 0);
-      playTone(146, 0.45, "sine", 0.14, 110, 0.18);
-    }
-
-    function playFlashSound() {
-      playTone(880, 0.09, "square", 0.12, 1320, 0);
-      playTone(340, 0.24, "sawtooth", 0.13, 160, 0.08);
-    }
-
-    function playScaleBeep() {
-      playTone(980, 0.1, "sine", 0.15, null, 0);
-      playTone(1318, 0.14, "sine", 0.15, null, 0.11);
-    }
-
-    function playWinkSound() {
-      playTone(587, 0.09, "sine", 0.18, 880, 0);
-      playTone(1174, 0.18, "sine", 0.18, 1396, 0.08);
-    }
-
-    function playRunAwaySound() {
-      const steps = [520, 620, 740, 880, 1050, 1280];
-      steps.forEach((f, i) => {
-        playTone(f, 0.08, "triangle", 0.14, f * 1.15, i * 0.06);
-      });
-    }
-
-    function playVictoryChord() {
-      playTone(261.6, 0.35, "triangle", 0.15, null, 0);
-      playTone(329.6, 0.35, "triangle", 0.15, null, 0.1);
-      playTone(392.0, 0.45, "triangle", 0.16, null, 0.2);
-    }
-
-    function goToScreen(stepIndex) {
-      clearAllActiveTimers();
-      currentScreen = stepIndex;
-
-      document.querySelectorAll(".screen").forEach((sec, idx) => {
-        sec.classList.toggle("active", idx === stepIndex);
-      });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        const isCurrent = Number(btn.dataset.step) === stepIndex;
-        btn.classList.toggle("active", isCurrent);
-        if (isCurrent) {
-          btn.setAttribute("aria-current", "step");
-        } else {
-          btn.removeAttribute("aria-current");
-        }
-      });
-
-      if (stepIndex === 1) {
-        replayStation1Pour();
-      } else if (stepIndex === 2) {
-        playSuspenseCue();
-      } else if (stepIndex === 3) {
-        configureHiDPICanvas("liquidCanvas");
-      } else if (stepIndex === 4) {
-        configureHiDPICanvas("solidCanvas");
-        replayCoolingTransition();
-        weighWax("liquid", true);
-      } else if (stepIndex === 5) {
-        replayEndingSequence();
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function startInvestigation() {
-      goToScreen(1);
-    }
-
-    // Station 1 Animation: Pouring -> Observation after cooling and solidifying
-    function replayStation1Pour() {
-      clearAllActiveTimers();
-      playPourSound();
-      const stream = document.getElementById("pour-stream");
-      const surface = document.getElementById("s1-wax-surface");
-      const shade = document.getElementById("s1-hollow-shade");
-      const origLine = document.getElementById("s1-orig-line");
-      const origLabel = document.getElementById("s1-orig-label");
-      const label = document.getElementById("s1-phase-text");
-
-      stream.setAttribute("opacity", "0.95");
-      origLine.setAttribute("opacity", "0");
-      origLabel.setAttribute("opacity", "0");
-      shade.setAttribute("d", "");
-      label.textContent = "שלב 1: יציקת שעוות פרפין נוזלית (120.0 גרם) לכלי השקוף...";
-
-      let fill = 0;
-      s1Timer = setInterval(() => {
-        fill += 5;
-        const currentTop = Math.round(267 - (fill / 100) * (267 - 168));
-        surface.setAttribute("d", `M240 ${currentTop} L480 ${currentTop} L480 267 L240 267 Z`);
-        if (fill >= 100) {
-          clearInterval(s1Timer);
-          s1Timer = null;
-          stream.setAttribute("opacity", "0");
-          label.textContent = 'הכלי מלא בשעווה נוזלית (120.0 גרם) – לחצו על "תצפית לאחר התקררות והתמצקות".';
-        }
-      }, 45);
-    }
-
-    function showStation1AfterCooling() {
-      clearAllActiveTimers();
-      playSuspenseCue();
-      const stream = document.getElementById("pour-stream");
-      const surface = document.getElementById("s1-wax-surface");
-      const shade = document.getElementById("s1-hollow-shade");
-      const origLine = document.getElementById("s1-orig-line");
-      const origLabel = document.getElementById("s1-orig-label");
-      const label = document.getElementById("s1-phase-text");
-
-      stream.setAttribute("opacity", "0");
-      origLine.setAttribute("opacity", "0.85");
-      origLabel.setAttribute("opacity", "0.95");
-      label.textContent = "לאחר שהתקררה והתמצקה: נוצר שקע במרכז ונדמה שחלק מהשעווה חסר.";
-
-      surface.setAttribute("d", "M240 176 L318 176 Q360 198 402 176 L480 176 L480 267 L240 267 Z");
-      shade.setAttribute("d", "M318 176 Q360 198 402 176 Q360 186 318 176 Z");
-    }
-
-    function selectHypothesis(btnEl) {
-      const key = btnEl.dataset.hyp;
-      const msg = HYPOTHESIS_FEEDBACK[key] || "";
-      playTone(520, 0.14, "sine", 0.14);
-      document.querySelectorAll(".hyp-btn").forEach((b) => b.classList.remove("selected"));
-      btnEl.classList.add("selected");
-      const fb = document.getElementById("hyp-feedback");
-      fb.textContent = msg;
-      fb.classList.add("show");
-    }
-
-    function toggleMonsterSpotlight() {
-      spotlightOn = !spotlightOn;
-      const overlay = document.getElementById("s2-spotlight");
-      const btn = document.getElementById("spotlightToggleBtn");
-      overlay.classList.toggle("active", spotlightOn);
-      btn.setAttribute("aria-pressed", String(spotlightOn));
-      btn.classList.toggle("active-choice", spotlightOn);
-      btn.textContent = spotlightOn ? "🔦 כבה פנס על המפלצת" : "🔦 פנס על המפלצת";
-      playTone(spotlightOn ? 740 : 480, 0.12, "sine", 0.14);
-    }
-
-    function triggerFlash() {
-      const flash = document.getElementById("s2-flash");
-      const monsterGroup = document.getElementById("s2-monster-group");
-      playFlashSound();
-      flash.classList.add("active");
-      monsterGroup.classList.add("hands-startled");
-      setTimeout(() => {
-        flash.classList.remove("active");
-        monsterGroup.classList.remove("hands-startled");
-      }, 500);
-    }
-
-    function pickEvidence(btnEl) {
-      const evId = Number(btnEl.dataset.ev);
-      const val = btnEl.dataset.val;
-      evidenceChoices[evId] = val;
-      playTone(560, 0.11, "sine", 0.12);
-
-      document.querySelectorAll(`.mini-choice[data-ev="${evId}"]`).forEach((b) => {
-        b.classList.toggle("picked", b === btnEl);
-      });
-
-      const fb = document.getElementById("evidence-feedback");
-      if (evidenceChoices[1] && evidenceChoices[2]) {
-        if (evidenceChoices[1] === "cooling" && evidenceChoices[2] === "monster") {
-          fb.textContent = "בדיקה מדויקת: צל בלילה הוא רק תצפית מעניינת, בעוד שהשקע במרכז אחרי התמצקות מצביע על תהליך בחומר עצמו. נמשיך למודל החלקיקים!";
-        } else {
-          fb.textContent = "כדאי לבדוק שוב: השקע המרכזי אחרי התמצקות קשור לשינוי בחומר בזמן הקירור, והצל בלילה הוא ראיה עקיפה בלבד.";
-        }
-        fb.classList.add("show");
-      }
-    }
-
-    function answerLiquidChallenge(btnEl) {
-      const ans = btnEl.dataset.liqQ;
-      playTone(580, 0.12, "sine", 0.13);
-      document.querySelectorAll(".mini-choice[data-liq-q]").forEach((b) => {
-        b.classList.toggle("picked", b === btnEl);
-      });
-      const fb = document.getElementById("liquid-challenge-fb");
-      if (ans === "slide") {
-        fb.textContent = "נכון! בנוזל החלקיקים קרובים מאוד ומחליקים זה לצד זה בתחתית הכלי – מספרם נשאר 48 והמסה 120.0 גרם.";
-      } else {
-        fb.textContent = "לא בדיוק: בגז החלקיקים רחוקים ונעים בחופשיות לכל הכיוונים. בנוזל הם קרובים ומחליקים זה לצד זה.";
-      }
-      fb.classList.add("show");
-    }
-
-    function predictMass(btnEl) {
-      const pred = btnEl.dataset.pred;
-      playTone(620, 0.12, "sine", 0.13);
-      document.querySelectorAll(".mini-choice[data-pred]").forEach((b) => {
-        b.classList.toggle("picked", b === btnEl);
-      });
-      const fb = document.getElementById("mass-prediction-fb");
-      if (pred === "same") {
-        fb.textContent = "ניבוי מצוין! מכיוון שכל 48 החלקיקים נשארו בכלי ולא נוספה או נגרעה שעווה, המסה נשארת 120.0 גרם. נסו ללחוץ על שקילת השעווה המוצקה.";
-      } else {
-        fb.textContent = "נבדוק במאזניים! שינוי בסידור ובמרחק בין החלקיקים משנה את הנפח ויוצר שקע – אבל האם מספר החלקיקים השתנה?";
-      }
-      fb.classList.add("show");
-    }
-
-    function chooseConclusion(btnEl) {
-      const choice = btnEl.dataset.conc;
-      playTone(660, 0.13, "sine", 0.14);
-      document.querySelectorAll(".mini-choice[data-conc]").forEach((b) => {
-        b.classList.toggle("picked", b === btnEl);
-      });
-      const fb = document.getElementById("conclusion-fb");
-      if (choice === "solidify") {
-        fb.textContent = "מסקנה מדעית מדויקת: השעווה התקררה והתמצקה, חלקיקיה התקרבו והסתדרו, נוצר שקע במרכז – והמסה נשארה 120.0 גרם.";
-      } else {
-        fb.textContent = "המאזניים הראו 120.0 גרם גם אחרי ההתמצקות – כלומר השעווה לא נאכלה ולא נעלמה, אלא התקררה והתמצקה.";
-      }
-      fb.classList.add("show");
-    }
-
-    // Station 4: Digital Scale weighing liquid vs solid wax
-    function weighWax(state, silent = false) {
-      if (!silent) playScaleBeep();
-      const btnLiq = document.getElementById("weighLiquidBtn");
-      const btnSol = document.getElementById("weighSolidBtn");
-      const waxShape = document.getElementById("scale-wax-shape");
-      const waxShade = document.getElementById("scale-wax-shade");
-      const resultText = document.getElementById("scale-result-text");
-      const readout = document.getElementById("scale-digital-readout");
-
-      if (state === "liquid") {
-        btnLiq.classList.add("active-choice");
-        btnSol.classList.remove("active-choice");
-        waxShape.setAttribute("d", "M80 46 L200 46 L200 98 L80 98 Z");
-        waxShade.setAttribute("d", "");
-        readout.textContent = "120.0 g";
-        resultText.innerHTML = "מסת הכלי עם השעווה הנוזלית: <strong>120.0 גרם</strong> (כל 48 החלקיקים בכלי).";
-      } else {
-        btnSol.classList.add("active-choice");
-        btnLiq.classList.remove("active-choice");
-        waxShape.setAttribute("d", "M80 51 L118 51 Q140 62 162 51 L200 51 L200 98 L80 98 Z");
-        waxShade.setAttribute("d", "M118 51 Q140 62 162 51 Q140 56 118 51 Z");
-        readout.textContent = "120.0 g";
-        resultText.innerHTML = "מסת הכלי עם השעווה המוצקה אחרי שהתקררה והתמצקה: <strong>120.0 גרם</strong> – בדיוק אותה מסה!";
-      }
-    }
-
-    // Station 5: Monster approaches close, winks, and runs away to the right
-    function replayEndingSequence() {
-      clearAllActiveTimers();
-
-      const monsterGroup = document.getElementById("s5-monster-group");
-      const eyeOpen = document.getElementById("s5-right-eye-open");
-      const eyeWink = document.getElementById("s5-right-eye-wink");
-      const mouthSurprised = document.getElementById("s5-mouth-surprised");
-      const mouthSmile = document.getElementById("s5-mouth-smile");
-
-      monsterGroup.style.transition = "none";
-      monsterGroup.style.transform = "translate(505px, 198px) scale(0.95)";
-      eyeOpen.style.display = "block";
-      eyeWink.style.display = "none";
-      mouthSurprised.style.display = "block";
-      mouthSmile.style.display = "none";
-      playVictoryChord();
-
-      endingTimeouts.push(
-        setTimeout(() => {
-          monsterGroup.style.transition = "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)";
-          monsterGroup.style.transform = "translate(375px, 190px) scale(1.42)";
-        }, 700)
-      );
-
-      endingTimeouts.push(
-        setTimeout(() => {
-          eyeOpen.style.display = "none";
-          eyeWink.style.display = "block";
-          mouthSurprised.style.display = "none";
-          mouthSmile.style.display = "block";
-          playWinkSound();
-        }, 1950)
-      );
-
-      endingTimeouts.push(
-        setTimeout(() => {
-          playRunAwaySound();
-          monsterGroup.style.transition = "transform 0.85s cubic-bezier(0.55, 0, 1, 0.45)";
-          monsterGroup.style.transform = "translate(860px, 185px) scale(1.15)";
-        }, 3100)
-      );
-    }
-
-    // Particle Simulations (Stations 3 & 4)
-    const LOGICAL_W = 320;
-    const LOGICAL_H = 230;
-    const PARTICLE_RADIUS = 8.5;
-    const NUM_PARTICLES = 48;
-
-    const BOX_LEFT = 76;
-    const BOX_RIGHT = 244;
-    const BOX_BOTTOM = 205;
-    const LIQUID_TOP = 104;
-
-    function configureHiDPICanvas(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return null;
-      const dpr = Math.min(window.devicePixelRatio || 1, 3);
-      const targetW = Math.round(LOGICAL_W * dpr);
-      const targetH = Math.round(LOGICAL_H * dpr);
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
-      }
-      const ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return ctx;
-    }
-
-    class LiquidParticle {
-      constructor(i) {
-        const cols = 8;
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        this.x = BOX_LEFT + 14 + col * 19.5 + ((row % 2) * 4 - 2);
-        this.y = LIQUID_TOP + 11 + row * 15.5;
-        const angle = (i * 1.9) % (Math.PI * 2);
-        this.vx = Math.cos(angle) * 0.65;
-        this.vy = Math.sin(angle) * 0.5;
-      }
-
-      step() {
-        this.vx += (Math.random() - 0.5) * 0.16;
-        this.vy += (Math.random() - 0.5) * 0.14;
-
-        if (this.y < LIQUID_TOP + PARTICLE_RADIUS) this.vy += 0.22;
-        if (this.y > BOX_BOTTOM - PARTICLE_RADIUS) this.vy -= 0.25;
-        if (this.x < BOX_LEFT + PARTICLE_RADIUS) this.vx += 0.22;
-        if (this.x > BOX_RIGHT - PARTICLE_RADIUS) this.vx -= 0.22;
-
-        const speed = Math.hypot(this.vx, this.vy);
-        const maxSpeed = 1.05;
-        if (speed > maxSpeed) {
-          this.vx = (this.vx / speed) * maxSpeed;
-          this.vy = (this.vy / speed) * maxSpeed;
-        }
-
-        this.x += this.vx;
-        this.y += this.vy;
-      }
-
-      clampToVessel() {
-        this.x = Math.max(BOX_LEFT + PARTICLE_RADIUS, Math.min(BOX_RIGHT - PARTICLE_RADIUS, this.x));
-        this.y = Math.max(LIQUID_TOP + PARTICLE_RADIUS, Math.min(BOX_BOTTOM - PARTICLE_RADIUS, this.y));
-      }
-    }
-
-    function resolveLiquidPairs(particles) {
-      const minDist = PARTICLE_RADIUS * 2.04;
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy) || 0.001;
-          if (dist < minDist) {
-            const overlap = (minDist - dist) * 0.42;
-            const nx = dx / dist;
-            const ny = dy / dist;
-            a.x -= nx * overlap;
-            a.y -= ny * overlap;
-            b.x += nx * overlap;
-            b.y += ny * overlap;
-          }
-        }
-      }
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].clampToVessel();
-      }
-    }
-
-    const liquidParticles = Array.from({ length: NUM_PARTICLES }, (_, i) => new LiquidParticle(i));
-    let liquidRunning = true;
-
-    function toggleLiquidSim() {
-      liquidRunning = !liquidRunning;
-      document.getElementById("liquidToggleBtn").textContent = liquidRunning ? "השהה תנועה" : "הפעל תנועה";
-    }
-
-    const solidTargets = Array.from({ length: NUM_PARTICLES }, (_, i) => {
-      const cols = 8;
-      const col = i % cols;
-      const row = Math.floor(i / cols);
-      const spacingX = PARTICLE_RADIUS * 2.02;
-      const spacingY = PARTICLE_RADIUS * 1.98;
-      const startX = 160 - ((cols - 1) * spacingX) / 2;
-      const startY = BOX_BOTTOM - PARTICLE_RADIUS - 2 - 5 * spacingY + row * spacingY;
-      return {
-        x: startX + col * spacingX,
-        y: startY
-      };
-    });
-
-    const solidCurrent = solidTargets.map((_, i) => ({
-      x: liquidParticles[i].x,
-      y: liquidParticles[i].y
-    }));
-
-    let coolingProgress = 0;
-    let solidRunning = true;
-
-    function replayCoolingTransition() {
-      coolingProgress = 0;
-      solidRunning = true;
-      document.getElementById("solidPlayBtn").textContent = "השהה תנועה";
-      for (let i = 0; i < NUM_PARTICLES; i++) {
-        solidCurrent[i].x = liquidParticles[i].x;
-        solidCurrent[i].y = liquidParticles[i].y;
-      }
-    }
-
-    function toggleSolidSim() {
-      solidRunning = !solidRunning;
-      document.getElementById("solidPlayBtn").textContent = solidRunning ? "השהה תנועה" : "הפעל תנועה";
-    }
-
-    function drawTransparentVessel(ctx, w, h, liquidLevelY, labelText) {
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.fillStyle = "rgba(186, 230, 253, 0.06)";
-      ctx.fillRect(BOX_LEFT, 28, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - 28);
-
-      ctx.fillStyle = "rgba(248, 250, 252, 0.24)";
-      ctx.fillRect(BOX_LEFT, liquidLevelY, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - liquidLevelY);
-
-      ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
-      ctx.lineWidth = 2.2;
-      ctx.strokeRect(BOX_LEFT, 28, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - 28);
-
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(BOX_LEFT + 6, 36);
-      ctx.lineTo(BOX_LEFT + 6, BOX_BOTTOM - 8);
-      ctx.stroke();
-
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "11.5px Segoe UI, Arial, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(labelText, w / 2, 18);
-    }
-
-    function drawParticleCircle(ctx, x, y, fillColor) {
-      ctx.beginPath();
-      ctx.arc(x, y, PARTICLE_RADIUS, 0, Math.PI * 2);
-      ctx.fillStyle = fillColor;
-      ctx.fill();
-      ctx.lineWidth = 1.3;
-      ctx.strokeStyle = "#fef9c3";
-      ctx.stroke();
-    }
-
-    function animationLoop() {
-      if (currentScreen === 3) {
-        const lCtx = configureHiDPICanvas("liquidCanvas");
-        if (lCtx) {
-          if (liquidRunning) {
-            for (let iter = 0; iter < 2; iter++) {
-              for (let i = 0; i < liquidParticles.length; i++) liquidParticles[i].step();
-              resolveLiquidPairs(liquidParticles);
-            }
-          }
-          drawTransparentVessel(lCtx, LOGICAL_W, LOGICAL_H, LIQUID_TOP, "חלקיקים קרובים ומחליקים זה לצד זה (נוזל)");
-          for (let i = 0; i < liquidParticles.length; i++) {
-            drawParticleCircle(lCtx, liquidParticles[i].x, liquidParticles[i].y, "#f8fafc");
-          }
-        }
-      } else if (currentScreen === 4) {
-        const sCtx = configureHiDPICanvas("solidCanvas");
-        if (sCtx) {
-          if (solidRunning) {
-            coolingProgress = Math.min(1, coolingProgress + 0.009);
-
-            for (let i = 0; i < NUM_PARTICLES; i++) {
-              const target = solidTargets[i];
-              const cur = solidCurrent[i];
-
-              const baseX = cur.x + (target.x - cur.x) * 0.07;
-              const baseY = cur.y + (target.y - cur.y) * 0.07;
-
-              const jitterAmp = coolingProgress < 0.9 ? 1.5 : 1.05;
-              const jx = (Math.random() - 0.5) * jitterAmp;
-              const jy = (Math.random() - 0.5) * jitterAmp;
-
-              cur.x = baseX + jx;
-              cur.y = baseY + jy;
-            }
-          }
-
-          const poolTop = LIQUID_TOP + coolingProgress * 10;
-          const statusLabel =
-            coolingProgress < 0.9
-              ? "מתקרר ומתמצק: החלקיקים מתקרבים ומסתדרים..."
-              : "מוצק: חלקיקים קרובים, מסודרים ורוטטים במקום";
-
-          drawTransparentVessel(sCtx, LOGICAL_W, LOGICAL_H, poolTop, statusLabel);
-          for (let i = 0; i < solidCurrent.length; i++) {
-            drawParticleCircle(sCtx, solidCurrent[i].x, solidCurrent[i].y, "#f8fafc");
-          }
-        }
-      }
-
-      requestAnimationFrame(animationLoop);
-    }
-
-    requestAnimationFrame(animationLoop);
-  </script>
+<header class="top">
+<button class="nb" onclick="go(0)">🕯️ תעלומת מפלצת הנרות</button>
+<nav id="nav"></nav>
+<button class="snd" id="snd" onclick="toggleSnd()">🔊 צליל פעיל</button>
+</header>
+<main>
+
+<section class="scr on" id="s0">
+<span class="tag">חקירה מדעית בלילה • שעוות פרפין</span>
+<h1>תעלומת מפלצת הנרות</h1>
+<p class="q">מי אכל את השעווה?</p>
+<p>הכנו נרות. המתנו שיתקררו. אבל משהו מוזר קרה: פני השעווה ירדו, ובמרכז נוצר שקע! לאן נעלם החומר?</p>
+<div class="nar"><b class="l">מהי שעוות פרפין?</b>שעוות פרפין היא תערובת מוצקה של פחמימנים, חסרת צבע וריח, המופקת מזיקוק נפט גולמי. היא מותכת בטמפרטורה נמוכה יחסית (בערך 46 עד 68 מעלות צלזיוס) ומשמשת לייצור נרות.</div>
+<div class="vid"><iframe src="https://www.youtube.com/embed/neR4Q7tEmeA" title="סרטון פתיחה: הנר והשקע" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p style="margin-top:6px;font-size:.88rem"><a href="https://www.youtube.com/watch?v=neR4Q7tEmeA" target="_blank" rel="noopener" style="color:var(--sky)">אם הסרטון לא נטען, פתחו אותו ב-YouTube</a></p>
+<div class="row"><button class="bs" onclick="afterVideo()">סיימתי לצפות בסרטון ←</button></div>
+<div class="nar" id="q0" style="display:none"><b class="l">שאלה לחקירה</b>איך ניתן להסביר את התוצאות? מישהו אכל את השעווה?</div>
+<div class="nar" id="sus0" style="display:none"><b class="l">חשד</b>אולי זאת מפלצת הנרות?</div>
+<div class="row"><button class="bp" onclick="go(1)">מתחילים בחקירה ←</button></div>
+<div class="credit">עריכה: מילכה ברקו גרש</div>
+</section>
+
+<section class="scr" id="s1">
+<span class="tag">תחנה 1 מתוך 6 • תצפית והשערה</span>
+<h2>מה קרה לשעווה אחרי שהתקררה והתמצקה?</h2>
+<div class="nar"><b class="l">תיעוד התצפית</b>יצקנו שעוות פרפין נוזלית (בדוגמה שלנו 120.0 גרם) לכלי זכוכית שקוף. אחרי כמה שעות, כשהיא התקררה והתמצקה, נוצר שקע במרכז ונדמה שחלק מהשעווה חסר.</div>
+<div class="steps" id="st1"></div>
+<div class="scene"><svg viewBox="0 0 720 320" id="sc1" role="img" aria-label="אנימציה: שעווה נוזלית נמזגת לכלי, מתקררת, מתמצקת ונוצר שקע"></svg></div>
+<div class="cap" id="tx1" style="margin:10px 0 0;min-height:3em"></div>
+<div class="row"><button class="bs" id="p1">▶ הפעלה / שוב</button></div>
+<div class="card"><h3>שאלת חקר: מה לדעתכם קרה?</h3><div class="opts" id="o1"></div><div class="fb" id="f1" aria-live="polite"></div></div>
+<div class="foot"><button class="bs" onclick="go(0)">חזרה</button><button class="bp" onclick="go(2)">לתחנה 2: החשודה ←</button></div>
+</section>
+
+<section class="scr" id="s2">
+<span class="tag">תחנה 2 מתוך 6 • חקירת החשודה</span>
+<h2>החשודה</h2>
+<div class="nar"><b class="l">דיווח מהזירה</b>יש לנו חשודה! נראית זוחלת לעבר הכלי, עם שעווה על הפה. אפשר להאיר עליה בפנס, אבל לפני שמאשימים נבחן את הראיות.</div>
+<div class="scene" id="scn2"><div class="ov" id="flash"></div><div class="ov" id="spot"></div><svg viewBox="0 0 720 325" id="sc2" role="img" aria-label="המפלצת החשודה זוחלת לעבר כלי הזכוכית ומושיטה טופר"></svg></div>
+<div class="row"><button class="bs" id="spb" onclick="spot()">🔦 פנס על החשודה</button><button class="bs" onclick="flash()">⚡ הבזק אור</button></div>
+<div class="card"><h3>לוח ראיות: סווגו כל ראיה</h3>
+<div id="ev"></div><div class="fb" id="fe" aria-live="polite"></div></div>
+<div class="foot"><button class="bs" onclick="go(1)">חזרה</button><button class="bp" onclick="go(3)">לתחנה 3: שעווה נוזלית ←</button></div>
+</section>
+
+<section class="scr" id="s3">
+<span class="tag">תחנה 3 מתוך 6 • דגם החלקיקים</span>
+<h2>שעווה במצב נוזלי</h2>
+<div class="nar"><b class="l">מה רואים בדגם?</b>בנוזל החלקיקים קרובים זה לזה, עם מעט רווחים, אבל אינם מסודרים במבנה קבוע. הם מחליקים זה על גבי זה ומחליפים מקומות, והקבוצה נשארת צפופה בתחתית הכלי. שימו לב איך הם מחליפים מקומות.</div>
+<span class="warn">דגם המחשה בלבד: מספר החלקיקים קטן בהרבה מהמציאות</span>
+<canvas id="cv3" aria-label="דגם חלקיקים של שעווה נוזלית"></canvas>
+<div class="rd"><span>54 חלקיקים בדגם, אף אחד לא נעלם</span></div>
+<div class="row"><button class="bs" id="b3" onclick="pause3()">השהיית תנועה</button></div>
+<div class="card"><h3>אתגר קצר: איך החלקיקים בנוזל?</h3><div class="opts" id="o3"></div><div class="fb" id="f3" aria-live="polite"></div></div>
+<div class="cap">בנוזל: החלקיקים קרובים, מחליקים זה על גבי זה ומחליפים מקומות.</div>
+<div class="foot"><button class="bs" onclick="go(2)">חזרה</button><button class="bp" onclick="go(4)">לתחנה 4: שעווה מוצקה ←</button></div>
+</section>
+
+<section class="scr" id="s4">
+<span class="tag">תחנה 4 מתוך 6 • מוצק</span>
+<h2>מה קורה כשהשעווה מתקררת?</h2>
+<div class="nar"><b class="l">שעווה מוצקה</b>אחרי שהשעווה התקררה והתמצקה, אותם חלקיקים בדיוק קרובים יותר זה לזה, מסודרים במבנה צפוף ומאורגן, ורוטטים סביב מקומם.</div>
+<span class="warn">דגם המחשה בלבד</span>
+<canvas id="cv4" aria-label="דגם חלקיקים של שעווה מוצקה: חלקיקים מסודרים שרוטטים במקום"></canvas>
+<div class="rd"><span>54 חלקיקים בדגם, אף אחד לא נעלם</span></div>
+<div class="row"><button class="bs" id="b4" onclick="pause4()">השהיית תנועה</button></div>
+<div class="cap">במוצק: החלקיקים קרובים יותר, מסודרים ורוטטים סביב מקומם.</div>
+
+<div class="foot"><button class="bs" onclick="go(3)">חזרה</button><button class="bp" onclick="go(5)">לתחנה 5: מאזניים ←</button></div>
+</section>
+
+<section class="scr" id="s5">
+<span class="tag">תחנה 5 מתוך 6 • מדידת מסה</span>
+<h2>מודדים את המסה במאזניים</h2>
+<div class="card"><h3>⚖ בודקים את המסה באמצעות מאזניים דיגיטליים</h3>
+<p class="nar" style="margin:6px 0">שני כלים זהים הכילו אותה כמות שעווה מותכת. כלי א נשאר נוזלי, וכלי ב התקרר והתמצק. נמדוד את המסה של כל כלי בנפרד, על מאזניים דיגיטליים.</p>
+<div class="opts" id="o4"></div><div class="fb" id="f4" aria-live="polite"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px">
+<div style="text-align:center"><svg id="sA" viewBox="0 0 240 200" role="img" aria-label="מאזניים דיגיטליים לכלי א עם שעווה נוזלית" style="width:100%;max-width:270px"></svg><button class="bp" onclick="weigh('A')">הנחת כלי א על המאזניים</button></div>
+<div style="text-align:center"><svg id="sB" viewBox="0 0 240 200" role="img" aria-label="מאזניים דיגיטליים לכלי ב עם שעווה מוצקה" style="width:100%;max-width:270px"></svg><button class="bp" onclick="weigh('B')">הנחת כלי ב על המאזניים</button></div></div>
+<div class="row"><button class="bs" onclick="balReset()">איפוס</button></div>
+<p id="wt" style="margin-top:8px;color:var(--mu)">הניחו כל כלי על המאזניים שלו.</p></div>
+<div class="foot"><button class="bs" onclick="go(4)">חזרה</button><button class="bp" onclick="go(6)">לסיכום ←</button></div>
+</section>
+
+<section class="scr" id="s6">
+<span class="tag">תחנה 6 מתוך 6 • סיכום ופתרון התעלומה</span>
+<h2>סיכום: פותרים את התעלומה</h2>
+<div class="card" style="margin-top:0"><h3>איזה הסבר מדויק ביותר?</h3><div class="opts" id="o5"></div><div class="fb" id="f5" aria-live="polite"></div></div>
+<div class="scene" style="margin-top:14px"><svg viewBox="0 0 720 320" id="sc5" role="img" aria-label="החשודה מופתעת, קורצת ובורחת"></svg></div>
+<div class="row"><button class="bs" onclick="ending()">🎬 הפעלה חוזרת</button><button class="bs" onclick="confetti()">🎉 חגיגה</button></div>
+<div class="end"><b>התעלומה נפתרה: לא מפלצת, אלא התקררות והתמצקות!</b>השעווה נשארה אותו חומר והמסה נשמרה. כשהיא מתקררת ומתמצקת, החלקיקים מתקרבים ומסתדרים, הנפח קטן ופני השעווה יורדים, ולכן נוצר שקע. הנפח קטן – המסה נשארת קבועה.</div>
+<div class="credit">עריכה: מילכה ברקו גרש</div>
+<div class="foot"><button class="bs" onclick="go(5)">חזרה</button><button class="bp" onclick="go(0)">חקירה מחדש</button></div>
+</section>
+</main>
+
+<canvas id="cf" aria-hidden="true"></canvas>
+<div id="xm" aria-hidden="true"></div>
+<script>
+const $=s=>document.querySelector(s),L=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+let cur=0,snd=true,AC=null;
+/* ---------- sound ---------- */
+function tone(f,d=.15,v=.12,delay=0,e=null){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);if(e)o.frequency.exponentialRampToValueAtTime(e,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function toggleSnd(){snd=!snd;$('#snd').textContent=snd?'🔊 צליל פעיל':'🔇 צליל כבוי';if(snd)tone(440)}
+const eerie=()=>{tone(155,.45,.15,0,115);tone(146,.45,.12,.2,108)};
+/* ---------- nav ---------- */
+['פתיחה','1. מה קרה?','2. החשודה','3. נוזל','4. מוצק','5. מאזניים','6. סיכום'].forEach((n,i)=>{const b=document.createElement('button');b.className='nb';b.textContent=n;b.onclick=()=>go(i);$('#nav').appendChild(b)});
+function go(i){cur=i;if(i!==0){sq.forEach(clearTimeout);$('#xm').className=''}document.querySelectorAll('.scr').forEach((e,k)=>e.classList.toggle('on',k===i));[...$('#nav').children].forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ if(i===1){A1.reset();A1.play()}else A1.pause();if(i===2)eerie();if(i===5)balReset();if(i===6)ending();else tm5.forEach(clearTimeout);scrollTo({top:0})}
+function choices(id,fid,list,cb){const box=$(id),fb=$(fid);list.forEach(o=>{const b=document.createElement('button');b.className='o';b.textContent=o[0];b.onclick=()=>{box.querySelectorAll('.o').forEach(x=>x.classList.remove('on'));b.classList.add('on');fb.textContent=o[1];fb.classList.add('on');tone(o[2]?660:480,.13);if(o[2]&&cb)cb()};box.appendChild(b)})}
+/* ---------- monster ---------- */
+function monster(mode,cls,tf){const s=mode==='sus';
+ return `<g transform="${tf}"><g class="${cls}"><ellipse cx="0" cy="66" rx="62" ry="12" fill="rgba(8,11,22,.6)"/>
+ ${s?`<g class="claw"><path d="M-44 -4Q-90 -4-116 14" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round"/><path d="M-116 14l-16-8M-116 14l-16 8M-116 14l-10 16" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round"/></g><path d="M44 -4Q80 8 86 -14" fill="none" stroke="#7861a8" stroke-width="10" stroke-linecap="round"/>`
+ :`<g class="claw"><path d="M-44 -4Q-90 -60-92 -62" fill="none" stroke="#8b74ba" stroke-width="11" stroke-linecap="round"/><path d="M-92 -62l-10-16M-92 -62l-2-18M-92 -62l12-14" stroke="#ddd6fe" stroke-width="2.6" stroke-linecap="round"/></g><path d="M44 -4Q80 -40 88 -66" fill="none" stroke="#7861a8" stroke-width="10" stroke-linecap="round"/>`}
+ <path d="M-50 59Q-57-53 0-79Q57-53 50 59Q25 45 0 61Q-25 45-50 59Z" fill="#251d3b" stroke="#8b74ba" stroke-width="2.2"/>
+ <path d="M-37-67L-57-111L-19-77ZM37-67L59-111L19-77Z" fill="#251d3b" stroke="#8b74ba" stroke-width="1.6"/>
+ <g class="eye"><circle cx="-20" cy="-42" r="10.5" fill="#fef08a"/><circle class="pup" cx="-20" cy="-42" r="3.8" fill="#14192b"/>
+ <g class="eo"><circle cx="20" cy="-42" r="10.5" fill="#fef08a"/><circle class="pup" cx="20" cy="-42" r="3.8" fill="#14192b"/></g></g>
+ <g class="ew" style="display:none"><path d="M10-42Q20-51 30-42" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round"/></g>
+ ${s?`<path d="M-34-55l24 8M34-55l-24 8" fill="none" stroke="#c4b5fd" stroke-width="3.5" stroke-linecap="round"/><path d="M-22-12Q0 8 22-12" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/><path d="M14-6q5 12 0 18q-5-6 0-18z" fill="#f8fafc"/>`
+ :`<path d="M-32-58q12-9 24 0M8-58q12-9 24 0" fill="none" stroke="#c4b5fd" stroke-width="3.5" stroke-linecap="round"/><ellipse class="m1" cx="0" cy="-8" rx="8" ry="11" fill="none" stroke="#ddd6fe" stroke-width="2.5"/><path class="m2" style="display:none" d="M-22-12Q0 8 22-12" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/><path d="M52-70q7 12 0 18q-7-6 0-18z" fill="#7dd3fc"/>`}
+ </g></g>`}
+function vessel(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="rgba(186,230,253,.12)" stroke="rgba(186,230,253,.65)" stroke-width="2.4"/>`}
+function wax(x,y,w,h,edge,dent,fill){return `<path d="M${x+5} ${y+h-5}V${edge}Q${x+w/2} ${edge+dent*2} ${x+w-5} ${edge}V${y+h-5}Z" fill="${fill}"/>`}
+$('#xm').innerHTML=`<svg viewBox="-140 -125 300 205" width="230">${monster('sus','susx','translate(0,0)')}</svg>`;
+let sq=[];
+function afterVideo(){sq.forEach(clearTimeout);sq=[];const xm=$('#xm');xm.className='';$('#sus0').style.display='none';$('#q0').style.display='block';tone(262,.3,.1);
+ sq.push(setTimeout(()=>{$('#sus0').style.display='block';xm.className='show';eerie()},2500));
+ sq.push(setTimeout(()=>{xm.className='show go'},4200))}
+/* ---------- anim helper ---------- */
+function Anim(dur,draw){let t=0,run=false,last=0;const tick=n=>{if(!run)return;t=Math.min(1,t+(n-last)/dur);last=n;draw(t);if(t>=1)run=false;else requestAnimationFrame(tick)};return{play(){if(t>=1)t=0;run=true;last=performance.now();requestAnimationFrame(tick)},pause(){run=false},reset(){run=false;t=0;draw(0)}}}
+/* ---------- station 1 ---------- */
+['1. נמזגת','2. מתמלאת','3. מתקררת','4. מתמצקת','5. נוצר שקע'].forEach(s=>{const e=document.createElement('span');e.textContent=s;$('#st1').appendChild(e)});
+$('#sc1').innerHTML=`<ellipse cx="360" cy="288" rx="205" ry="18" fill="rgba(8,11,22,.55)"/><path d="M325 40h70l-10 34h-50z" fill="rgba(186,230,253,.25)" stroke="#bae6fd" stroke-width="2"/><rect id="strm" x="355" y="74" width="10" height="0" fill="#eef2f7"/>${vessel(235,142,250,130)}<line x1="240" y1="168" x2="480" y2="168" stroke="#fef08a" stroke-dasharray="6 5" opacity=".7"/><path id="w1"/>`;
+const sp=[...document.querySelectorAll('#st1 span')],T1=['שלב 1: שעווה נוזלית נמזגת לכלי...','שלב 2: הכלי מתמלא עד גובה מסוים','שלב 3: השעווה מתקררת בהדרגה','שלב 4: השעווה מתמצקת','שלב 5: פני השעווה יורדים ונוצר שקע'];
+const A1=Anim(11000,t=>{const st=t<.3?0:t<.4?1:t<.7?2:t<.85?3:4;sp.forEach((e,i)=>e.classList.toggle('on',i===st));$('#tx1').textContent=T1[st];
+ const lv=t<.3?L(267,168,t/.3):168,s=Math.max(0,(t-.72)/.28),e=sm(s),c=sm(Math.min(1,Math.max(0,(t-.4)/.35)));
+ $('#strm').setAttribute('height',t>0&&t<.3?Math.max(0,lv-74):0);
+ const fill=`rgb(${Math.round(L(236,248,c))},${Math.round(L(240,250,c))},${Math.round(L(245,252,c))})`;
+ $('#w1').outerHTML=wax(235,142,250,130,lv+L(0,8,e),L(0,12,e),fill).replace('<path','<path id="w1"')});
+$('#p1').onclick=()=>{A1.reset();A1.play()};
+choices('#o1','#f1',[['א. השעווה התאדתה לאוויר','אפשר לחשוב כך, אבל כדי שנדע צריך לבדוק: האם מסת השעווה השתנתה? נבדוק בהמשך.'],['ב. מפלצת הנרות אכלה חלק','השערה דרמטית! החשודה מצוינת, אבל חוקרים אמיתיים בודקים ראיות לפני שמאשימים.'],['ג. השעווה הפכה לחומר אחר','אולי? אבל השעווה עדיין נראית ומתנהגת כמו שעווה. נבדוק מה באמת השתנה.'],['ד. נפח השעווה השתנה כשהתקררה','כיוון חקירה מצוין! זו עדיין השערה, ונבדוק אותה בדגם החלקיקים ובמאזניים.']]);
+/* ---------- station 2 ---------- */
+$('#sc2').innerHTML=`<ellipse cx="300" cy="288" rx="210" ry="18" fill="rgba(8,11,22,.58)"/>${vessel(170,150,240,125)}${wax(170,150,240,125,178,16,'#f8fafc')}${monster('sus','mon sus','translate(520,190)')}`;
+let spOn=false;
+function spot(){spOn=!spOn;$('#spot').classList.toggle('on',spOn);$('#spb').classList.toggle('on',spOn);tone(spOn?740:480,.12)}
+function flash(){tone(880,.09,.12,0,1300);tone(340,.24,.12,.08,160);$('#flash').classList.add('on');$('#sc2').classList.add('startle');setTimeout(()=>{$('#flash').classList.remove('on');$('#sc2').classList.remove('startle')},500)}
+const evs=[['1. השקע נוצר במרכז הכלי אחרי התקררות, בלי סימני נשיכה או פירורים.','c'],['2. צל מסתורי נראה בלילה ליד הכלי השקוף.','m']],pick={};
+evs.forEach((e,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 10px;margin-top:8px;background:rgba(255,255,255,.04);border-radius:8px';d.innerHTML=`<span>${e[0]}</span><span class="row" style="margin:0"></span>`;[['קשור להתקררות','c'],['תומך במפלצת','m']].forEach(o=>{const b=document.createElement('button');b.className='bs';b.textContent=o[0];b.onclick=()=>{pick[i]=o[1];d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tone(560,.1);if(pick[0]&&pick[1]){const ok=pick[0]==='c'&&pick[1]==='m';$('#fe').textContent=ok?'בדיקה מדויקת! הצל הוא רק רמז, בעוד שהשקע מצביע על תהליך בחומר עצמו. נבדוק מה קורה לחלקיקים.':'כדאי לבדוק שוב: השקע אחרי ההתמצקות קשור לשינוי בחומר בזמן הקירור, והצל בלילה הוא רק רמז עקיף.';$('#fe').classList.add('on')}};d.lastChild.appendChild(b)});$('#ev').appendChild(d)});
+/* ---------- particle sim (stations 3, 4) ---------- */
+const R=8.5,D=17,BL=76,BR=244,BB=205,LID=BB-128,N=54,C=9,dpr=Math.min(devicePixelRatio||1,3);
+function lat(i){const c=i%C,r=Math.floor(i/C);return{x:160-(C-1)/2*D-D/4+c*D+(r%2?D/2:0),y:BB-R-1-r*D*.866}}
+class Sim{constructor(){this.p=[];for(let i=0;i<N;i++){const c=i%C,r=Math.floor(i/C);this.p.push({x:BL+R+Math.random()*(BR-BL-2*R),y:BB-R-Math.random()*95,vx:0,vy:0,ph:Math.random()*6.28,t:lat(i)})}this.c=0;this.lv=0;this.tt=0;this.as=0;this.tr=[];for(let k=0;k<260;k++)this.step();this.tr=[];this.base=BB-LID;this.lv=this.level()}
+ level(){const ys=this.p.map(a=>a.y).sort((a,b)=>a-b);return BB-(ys.slice(0,6).reduce((s,v)=>s+v,0)/6-R)}
+ assign(){const ps=[...this.p].sort((a,b)=>b.y-a.y);for(let r=0;r<N/C;r++)ps.slice(r*C,(r+1)*C).sort((a,b)=>a.x-b.x).forEach((p,k)=>p.t=lat(r*C+k))}
+ step(){const c=this.c,s=sm(c),P=this.p;this.tt++;if(c>0&&!this.as){this.assign();this.as=1}if(c===0)this.as=0;
+  for(const a of P){a.vy+=.035*(1-s);const k=1.0*(1-s)+.05;a.vx+=Math.sin(this.tt*.04+a.y*.07)*.06*(1-s);a.vx+=(Math.random()-.5)*k;a.vy+=(Math.random()-.5)*k;const ax=a.t.x+Math.sin(this.tt*.5+a.ph)*1.3*s,ay=a.t.y+Math.cos(this.tt*.43+a.ph*1.7)*1.3*s;a.vx+=(ax-a.x)*.16*s;a.vy+=(ay-a.y)*.16*s}
+  const md=D*L(1.16,.97,s);for(let it=0;it<10;it++)for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
+   if(d<md){const o=(md-d)*.5/d;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o}
+   else if(it===0&&d<md*1.6){const f=.012*(1-s)/d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}}
+  const damp=L(.95,.8,s);for(const a of P){a.vx*=damp;a.vy*=damp;a.x+=a.vx;a.y+=a.vy;if(a.x<BL+R){a.x=BL+R;a.vx=0}if(a.x>BR-R){a.x=BR-R;a.vx=0}if(a.y>BB-R){a.y=BB-R;a.vy=0}if(a.y<LID+R){a.y=LID+R;if(a.vy<0)a.vy=0}}
+  this.lv+=(this.level()-this.lv)*.04;const q=P[20];this.tr.push([q.x,q.y]);if(this.tr.length>90)this.tr.shift()}}
+let bonds=true;
+function surf(P){const out=[];for(let x=BL;x<=BR;x+=10){let m=BB;for(const a of P)if(Math.abs(a.x-x)<R*1.4&&a.y-R<m)m=a.y-R*.8;if(m<BB)out.push([x,m])}return out}
+function draw(cv,sm_,tmp){const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,320,230);const P=sm_.p;
+ x.strokeStyle='rgba(186,230,253,.65)';x.lineWidth=2.2;x.strokeRect(BL,28,BR-BL,BB-28);
+ 
+ x.setLineDash([5,4]);x.strokeStyle='#fef08a';x.lineWidth=1.3;x.beginPath();x.moveTo(BL,BB-sm_.base);x.lineTo(BR,BB-sm_.base);x.stroke();x.setLineDash([]);
+ x.fillStyle='#fef08a';x.font='13px sans-serif';x.textAlign='center';x.fillText('גובה השעווה הנוזלית',160,BB-sm_.base-4);
+ for(const a of P){x.beginPath();x.arc(a.x,a.y,R,0,7);x.fillStyle='#f8fafc';x.fill();x.lineWidth=1;x.strokeStyle='#64748b';x.stroke()}
+ x.fillStyle='#e2e8f0';x.font='14px sans-serif';x.fillText(tmp,160,18)}
+['cv3','cv4'].forEach(id=>{const c=document.getElementById(id);c.width=320*dpr;c.height=230*dpr});
+const S3=new Sim(),S4=new Sim();S4.c=1;for(let k=0;k<900;k++)S4.step();let run3=true;
+function pause3(){run3=!run3;$('#b3').textContent=run3?'השהיית תנועה':'המשך תנועה'}
+choices('#o3','#f3',[['קרובים, מחליקים זה על גבי זה ומחליפים מקומות, בלי סריג קבוע','נכון! כך מתנהג נוזל: צפוף וזורם, בלי סידור קבוע.',1],['רחוקים מאוד ועפים לכל הכיוונים','זה תיאור של גז. בנוזל החלקיקים קרובים זה לזה ושוכנים בתחתית הכלי.']]);
+let run4=true;function pause4(){run4=!run4;$('#b4').textContent=run4?'השהיית תנועה':'המשך תנועה'}
+function loop(){if(cur===3){if(run3)for(let k=0;k<2;k++)S3.step();draw($('#cv3'),S3,'נוזל: צפוף, לא מסודר, זורם')}
+ else if(cur===4){if(run4)for(let k=0;k<2;k++)S4.step();draw($('#cv4'),S4,'מוצק: מסודר, קרוב יותר, רוטט במקום')}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* ---------- scale ---------- */
+choices('#o4','#f4',[['המאזניים יראו פחות מסה בכלי המוצק','נבדוק במאזניים. האם נוספה או נגרעה שעווה מהכלי?'],['המאזניים יראו יותר מסה בכלי המוצק','נבדוק במאזניים. האם נוספה שעווה לכלי המוצק?'],['המאזניים יראו אותה מסה בשני הכלים','ניבוי מצוין! כל החומר נשאר בכלי, ולכן המסה זהה. מדדו כל כלי בנפרד ובדקו.',1]]);
+const potL=`<rect x="-36" y="26" width="72" height="56" rx="6" fill="rgba(186,230,253,.15)" stroke="rgba(186,230,253,.7)" stroke-width="2"/><path d="M-32 78V38H32V78Z" fill="#eef2f7"/>`,potS=`<rect x="-36" y="26" width="72" height="56" rx="6" fill="rgba(186,230,253,.15)" stroke="rgba(186,230,253,.7)" stroke-width="2"/><path d="M-32 78V47Q0 58 32 47V78Z" fill="#f8fafc"/>`;
+function scl(id,pot,lab){return `<text x="120" y="20" text-anchor="middle" fill="#cbd5e1" font-size="16">${lab}</text><rect x="20" y="146" width="200" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="40" y="136" width="160" height="12" rx="4" fill="#94a3b8"/><rect x="72" y="153" width="96" height="26" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/><text id="${id}d" x="120" y="172" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="bold"></text><g id="${id}v" transform="translate(120 54)" style="opacity:0;transition:opacity .4s"><g id="${id}w" style="transition:transform .4s;transform:translateY(-30px)">${pot}</g></g>`}
+$('#sA').innerHTML=scl('A',potL,'כלי א: שעווה נוזלית');$('#sB').innerHTML=scl('B',potS,'כלי ב: שעווה מוצקה');
+let wDone={},wT={};
+function balReset(){Object.values(wT).forEach(clearInterval);wT={};wDone={};['A','B'].forEach(i=>{$('#'+i+'v').style.opacity=0;$('#'+i+'w').style.transform='translateY(-30px)';$('#'+i+'d').textContent=''});$('#wt').textContent='הניחו כל כלי על המאזניים שלו.'}
+function weigh(i){clearInterval(wT[i]);$('#'+i+'v').style.opacity=1;$('#'+i+'w').style.transform='none';let n=0;tone(700,.08,.12);
+ wT[i]=setInterval(()=>{n++;if(n>=26){clearInterval(wT[i]);$('#'+i+'d').textContent='120.0 g';wDone[i]=1;tone(1318,.15,.14);$('#wt').textContent=wDone.A&&wDone.B?'שני הכלים נמדדו בנפרד: 120.0 גרם כל אחד. המסה זהה! השעווה לא נעלמה, רק התקררה והתמצקה.':'כלי '+(i==='A'?'א':'ב')+' נמדד: 120.0 גרם. עכשיו מודדים את הכלי השני.';return}
+  $('#'+i+'d').textContent=Math.max(0,120*(1-Math.exp(-n/6))+(n<20?(Math.random()-.5)*6:0)).toFixed(1)+' g'},60)}
+/* ---------- ending ---------- */
+$('#sc5').innerHTML=`<ellipse cx="300" cy="284" rx="220" ry="18" fill="rgba(8,11,22,.55)"/>${vessel(150,155,235,120)}${wax(150,155,235,120,178,16,'#f8fafc')}<g id="m5"></g>`;
+$('#m5').innerHTML=monster('inno','','translate(0,0)');
+let tm5=[];
+function ending(){tm5.forEach(clearTimeout);tm5=[];const g=$('#m5'),q=s=>g.querySelector(s);g.style.transition='none';g.style.transform='translate(520px,195px) scale(.95)';q('.eo').style.display='';q('.ew').style.display='none';q('.m1').style.display='';q('.m2').style.display='none';tone(262,.35,.14);tone(330,.35,.14,.1);tone(392,.45,.15,.2);
+ tm5.push(setTimeout(()=>{g.style.transition='transform 1.1s cubic-bezier(.22,1,.36,1)';g.style.transform='translate(400px,190px) scale(1.4)'},700));
+ tm5.push(setTimeout(()=>{q('.eo').style.display='none';q('.ew').style.display='';q('.m1').style.display='none';q('.m2').style.display='';tone(587,.1,.16,0,880);tone(1174,.18,.16,.08)},1950));
+ tm5.push(setTimeout(()=>{[520,620,740,880,1050].forEach((f,i)=>tone(f,.08,.12,i*.06));g.style.transition='transform .85s cubic-bezier(.55,0,1,.45)';g.style.transform='translate(900px,185px) scale(1.1)'},3100))}
+choices('#o5','#f5',[['המפלצת אכלה חלק מהשעווה ולכן המסה קטנה','המאזניים הראו שהמסה נשארה זהה, כלומר לא נאכל ולא נעלם דבר.'],['השעווה התקררה והתמצקה, החלקיקים התקרבו והסתדרו, הנפח קטן ונוצר שקע, והמסה נשארה קבועה','מסקנה מדעית מדויקת! כל החלקיקים נשארו, אבל הם תופסים פחות מקום.',1]],confetti);
+/* ---------- confetti ---------- */
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d'),dp=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*dp;c.height=H*dp;c.style.display='block';x.setTransform(dp,0,0,dp,0,0);
+ const col=['#f8fafc','#e6cf94','#c4b5fd','#93c5fd','#86efac','#fda4af'],P=Array.from({length:150},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,w:6+Math.random()*7,h:9+Math.random()*8,vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:col[Math.random()*col.length|0]}));
+ let f=0;(function tick(){x.clearRect(0,0,W,H);f++;let alive=0;for(const p of P){p.x+=p.vx+Math.sin(f*.05+p.r)*.8;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20)alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=f>220?Math.max(0,1-(f-220)/60):1;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+ if(f<280&&alive)requestAnimationFrame(tick);else{x.clearRect(0,0,W,H);c.style.display='none'}})();
+ tone(523,.12,.12);tone(659,.12,.12,.1);tone(784,.2,.14,.2)}
+go(0);
+</script>
 </body>
 </html>
