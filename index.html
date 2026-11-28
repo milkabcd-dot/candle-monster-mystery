@@ -62,6 +62,15 @@ input[type=range]{width:100%;accent-color:#d2a354}
 @keyframes cross{from{transform:translateX(calc(100vw - 240px))}to{transform:translateX(-300px)}}
 .susx .pup{animation:dart 3.4s ease-in-out infinite}.susx .claw{animation:reach 3.2s ease-in-out infinite;transform-origin:right center;transform-box:fill-box}.susx .eye{animation:glow 5s infinite}
 #cf{position:fixed;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;background:none;pointer-events:none;z-index:40;display:none}
+/* header */
+.top{background:linear-gradient(180deg,#dcb46c,#c99a48);border-bottom:2px solid #a87a30;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.top .nb,.top .snd{background:rgba(28,20,5,.14);color:#2a1d06;border:1px solid rgba(28,20,5,.38);font-weight:600}
+.top .nb.on{background:#1d2540;color:#f3dfae;border-color:#1d2540}
+.top nav{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.top nav::-webkit-scrollbar{display:none}
+.top nav .nb{flex:0 0 auto;white-space:nowrap}
+.bp:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){.top nav{flex:1 1 100%;order:3}}
 /* monster */
 .mon{transform-box:fill-box}
 @keyframes creep{0%{transform:translate(70px,10px);opacity:1}30%{transform:translate(20px,0)}33%{transform:translate(23px,-4px)}36%{transform:translate(18px,2px)}62%{transform:translate(-16px,-6px)}65%{transform:translate(-12px,0)}74%{transform:translate(30px,8px);opacity:1}80%{transform:translate(62px,12px);opacity:0}92%{transform:translate(70px,10px);opacity:0}100%{transform:translate(70px,10px);opacity:1}}
@@ -154,13 +163,12 @@ input[type=range]{width:100%;accent-color:#d2a354}
 <span class="tag">תחנה 5 מתוך 6 • מדידת מסה</span>
 <h2>מודדים את המסה במאזניים</h2>
 <div class="card"><h3>⚖ בודקים את המסה באמצעות מאזניים דיגיטליים</h3>
-<p class="nar" style="margin:6px 0">שני כלים זהים הכילו אותה כמות שעווה מותכת. כלי א נשאר נוזלי, וכלי ב התקרר והתמצק. נמדוד את המסה של כל כלי בנפרד, על מאזניים דיגיטליים.</p>
+<p class="nar" style="margin:6px 0">יש לנו כלי אחד. נמדוד את המסה שלו מיד אחרי ההתכה, כשהשעווה נוזלית, ואחר כך את אותו כלי בדיוק אחרי שהשעווה התקררה והתמצקה.</p>
+<p><span class="warn">🔒 הכלי אטום: המכסה סגור, ולכן שום חומר לא יוצא ממנו ולא נכנס אליו</span></p>
 <div class="opts" id="o4"></div><div class="fb" id="f4" aria-live="polite"></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px">
-<div style="text-align:center"><svg id="sA" viewBox="0 0 240 200" role="img" aria-label="מאזניים דיגיטליים לכלי א עם שעווה נוזלית" style="width:100%;max-width:270px"></svg><button class="bp" onclick="weigh('A')">הנחת כלי א על המאזניים</button></div>
-<div style="text-align:center"><svg id="sB" viewBox="0 0 240 200" role="img" aria-label="מאזניים דיגיטליים לכלי ב עם שעווה מוצקה" style="width:100%;max-width:270px"></svg><button class="bp" onclick="weigh('B')">הנחת כלי ב על המאזניים</button></div></div>
-<div class="row"><button class="bs" onclick="balReset()">איפוס</button></div>
-<p id="wt" style="margin-top:8px;color:var(--mu)">הניחו כל כלי על המאזניים שלו.</p></div>
+<svg id="sA" viewBox="0 0 240 200" role="img" aria-label="מאזניים דיגיטליים ועליהם כלי אטום עם שעווה" style="width:100%;max-width:300px;display:block;margin:10px auto"></svg>
+<div class="row" style="justify-content:center"><button class="bp" id="m1" onclick="measure1()">מדידה 1: מיד אחרי ההתכה (נוזל)</button><button class="bp" id="m2" onclick="measure2()" disabled>מדידה 2: אותו כלי אחרי ההתמצקות</button><button class="bs" onclick="balReset()">איפוס</button></div>
+<p id="wt" style="margin-top:10px;color:var(--mu)"></p></div>
 <div class="foot"><button class="bs" onclick="go(4)">חזרה</button><button class="bp" onclick="go(6)">לסיכום ←</button></div>
 </section>
 
@@ -187,7 +195,7 @@ function toggleSnd(){snd=!snd;$('#snd').textContent=snd?'🔊 צליל פעיל'
 const eerie=()=>{tone(155,.45,.15,0,115);tone(146,.45,.12,.2,108)};
 /* ---------- nav ---------- */
 ['פתיחה','1. מה קרה?','2. החשודה','3. נוזל','4. מוצק','5. מאזניים','6. סיכום'].forEach((n,i)=>{const b=document.createElement('button');b.className='nb';b.textContent=n;b.onclick=()=>go(i);$('#nav').appendChild(b)});
-function go(i){cur=i;if(i!==0){sq.forEach(clearTimeout);$('#xm').className=''}document.querySelectorAll('.scr').forEach((e,k)=>e.classList.toggle('on',k===i));[...$('#nav').children].forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+function go(i){cur=i;if(i!==0){sq.forEach(clearTimeout);$('#xm').className=''}document.querySelectorAll('.scr').forEach((e,k)=>e.classList.toggle('on',k===i));[...$('#nav').children].forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});const nb=$('#nav').children[i];if(nb&&nb.scrollIntoView)nb.scrollIntoView({inline:'center',block:'nearest'});
  if(i===1){A1.reset();A1.play()}else A1.pause();if(i===2)eerie();if(i===5)balReset();if(i===6)ending();else tm5.forEach(clearTimeout);scrollTo({top:0})}
 function choices(id,fid,list,cb){const box=$(id),fb=$(fid);list.forEach(o=>{const b=document.createElement('button');b.className='o';b.textContent=o[0];b.onclick=()=>{box.querySelectorAll('.o').forEach(x=>x.classList.remove('on'));b.classList.add('on');fb.textContent=o[1];fb.classList.add('on');tone(o[2]?660:480,.13);if(o[2]&&cb)cb()};box.appendChild(b)})}
 /* ---------- monster ---------- */
@@ -260,15 +268,14 @@ function loop(){if(cur===3){if(run3)for(let k=0;k<2;k++)S3.step();draw($('#cv3')
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 /* ---------- scale ---------- */
-choices('#o4','#f4',[['המאזניים יראו פחות מסה בכלי המוצק','נבדוק במאזניים. האם נוספה או נגרעה שעווה מהכלי?'],['המאזניים יראו יותר מסה בכלי המוצק','נבדוק במאזניים. האם נוספה שעווה לכלי המוצק?'],['המאזניים יראו אותה מסה בשני הכלים','ניבוי מצוין! כל החומר נשאר בכלי, ולכן המסה זהה. מדדו כל כלי בנפרד ובדקו.',1]]);
-const potL=`<rect x="-36" y="26" width="72" height="56" rx="6" fill="rgba(186,230,253,.15)" stroke="rgba(186,230,253,.7)" stroke-width="2"/><path d="M-32 78V38H32V78Z" fill="#eef2f7"/>`,potS=`<rect x="-36" y="26" width="72" height="56" rx="6" fill="rgba(186,230,253,.15)" stroke="rgba(186,230,253,.7)" stroke-width="2"/><path d="M-32 78V47Q0 58 32 47V78Z" fill="#f8fafc"/>`;
-function scl(id,pot,lab){return `<text x="120" y="20" text-anchor="middle" fill="#cbd5e1" font-size="16">${lab}</text><rect x="20" y="146" width="200" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="40" y="136" width="160" height="12" rx="4" fill="#94a3b8"/><rect x="72" y="153" width="96" height="26" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/><text id="${id}d" x="120" y="172" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="bold"></text><g id="${id}v" transform="translate(120 54)" style="opacity:0;transition:opacity .4s"><g id="${id}w" style="transition:transform .4s;transform:translateY(-30px)">${pot}</g></g>`}
-$('#sA').innerHTML=scl('A',potL,'כלי א: שעווה נוזלית');$('#sB').innerHTML=scl('B',potS,'כלי ב: שעווה מוצקה');
-let wDone={},wT={};
-function balReset(){Object.values(wT).forEach(clearInterval);wT={};wDone={};['A','B'].forEach(i=>{$('#'+i+'v').style.opacity=0;$('#'+i+'w').style.transform='translateY(-30px)';$('#'+i+'d').textContent=''});$('#wt').textContent='הניחו כל כלי על המאזניים שלו.'}
-function weigh(i){clearInterval(wT[i]);$('#'+i+'v').style.opacity=1;$('#'+i+'w').style.transform='none';let n=0;tone(700,.08,.12);
- wT[i]=setInterval(()=>{n++;if(n>=26){clearInterval(wT[i]);$('#'+i+'d').textContent='120.0 g';wDone[i]=1;tone(1318,.15,.14);$('#wt').textContent=wDone.A&&wDone.B?'שני הכלים נמדדו בנפרד: 120.0 גרם כל אחד. המסה זהה! השעווה לא נעלמה, רק התקררה והתמצקה.':'כלי '+(i==='A'?'א':'ב')+' נמדד: 120.0 גרם. עכשיו מודדים את הכלי השני.';return}
-  $('#'+i+'d').textContent=Math.max(0,120*(1-Math.exp(-n/6))+(n<20?(Math.random()-.5)*6:0)).toFixed(1)+' g'},60)}
+choices('#o4','#f4',[['אחרי ההתמצקות המאזניים יראו פחות מסה','נבדוק במאזניים. הכלי אטום, אז האם יכל חומר לצאת ממנו?'],['אחרי ההתמצקות המאזניים יראו יותר מסה','נבדוק במאזניים. הכלי אטום, אז האם יכל חומר להיכנס אליו?'],['המאזניים יראו אותה מסה בשתי המדידות','ניבוי מצוין! הכלי אטום וכל החומר נשאר בו, ולכן המסה זהה. בואו נבדוק.',1]]);
+const potW=`<rect x="-36" y="26" width="72" height="56" rx="6" fill="rgba(186,230,253,.15)" stroke="rgba(186,230,253,.7)" stroke-width="2"/><g id="wl" style="transition:opacity .9s"><path d="M-32 78V38H32V78Z" fill="#eef2f7"/></g><g id="ws" style="opacity:0;transition:opacity .9s"><path d="M-32 78V47Q0 58 32 47V78Z" fill="#f8fafc"/></g><rect x="-40" y="14" width="80" height="14" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/><path d="M-30 14v14M-15 14v14M0 14v14M15 14v14M30 14v14" stroke="#475569" stroke-width="2"/>`;
+$('#sA').innerHTML=`<rect x="20" y="146" width="200" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="40" y="136" width="160" height="12" rx="4" fill="#94a3b8"/><rect x="72" y="153" width="96" height="26" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/><text id="Ad" x="120" y="172" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="bold"></text><g id="Av" transform="translate(120 54)" style="opacity:0;transition:opacity .4s"><g id="Aw" style="transition:transform .4s;transform:translateY(-30px)">${potW}</g></g>`;
+let wT=null,wSt=0;
+function count(done){clearInterval(wT);let n=0;wT=setInterval(()=>{n++;if(n>=26){clearInterval(wT);$('#Ad').textContent='120.0 g';tone(1318,.15,.14);if(done)done();return}$('#Ad').textContent=Math.max(0,120*(1-Math.exp(-n/6))+(n<20?(Math.random()-.5)*6:0)).toFixed(1)+' g'},60)}
+function balReset(){clearInterval(wT);wSt=0;$('#Av').style.opacity=0;$('#Aw').style.transform='translateY(-30px)';$('#Ad').textContent='';$('#wl').style.opacity=1;$('#ws').style.opacity=0;$('#m1').disabled=false;$('#m2').disabled=true;$('#wt').textContent='לחצו על "מדידה 1" כדי להניח את הכלי האטום על המאזניים.'}
+function measure1(){if(wSt)return;wSt=1;$('#m1').disabled=true;$('#Av').style.opacity=1;$('#Aw').style.transform='none';tone(700,.08,.12);$('#wt').textContent='מודדים את הכלי האטום מיד אחרי ההתכה, כשהשעווה נוזלית...';count(()=>{$('#wt').textContent='שעווה נוזלית: 120.0 גרם. עכשיו נחכה שהיא תתקרר ותתמצק, ואז נמדוד שוב את אותו כלי.';$('#m2').disabled=false})}
+function measure2(){if(wSt!==1)return;wSt=2;$('#m2').disabled=true;$('#Ad').textContent='';$('#wt').textContent='הכלי האטום נשאר על המאזניים, והשעווה מתקררת ומתמצקת...';$('#wl').style.opacity=0;$('#ws').style.opacity=1;setTimeout(()=>{$('#wt').textContent='השעווה התמצקה. מודדים שוב את אותו כלי...';count(()=>{$('#wt').textContent='אותו כלי אטום אחרי ההתמצקות: 120.0 גרם. המסה לא השתנתה, והשעווה לא נעלמה!'})},1400)}
 /* ---------- ending ---------- */
 $('#sc5').innerHTML=`<ellipse cx="300" cy="284" rx="220" ry="18" fill="rgba(8,11,22,.55)"/>${vessel(150,155,235,120)}${wax(150,155,235,120,178,16,'#f8fafc')}<g id="m5"></g>`;
 $('#m5').innerHTML=monster('inno','','translate(0,0)');
