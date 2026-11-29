@@ -57,7 +57,13 @@ input[type=range]{width:100%;accent-color:#d2a354}
 .end{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,rgba(210,163,84,.18),rgba(147,197,253,.15));border:1px solid rgba(230,207,148,.45);text-align:center}
 .end b{display:block;font-size:1.15rem;color:#fffbeb;margin-bottom:4px}
 .credit{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:var(--mu);font-weight:600}
-.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:#000;margin-top:10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* מסגרת מעוצבת לסרטון הפתיחה */
+.video-shell{margin:18px auto 12px;max-width:900px;padding:10px;border-radius:22px;background:linear-gradient(135deg,#d7f0ef,#ffffff 45%,#ffe3c5);border:1px solid #b9d9dc;box-shadow:0 10px 26px rgba(20,65,82,.16),inset 0 0 0 1px #ffffff;}
+.video-label{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 4px 9px auto;padding:5px 13px;border-radius:99px;background:#17475a;color:#fff;font-size:.86rem;font-weight:800;box-shadow:0 3px 8px #17384b22;}
+.video-label:before{content:"▶";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f39a4b;color:#17384b;font-size:.7rem;}
+.vid{position:relative;aspect-ratio:16/9;border-radius:13px;overflow:hidden;border:2px solid #4e8991;background:#102b3e;margin:0;box-shadow:0 4px 12px rgba(12,42,57,.2)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.video-shell{padding:7px;border-radius:16px}.video-label{font-size:.8rem;padding:4px 10px;margin-bottom:7px}.vid{border-radius:10px}}
 #xm{position:fixed;left:0;bottom:10vh;z-index:30;pointer-events:none;display:none;transform:translateX(calc(100vw - 240px))}#xm.show{display:block}#xm.go{animation:cross 4.5s linear forwards}
 @keyframes cross{from{transform:translateX(calc(100vw - 240px))}to{transform:translateX(-300px)}}
 .susx .pup{animation:dart 3.4s ease-in-out infinite}.susx .claw{animation:reach 3.2s ease-in-out infinite;transform-origin:right center;transform-box:fill-box}.susx .eye{animation:glow 5s infinite}
@@ -71,6 +77,10 @@ input[type=range]{width:100%;accent-color:#d2a354}
 .top nav .nb{flex:0 0 auto;white-space:nowrap}
 .bp:disabled{opacity:.45;cursor:default}
 @media(max-width:700px){.top nav{flex:1 1 100%;order:3}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes zfloat{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(16px,-26px)}}
+.breathe{animation:breathe 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.zz{animation:zfloat 2.6s ease-in infinite;opacity:0}
 /* monster */
 .mon{transform-box:fill-box}
 @keyframes creep{0%{transform:translate(70px,10px);opacity:1}30%{transform:translate(20px,0)}33%{transform:translate(23px,-4px)}36%{transform:translate(18px,2px)}62%{transform:translate(-16px,-6px)}65%{transform:translate(-12px,0)}74%{transform:translate(30px,8px);opacity:1}80%{transform:translate(62px,12px);opacity:0}92%{transform:translate(70px,10px);opacity:0}100%{transform:translate(70px,10px);opacity:1}}
@@ -85,6 +95,120 @@ input[type=range]{width:100%;accent-color:#d2a354}
 .startle .claw{animation:none;transform:rotate(30deg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){body{font-size:17.5px}.nar,.o,.bs,.bp,.cap,.fb{font-size:1.03rem}.nb{font-size:.84rem}.rd span{font-size:.95rem}.scr{padding:12px}.foot{flex-direction:column-reverse}.foot button{width:100%}}
+
+/* ===== עיצוב מחודש: מעבדת חקירות מדעית ===== */
+:root{
+  color-scheme:light;
+  --bg:#edf3f6;--sf:#ffffff;--amb:#f08a35;--gold:#ffd18a;
+  --lav:#476a86;--sky:#087f8c;--tx:#1b2d3a;--mu:#536777;
+  --bd:rgba(25,55,75,.14);
+}
+body{
+  background:linear-gradient(135deg,#e8f0f4 0%,#f7f8f5 48%,#e6eff1 100%);
+  color:#1b2d3a;font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+}
+.top{
+  background:linear-gradient(110deg,#142d43,#1b4960 72%,#176b70);
+  border:0;border-bottom:4px solid #f08a35;
+  box-shadow:0 5px 22px rgba(16,43,61,.2);padding:10px 16px;
+}
+.top>button:first-child{font-size:.94rem;font-weight:900;color:#fff;border-color:rgba(255,255,255,.28)}
+.top .nb,.top .snd{background:rgba(255,255,255,.1);color:#f5fbff;border:1px solid rgba(255,255,255,.22);border-radius:9px}
+.top .nb.on{background:#ffb45f;color:#182e3d;border-color:#ffb45f;box-shadow:0 3px 10px #081e2b55}
+.top .snd{font-weight:700}
+main{max-width:1080px;padding:22px 16px 42px}
+.scr{
+  background:#fff;border:1px solid #d6e1e7;border-radius:22px;
+  box-shadow:0 15px 45px rgba(31,61,79,.11);padding:clamp(18px,3vw,32px);
+}
+.scr.on{animation:fi .42s ease-out}
+/* מסך פתיחה חגיגי */
+#s0{
+  position:relative;overflow:hidden;color:#f6fbff;
+  background:radial-gradient(circle at 82% 18%,#285c70 0,#19394f 34%,#10283b 78%);
+  border:1px solid #244b60;box-shadow:0 20px 55px rgba(13,39,57,.28);
+}
+#s0:before,#s0:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+#s0:before{width:310px;height:310px;left:-120px;top:-150px;border:1px solid #ffffff20;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+#s0:after{width:180px;height:180px;right:-85px;bottom:-105px;background:#f08a3518}
+#s0>*{position:relative;z-index:1}
+#s0 h1{max-width:850px;color:#fff5df;text-shadow:0 4px 22px #0008;letter-spacing:-.035em}
+#s0 .q{color:#ffbd70;font-size:clamp(1.35rem,3vw,1.8rem)}
+#s0>p:not(.q){font-size:1.08rem;max-width:850px;color:#e5f0f5}
+#s0 .tag{color:#ffe0b7;background:#f08a3525;border-color:#ffbd7070}
+#s0 .nar{background:#ffffff12;border-right-color:#ffad5c;color:#f4f8fa}
+#s0 .nar b.l{color:#ffc47e}
+#s0 .credit{color:#d4e2e9;border-color:#ffffff25}
+.tag{color:#087f8c;background:#e5f4f3;border:1px solid #b9dfdc;border-radius:7px;padding:4px 11px;font-size:.78rem;letter-spacing:.02em}
+h1{font-size:clamp(2.25rem,6vw,3.9rem);font-weight:950;line-height:1.08}
+h2{color:#18394d;font-size:clamp(1.45rem,3.3vw,2rem);margin:8px 0 14px;letter-spacing:-.02em}
+.q{color:#e47b27}
+.nar{background:#f2f7f8;border:1px solid #e0eaed;border-right:5px solid #16868b;border-radius:12px;padding:13px 16px;margin:13px 0 17px;color:#263e4d}
+.nar b.l{color:#087f8c;font-size:.78rem;letter-spacing:.03em}
+.scene{background:radial-gradient(circle at 50% 35%,#29465a,#102638 78%);border:2px solid #31566b;border-radius:17px;box-shadow:inset 0 0 35px #071c2b88,0 7px 18px #17384b20}
+.row{gap:10px}
+.bp{background:linear-gradient(135deg,#f7a34e,#e8792d);color:#172d3b;border:0;border-radius:11px;padding:11px 19px;font-weight:850;box-shadow:0 5px 0 #b95720,0 8px 16px #172d3b20;transition:transform .15s,filter .15s}
+.bp:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.bp:active{transform:translateY(2px);box-shadow:0 2px 0 #b95720}
+.bs{background:#edf4f6;color:#244456;border:1px solid #c9d9e0;border-radius:10px;padding:10px 15px;font-weight:700}
+.bs.on,.bs:hover{background:#dceff0;border-color:#16868b;color:#145e66}
+.foot{border-top:1px solid #dce6ea;padding-top:17px}
+.card{background:#f8fafb;border:1px solid #dce7eb;border-top:4px solid #527f91;border-radius:15px;padding:15px 16px;box-shadow:0 5px 15px #18394d0b}
+.card h3{color:#24566b;font-size:1.04rem;margin-bottom:8px}
+.opts{gap:10px}
+.o{background:#fff;color:#243d4b;border:1.5px solid #d3e0e5;border-radius:11px;padding:12px 14px;line-height:1.45;transition:background .15s,border .15s,transform .15s}
+.o:hover{border-color:#16868b;background:#f2f9f8;transform:translateY(-1px)}
+.o.on{border-color:#e8893e;background:#fff4e8;color:#583b22;box-shadow:inset 4px 0 #e8893e}
+.fb{background:#eaf5f7;border:1px solid #c4e0e5;border-right:4px solid #16868b;color:#214757;border-radius:10px;padding:12px 14px}
+.steps span{background:#f0f4f6;border-color:#d4e0e5;color:#536777;padding:5px 11px}
+.steps span.on{background:#f7a34e;color:#203746;border-color:#f7a34e}
+canvas{background:linear-gradient(180deg,#18394d,#102b3e);border:2px solid #42687b;border-radius:15px;box-shadow:0 6px 18px #18394d1c}
+.cap{background:#fff4e6;border:1px solid #f3c28f;border-right:5px solid #e8893e;color:#65401f;border-radius:11px;padding:12px 15px}
+.rd span{background:#eaf4f6;border:1px solid #c9e0e4;color:#24566b}
+.warn{background:#fff4e6;border:1px solid #f0c18d;color:#804d1e;border-radius:7px}
+.lcd{box-shadow:inset 0 2px 6px #022c22}
+.end{background:linear-gradient(120deg,#eaf5f5,#fff3e4);border:1px solid #d5e5e5;border-top:5px solid #e8893e;border-radius:16px;color:#263e4d;padding:18px}
+.end b{color:#17475b;font-size:1.25rem}
+.credit{color:#71818b;border-color:#e1e9ec;font-size:.9rem}
+.vid{border:2px solid #42687b;box-shadow:0 8px 22px #18394d25}
+#s0 .bp{background:linear-gradient(135deg,#ffd18a,#f08a35);color:#24313a}
+@media(max-width:700px){
+  .top{padding:8px 10px}.top nav{order:3;flex:1 1 100%;padding:3px 0 1px}
+  main{padding:12px 9px 28px}.scr{border-radius:16px;padding:15px}
+  #s0{padding:20px 16px}.card{padding:12px}
+  .o{font-size:1rem}.foot{gap:8px}
+}
+
+
+/* תיקון כותרת: מניעת חיתוך במסכים צרים ובשבירת שורות */
+#s0 h1{
+  display:block;
+  width:100%;
+  max-width:100%;
+  overflow:visible;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+  line-height:1.28;
+  padding:.12em .08em .22em;
+  margin:.18em 0 .12em;
+  font-size:clamp(2rem,5.7vw,3.65rem);
+  letter-spacing:normal;
+}
+.top>button:first-child{
+  flex:0 1 auto;
+  max-width:100%;
+  white-space:normal;
+  line-height:1.35;
+  text-align:right;
+  padding:7px 11px;
+}
+@media(max-width:700px){
+  .top{align-items:stretch}
+  .top>button:first-child{flex:1 1 100%;width:100%;text-align:center}
+  #s0 h1{font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.32;padding:.18em .08em .25em}
+}
+
 </style>
 </head>
 <body>
@@ -101,7 +225,7 @@ input[type=range]{width:100%;accent-color:#d2a354}
 <p class="q">מי אכל את השעווה?</p>
 <p>הכנו נרות. המתנו שיתקררו. אבל משהו מוזר קרה: פני השעווה ירדו, ובמרכז נוצר שקע! לאן נעלם החומר?</p>
 <div class="nar"><b class="l">מהי שעוות פרפין?</b>שעוות פרפין היא תערובת מוצקה של פחמימנים, חסרת צבע וריח, המופקת מזיקוק נפט גולמי. היא מותכת בטמפרטורה נמוכה יחסית (בערך 46 עד 68 מעלות צלזיוס) ומשמשת לייצור נרות.</div>
-<div class="vid"><iframe src="https://www.youtube.com/embed/neR4Q7tEmeA" title="סרטון פתיחה: הנר והשקע" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video-shell"><div class="video-label">סרטון מהזירה</div><div class="vid"><iframe src="https://www.youtube.com/embed/neR4Q7tEmeA" title="סרטון פתיחה: הנר והשקע" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
 <p style="margin-top:6px;font-size:.88rem"><a href="https://www.youtube.com/watch?v=neR4Q7tEmeA" target="_blank" rel="noopener" style="color:var(--sky)">אם הסרטון לא נטען, פתחו אותו ב-YouTube</a></p>
 <div class="row"><button class="bs" onclick="afterVideo()">סיימתי לצפות בסרטון ←</button></div>
 <div class="nar" id="q0" style="display:none"><b class="l">שאלה לחקירה</b>איך ניתן להסביר את התוצאות? מישהו אכל את השעווה?</div>
@@ -111,7 +235,7 @@ input[type=range]{width:100%;accent-color:#d2a354}
 </section>
 
 <section class="scr" id="s1">
-<span class="tag">תחנה 1 מתוך 6 • תצפית והשערה</span>
+<span class="tag">תחנה 1 מתוך 7 • תצפית והשערה</span>
 <h2>מה קרה לשעווה אחרי שהתקררה והתמצקה?</h2>
 <div class="nar"><b class="l">תיעוד התצפית</b>יצקנו שעוות פרפין נוזלית (בדוגמה שלנו 120.0 גרם) לכלי זכוכית שקוף. אחרי כמה שעות, כשהיא התקררה והתמצקה, נוצר שקע במרכז ונדמה שחלק מהשעווה חסר.</div>
 <div class="steps" id="st1"></div>
@@ -123,7 +247,7 @@ input[type=range]{width:100%;accent-color:#d2a354}
 </section>
 
 <section class="scr" id="s2">
-<span class="tag">תחנה 2 מתוך 6 • חקירת החשודה</span>
+<span class="tag">תחנה 2 מתוך 7 • חקירת החשודה</span>
 <h2>החשודה</h2>
 <div class="nar"><b class="l">דיווח מהזירה</b>יש לנו חשודה! נראית זוחלת לעבר הכלי, עם שעווה על הפה. אפשר להאיר עליה בפנס, אבל לפני שמאשימים נבחן את הראיות.</div>
 <div class="scene" id="scn2"><div class="ov" id="flash"></div><div class="ov" id="spot"></div><svg viewBox="0 0 720 325" id="sc2" role="img" aria-label="המפלצת החשודה זוחלת לעבר כלי הזכוכית ומושיטה טופר"></svg></div>
@@ -134,23 +258,23 @@ input[type=range]{width:100%;accent-color:#d2a354}
 </section>
 
 <section class="scr" id="s3">
-<span class="tag">תחנה 3 מתוך 6 • דגם החלקיקים</span>
+<span class="tag">תחנה 3 מתוך 7 • דגם החלקיקים</span>
 <h2>שעווה במצב נוזלי</h2>
 <div class="nar"><b class="l">מה רואים בדגם?</b>בנוזל החלקיקים קרובים זה לזה, עם מעט רווחים, אבל אינם מסודרים במבנה קבוע. הם מחליקים זה על גבי זה ומחליפים מקומות, והקבוצה נשארת צפופה בתחתית הכלי. שימו לב איך הם מחליפים מקומות.</div>
-<span class="warn">דגם המחשה בלבד: מספר החלקיקים קטן בהרבה מהמציאות</span>
+<span class="warn">דגם המחשה בלבד: מספר החלקיקים קטן בהרבה מהמציאות, וגם גובה השעווה בדגם הוא להמחשה</span>
 <canvas id="cv3" aria-label="דגם חלקיקים של שעווה נוזלית"></canvas>
 <div class="rd"><span>54 חלקיקים בדגם, אף אחד לא נעלם</span></div>
 <div class="row"><button class="bs" id="b3" onclick="pause3()">השהיית תנועה</button></div>
-<div class="card"><h3>אתגר קצר: איך החלקיקים בנוזל?</h3><div class="opts" id="o3"></div><div class="fb" id="f3" aria-live="polite"></div></div>
+<div class="card"><h3>אתגר קצר: כיצד מסודרים חלקיקי הנוזל וכיצד הם נעים?</h3><div class="opts" id="o3"></div><div class="fb" id="f3" aria-live="polite"></div></div>
 <div class="cap">בנוזל: החלקיקים קרובים, מחליקים זה על גבי זה ומחליפים מקומות.</div>
 <div class="foot"><button class="bs" onclick="go(2)">חזרה</button><button class="bp" onclick="go(4)">לתחנה 4: שעווה מוצקה ←</button></div>
 </section>
 
 <section class="scr" id="s4">
-<span class="tag">תחנה 4 מתוך 6 • מוצק</span>
+<span class="tag">תחנה 4 מתוך 7 • מוצק</span>
 <h2>מה קורה כשהשעווה מתקררת?</h2>
 <div class="nar"><b class="l">שעווה מוצקה</b>אחרי שהשעווה התקררה והתמצקה, אותם חלקיקים בדיוק קרובים יותר זה לזה, מסודרים במבנה צפוף ומאורגן, ורוטטים סביב מקומם.</div>
-<span class="warn">דגם המחשה בלבד</span>
+<span class="warn">דגם המחשה בלבד: ירידת הגובה מוצגת בצורה בולטת כדי שאפשר יהיה לראות אותה. בנר אמיתי היא קטנה יותר.</span>
 <canvas id="cv4" aria-label="דגם חלקיקים של שעווה מוצקה: חלקיקים מסודרים שרוטטים במקום"></canvas>
 <div class="rd"><span>54 חלקיקים בדגם, אף אחד לא נעלם</span></div>
 <div class="row"><button class="bs" id="b4" onclick="pause4()">השהיית תנועה</button></div>
@@ -160,7 +284,7 @@ input[type=range]{width:100%;accent-color:#d2a354}
 </section>
 
 <section class="scr" id="s5">
-<span class="tag">תחנה 5 מתוך 6 • מדידת מסה</span>
+<span class="tag">תחנה 5 מתוך 7 • מדידת מסה</span>
 <h2>מודדים את המסה במאזניים</h2>
 <div class="card"><h3>⚖ בודקים את המסה באמצעות מאזניים דיגיטליים</h3>
 <p class="nar" style="margin:6px 0">יש לנו כלי אחד. נמדוד את המסה שלו מיד אחרי ההתכה, כשהשעווה נוזלית, ואחר כך את אותו כלי בדיוק אחרי שהשעווה התקררה והתמצקה.</p>
@@ -172,15 +296,29 @@ input[type=range]{width:100%;accent-color:#d2a354}
 <div class="foot"><button class="bs" onclick="go(4)">חזרה</button><button class="bp" onclick="go(6)">לסיכום ←</button></div>
 </section>
 
+
 <section class="scr" id="s6">
-<span class="tag">תחנה 6 מתוך 6 • סיכום ופתרון התעלומה</span>
+<span class="tag">תחנה 6 מתוך 7 • סיכום ופתרון התעלומה</span>
 <h2>סיכום: פותרים את התעלומה</h2>
 <div class="card" style="margin-top:0"><h3>איזה הסבר מדויק ביותר?</h3><div class="opts" id="o5"></div><div class="fb" id="f5" aria-live="polite"></div></div>
 <div class="scene" style="margin-top:14px"><svg viewBox="0 0 720 320" id="sc5" role="img" aria-label="החשודה מופתעת, קורצת ובורחת"></svg></div>
 <div class="row"><button class="bs" onclick="ending()">🎬 הפעלה חוזרת</button><button class="bs" onclick="confetti()">🎉 חגיגה</button></div>
-<div class="end"><b>התעלומה נפתרה: לא מפלצת, אלא התקררות והתמצקות!</b>השעווה נשארה אותו חומר והמסה נשמרה. כשהיא מתקררת ומתמצקת, החלקיקים מתקרבים ומסתדרים, הנפח קטן ופני השעווה יורדים, ולכן נוצר שקע. הנפח קטן – המסה נשארת קבועה.</div>
+<div class="end"><b>התעלומה נפתרה: לא מפלצת, אלא התקררות והתמצקות!</b>השעווה נשארה אותו חומר והמסה נשמרה. כשהיא מתקררת ומתמצקת, החלקיקים מתקרבים ומסתדרים, הנפח קטן ופני השעווה יורדים, ולכן נוצר שקע. החלקיקים עצמם לא משנים גודל. הנפח קטן – המסה נשארת קבועה.</div>
 <div class="credit">עריכה: מילכה ברקו גרש</div>
-<div class="foot"><button class="bs" onclick="go(5)">חזרה</button><button class="bp" onclick="go(0)">חקירה מחדש</button></div>
+<div class="foot"><button class="bs" onclick="go(5)">חזרה</button><button class="bp" onclick="go(7)">ומה עם השקע? ←</button></div>
+</section>
+<section class="scr" id="s7" aria-labelledby="t7">
+<span class="tag">תחנה 7 מתוך 7 • ומה עם השקע?</span>
+<h2 id="t7">ומה עם השקע?</h2>
+<div class="scene"><svg id="sc7" viewBox="0 0 720 320" role="img" aria-label="מפלצת הנרות נכנסת אל השקע שבשעווה, מתיישבת בו ונחה"></svg></div>
+<div class="row"><button class="bs" onclick="seat()">🎬 הפעלה חוזרת</button></div>
+<div class="card">
+<p>כשהשעווה מתקררת, החלקיקים שלה מתקרבים ומסתדרים באריזה צפופה יותר, והנפח שלה קטן. החלקיקים עצמם לא משתנים בגודלם, ואף אחד מהם לא נעלם.</p>
+<p style="margin-top:10px">אז למה דווקא במרכז? כי הקירור הדרגתי. השעווה שליד הדפנות ובחלק העליון מתקררת קודם, והחלק המרכזי מתקרר אחר כך. כשהנפח קטן והקירור לא אחיד, פני השעווה במרכז יורדים ונוצר שקע.</p>
+<p class="note" style="margin-top:10px"><b>לסקרנים:</b> בדגם ציירנו את החלקיקים ככדורים, אבל במציאות הם שרשראות ארוכות שמסתדרות זו לצד זו כשהשעווה מתמצקת. ובנרות אמיתיים צורת השקע משתנה לפי הכלי, קצב הקירור והרכב השעווה.</p>
+</div>
+<div class="nar"><b class="l">מפלצת הנרות מוסרת</b>מי שמתעניין/ת בנושא השקע, באופן מדויק ומפורט יותר, מוזמן/ת להמשיך ללמוד ולחקור. ומבחינתי? אני בטוחה שהשקע נוצר כדי שיהיה לי מקום נוח לשבת. 😴</div>
+<div class="foot"><button class="bs" onclick="go(6)">חזרה</button><button class="bp" onclick="go(0)">חקירה מחדש</button></div>
 </section>
 </main>
 
@@ -194,9 +332,9 @@ function tone(f,d=.15,v=.12,delay=0,e=null){if(!snd)return;try{AC=AC||new(window
 function toggleSnd(){snd=!snd;$('#snd').textContent=snd?'🔊 צליל פעיל':'🔇 צליל כבוי';if(snd)tone(440)}
 const eerie=()=>{tone(155,.45,.15,0,115);tone(146,.45,.12,.2,108)};
 /* ---------- nav ---------- */
-['פתיחה','1. מה קרה?','2. החשודה','3. נוזל','4. מוצק','5. מאזניים','6. סיכום'].forEach((n,i)=>{const b=document.createElement('button');b.className='nb';b.textContent=n;b.onclick=()=>go(i);$('#nav').appendChild(b)});
+['פתיחה','1. מה קרה?','2. החשודה','3. נוזל','4. מוצק','5. מאזניים','6. סיכום','7. ומה עם השקע?'].forEach((n,i)=>{const b=document.createElement('button');b.className='nb';b.textContent=n;b.onclick=()=>go(i);$('#nav').appendChild(b)});
 function go(i){cur=i;if(i!==0){sq.forEach(clearTimeout);$('#xm').className=''}document.querySelectorAll('.scr').forEach((e,k)=>e.classList.toggle('on',k===i));[...$('#nav').children].forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});const nb=$('#nav').children[i];if(nb&&nb.scrollIntoView)nb.scrollIntoView({inline:'center',block:'nearest'});
- if(i===1){A1.reset();A1.play()}else A1.pause();if(i===2)eerie();if(i===5)balReset();if(i===6)ending();else tm5.forEach(clearTimeout);scrollTo({top:0})}
+ if(i===1){A1.reset();A1.play()}else A1.pause();if(i===2)eerie();if(i===5)balReset();if(i===6)ending();else tm5.forEach(clearTimeout);if(i===7)seat();else tm7.forEach(clearTimeout);scrollTo({top:0})}
 function choices(id,fid,list,cb){const box=$(id),fb=$(fid);list.forEach(o=>{const b=document.createElement('button');b.className='o';b.textContent=o[0];b.onclick=()=>{box.querySelectorAll('.o').forEach(x=>x.classList.remove('on'));b.classList.add('on');fb.textContent=o[1];fb.classList.add('on');tone(o[2]?660:480,.13);if(o[2]&&cb)cb()};box.appendChild(b)})}
 /* ---------- monster ---------- */
 function monster(mode,cls,tf){const s=mode==='sus';
@@ -237,17 +375,20 @@ function flash(){tone(880,.09,.12,0,1300);tone(340,.24,.12,.08,160);$('#flash').
 const evs=[['1. השקע נוצר במרכז הכלי אחרי התקררות, בלי סימני נשיכה או פירורים.','c'],['2. צל מסתורי נראה בלילה ליד הכלי השקוף.','m']],pick={};
 evs.forEach((e,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 10px;margin-top:8px;background:rgba(255,255,255,.04);border-radius:8px';d.innerHTML=`<span>${e[0]}</span><span class="row" style="margin:0"></span>`;[['קשור להתקררות','c'],['תומך במפלצת','m']].forEach(o=>{const b=document.createElement('button');b.className='bs';b.textContent=o[0];b.onclick=()=>{pick[i]=o[1];d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tone(560,.1);if(pick[0]&&pick[1]){const ok=pick[0]==='c'&&pick[1]==='m';$('#fe').textContent=ok?'בדיקה מדויקת! הצל הוא רק רמז, בעוד שהשקע מצביע על תהליך בחומר עצמו. נבדוק מה קורה לחלקיקים.':'כדאי לבדוק שוב: השקע אחרי ההתמצקות קשור לשינוי בחומר בזמן הקירור, והצל בלילה הוא רק רמז עקיף.';$('#fe').classList.add('on')}};d.lastChild.appendChild(b)});$('#ev').appendChild(d)});
 /* ---------- particle sim (stations 3, 4) ---------- */
-const R=8.5,D=17,BL=76,BR=244,BB=205,LID=BB-128,N=54,C=9,dpr=Math.min(devicePixelRatio||1,3);
-function lat(i){const c=i%C,r=Math.floor(i/C);return{x:160-(C-1)/2*D-D/4+c*D+(r%2?D/2:0),y:BB-R-1-r*D*.866}}
+const R=8.5,D=17,BL=79,BR=241,BB=205,LID=BB-110,N=54,C=9,dpr=Math.min(devicePixelRatio||1,3);
+const HC=[6,6,6,6,6,6,6,6,6],SITE=HC.map((h,c)=>Array.from({length:h},(_,r)=>({x:160-4*D-D/4+c*D+(r%2?D/2:0),y:BB-R-1-r*D*.866}))),SITES=SITE.flat();
+function lat(i){return SITES[i]}
 class Sim{constructor(){this.p=[];for(let i=0;i<N;i++){const c=i%C,r=Math.floor(i/C);this.p.push({x:BL+R+Math.random()*(BR-BL-2*R),y:BB-R-Math.random()*95,vx:0,vy:0,ph:Math.random()*6.28,t:lat(i)})}this.c=0;this.lv=0;this.tt=0;this.as=0;this.tr=[];for(let k=0;k<260;k++)this.step();this.tr=[];this.base=BB-LID;this.lv=this.level()}
  level(){const ys=this.p.map(a=>a.y).sort((a,b)=>a-b);return BB-(ys.slice(0,6).reduce((s,v)=>s+v,0)/6-R)}
- assign(){const ps=[...this.p].sort((a,b)=>b.y-a.y);for(let r=0;r<N/C;r++)ps.slice(r*C,(r+1)*C).sort((a,b)=>a.x-b.x).forEach((p,k)=>p.t=lat(r*C+k))}
+ assign(){const ps=[...this.p].sort((a,b)=>a.x-b.x);let k=0;HC.forEach((h,c)=>{ps.slice(k,k+h).sort((a,b)=>b.y-a.y).forEach((p,r)=>p.t=SITE[c][r]);k+=h})}
  step(){const c=this.c,s=sm(c),P=this.p;this.tt++;if(c>0&&!this.as){this.assign();this.as=1}if(c===0)this.as=0;
   for(const a of P){a.vy+=.035*(1-s);const k=1.0*(1-s)+.05;a.vx+=Math.sin(this.tt*.04+a.y*.07)*.06*(1-s);a.vx+=(Math.random()-.5)*k;a.vy+=(Math.random()-.5)*k;const ax=a.t.x+Math.sin(this.tt*.5+a.ph)*1.3*s,ay=a.t.y+Math.cos(this.tt*.43+a.ph*1.7)*1.3*s;a.vx+=(ax-a.x)*.16*s;a.vy+=(ay-a.y)*.16*s}
-  const md=D*L(1.16,.97,s);for(let it=0;it<10;it++)for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
-   if(d<md){const o=(md-d)*.5/d;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o}
-   else if(it===0&&d<md*1.6){const f=.012*(1-s)/d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}}
-  const damp=L(.95,.8,s);for(const a of P){a.vx*=damp;a.vy*=damp;a.x+=a.vx;a.y+=a.vy;if(a.x<BL+R){a.x=BL+R;a.vx=0}if(a.x>BR-R){a.x=BR-R;a.vx=0}if(a.y>BB-R){a.y=BB-R;a.vy=0}if(a.y<LID+R){a.y=LID+R;if(a.vy<0)a.vy=0}}
+  const md=D*L(1.0,.97,s),cl=a=>{if(a.x<BL+R){a.x=BL+R;a.vx=0}if(a.x>BR-R){a.x=BR-R;a.vx=0}if(a.y>BB-R){a.y=BB-R;a.vy=0}if(a.y<LID+R){a.y=LID+R;if(a.vy<0)a.vy=0}};
+  const relax=n=>{for(let it=0;it<n;it++){for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d<md){const o=(md-d)*.5/d;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o}}for(const a of P)cl(a)}};
+  relax(5);
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d>=md&&d<md*1.6){const f=.012*(1-s)/d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}}
+  const damp=L(.95,.8,s);for(const a of P){a.vx*=damp;a.vy*=damp;a.x+=a.vx;a.y+=a.vy}
+  relax(8);
   this.lv+=(this.level()-this.lv)*.04;const q=P[20];this.tr.push([q.x,q.y]);if(this.tr.length>90)this.tr.shift()}}
 let bonds=true;
 function surf(P){const out=[];for(let x=BL;x<=BR;x+=10){let m=BB;for(const a of P)if(Math.abs(a.x-x)<R*1.4&&a.y-R<m)m=a.y-R*.8;if(m<BB)out.push([x,m])}return out}
@@ -261,7 +402,7 @@ function draw(cv,sm_,tmp){const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr
 ['cv3','cv4'].forEach(id=>{const c=document.getElementById(id);c.width=320*dpr;c.height=230*dpr});
 const S3=new Sim(),S4=new Sim();S4.c=1;for(let k=0;k<900;k++)S4.step();let run3=true;
 function pause3(){run3=!run3;$('#b3').textContent=run3?'השהיית תנועה':'המשך תנועה'}
-choices('#o3','#f3',[['קרובים, מחליקים זה על גבי זה ומחליפים מקומות, בלי סריג קבוע','נכון! כך מתנהג נוזל: צפוף וזורם, בלי סידור קבוע.',1],['רחוקים מאוד ועפים לכל הכיוונים','זה תיאור של גז. בנוזל החלקיקים קרובים זה לזה ושוכנים בתחתית הכלי.']]);
+choices('#o3','#f3',[['קרובים זה לזה, לא מסודרים בסריג קבוע, ומחליקים זה על גבי זה ומחליפים מקומות','נכון! כך מתנהג נוזל: החלקיקים צפופים וזורמים, בלי סידור קבוע.',1],['מסודרים בשורות קבועות ורק רוטטים במקומם','זה מתאים דווקא למוצק. בנוזל החלקיקים לא נשארים במקום קבוע אלא מחליפים מקומות.'],['רחוקים מאוד זה מזה ועפים לכל הכיוונים','זה תיאור של גז. בנוזל החלקיקים קרובים זה לזה ושוכנים בתחתית הכלי.']]);
 let run4=true;function pause4(){run4=!run4;$('#b4').textContent=run4?'השהיית תנועה':'המשך תנועה'}
 function loop(){if(cur===3){if(run3)for(let k=0;k<2;k++)S3.step();draw($('#cv3'),S3,'נוזל: צפוף, לא מסודר, זורם')}
  else if(cur===4){if(run4)for(let k=0;k<2;k++)S4.step();draw($('#cv4'),S4,'מוצק: מסודר, קרוב יותר, רוטט במקום')}
@@ -270,7 +411,7 @@ requestAnimationFrame(loop);
 /* ---------- scale ---------- */
 choices('#o4','#f4',[['אחרי ההתמצקות המאזניים יראו פחות מסה','נבדוק במאזניים. הכלי אטום, אז האם יכל חומר לצאת ממנו?'],['אחרי ההתמצקות המאזניים יראו יותר מסה','נבדוק במאזניים. הכלי אטום, אז האם יכל חומר להיכנס אליו?'],['המאזניים יראו אותה מסה בשתי המדידות','ניבוי מצוין! הכלי אטום וכל החומר נשאר בו, ולכן המסה זהה. בואו נבדוק.',1]]);
 const potW=`<rect x="-36" y="26" width="72" height="56" rx="6" fill="rgba(186,230,253,.15)" stroke="rgba(186,230,253,.7)" stroke-width="2"/><g id="wl" style="transition:opacity .9s"><path d="M-32 78V38H32V78Z" fill="#eef2f7"/></g><g id="ws" style="opacity:0;transition:opacity .9s"><path d="M-32 78V47Q0 58 32 47V78Z" fill="#f8fafc"/></g><rect x="-40" y="14" width="80" height="14" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/><path d="M-30 14v14M-15 14v14M0 14v14M15 14v14M30 14v14" stroke="#475569" stroke-width="2"/>`;
-$('#sA').innerHTML=`<rect x="20" y="146" width="200" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="40" y="136" width="160" height="12" rx="4" fill="#94a3b8"/><rect x="72" y="153" width="96" height="26" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/><text id="Ad" x="120" y="172" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="bold"></text><g id="Av" transform="translate(120 54)" style="opacity:0;transition:opacity .4s"><g id="Aw" style="transition:transform .4s;transform:translateY(-30px)">${potW}</g></g>`;
+$('#sA').innerHTML=`<defs><linearGradient id="scalePanBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8f0f5"/><stop offset="100%" stop-color="#b9cbd8"/></linearGradient></defs><rect x="64" y="42" width="112" height="96" rx="13" fill="url(#scalePanBg)" stroke="#8fa8b8" stroke-width="2"/><path d="M76 50h88" stroke="#ffffff" stroke-width="2" opacity=".7"/><rect x="20" y="146" width="200" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="40" y="136" width="160" height="12" rx="4" fill="#94a3b8"/><rect x="72" y="153" width="96" height="26" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/><text id="Ad" x="120" y="172" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="bold"></text><g id="Av" transform="translate(120 54)" style="opacity:0;transition:opacity .4s"><g id="Aw" style="transition:transform .4s;transform:translateY(-30px)">${potW}</g></g>`;
 let wT=null,wSt=0;
 function count(done){clearInterval(wT);let n=0;wT=setInterval(()=>{n++;if(n>=26){clearInterval(wT);$('#Ad').textContent='120.0 g';tone(1318,.15,.14);if(done)done();return}$('#Ad').textContent=Math.max(0,120*(1-Math.exp(-n/6))+(n<20?(Math.random()-.5)*6:0)).toFixed(1)+' g'},60)}
 function balReset(){clearInterval(wT);wSt=0;$('#Av').style.opacity=0;$('#Aw').style.transform='translateY(-30px)';$('#Ad').textContent='';$('#wl').style.opacity=1;$('#ws').style.opacity=0;$('#m1').disabled=false;$('#m2').disabled=true;$('#wt').textContent='לחצו על "מדידה 1" כדי להניח את הכלי האטום על המאזניים.'}
@@ -285,6 +426,22 @@ function ending(){tm5.forEach(clearTimeout);tm5=[];const g=$('#m5'),q=s=>g.query
  tm5.push(setTimeout(()=>{q('.eo').style.display='none';q('.ew').style.display='';q('.m1').style.display='none';q('.m2').style.display='';tone(587,.1,.16,0,880);tone(1174,.18,.16,.08)},1950));
  tm5.push(setTimeout(()=>{[520,620,740,880,1050].forEach((f,i)=>tone(f,.08,.12,i*.06));g.style.transition='transform .85s cubic-bezier(.55,0,1,.45)';g.style.transform='translate(900px,185px) scale(1.1)'},3100))}
 choices('#o5','#f5',[['המפלצת אכלה חלק מהשעווה ולכן המסה קטנה','המאזניים הראו שהמסה נשארה זהה, כלומר לא נאכל ולא נעלם דבר.'],['השעווה התקררה והתמצקה, החלקיקים התקרבו והסתדרו, הנפח קטן ונוצר שקע, והמסה נשארה קבועה','מסקנה מדעית מדויקת! כל החלקיקים נשארו, אבל הם תופסים פחות מקום.',1]],confetti);
+
+
+/* ---------- station 7: and what about the dent? ---------- */
+$('#sc7').innerHTML=`<ellipse cx="280" cy="292" rx="190" ry="14" fill="rgba(8,11,22,.45)"/><rect x="150" y="150" width="260" height="135" rx="12" fill="rgba(186,230,253,.12)" stroke="rgba(186,230,253,.7)" stroke-width="2.4"/><path d="M155 280V172H215Q280 228 345 172H405V280Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><g id="m7"></g><g id="zz7" style="display:none"><text class="zz" x="318" y="120" font-size="34" fill="#e6cf94" font-weight="bold">Z</text><text class="zz" x="344" y="92" font-size="28" fill="#e6cf94" font-weight="bold" style="animation-delay:.8s">z</text><text class="zz" x="366" y="68" font-size="22" fill="#e6cf94" font-weight="bold" style="animation-delay:1.6s">z</text></g>`;
+$('#m7').innerHTML=monster('inno','','translate(0,0)');
+let tm7=[];
+function seat(){tm7.forEach(clearTimeout);tm7=[];const g=$('#m7'),q=s=>g.querySelector(s);
+ g.style.transition='none';g.style.transform='translate(660px,190px) scale(.85)';g.firstChild.firstChild.setAttribute('class','');
+ q('.eye').style.display='';q('.ew').style.display='none';q('.m1').style.display='';q('.m2').style.display='none';const dr=q('path[d^="M52"]');if(dr)dr.style.display='';
+ const old=q('.sl7');if(old)old.remove();$('#zz7').style.display='none';
+ tm7.push(setTimeout(()=>{g.style.transition='transform 2s ease-in-out';g.style.transform='translate(360px,168px) scale(.85)'},300));
+ tm7.push(setTimeout(()=>{g.style.transition='transform .7s cubic-bezier(.3,1.4,.5,1)';g.style.transform='translate(280px,156px) scale(.78)';tone(392,.12,.12);tone(330,.18,.12,.1)},2500));
+ tm7.push(setTimeout(()=>{q('.eye').style.display='none';q('.m1').style.display='none';q('.m2').style.display='';if(dr)dr.style.display='none';
+  q('.ew').insertAdjacentHTML('afterend','<g class="sl7"><path d="M-30-42Q-20-35-10-42M10-42Q20-35 30-42" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round"/></g>');
+  g.firstChild.firstChild.setAttribute('class','breathe');$('#zz7').style.display='';tone(262,.35,.08,0,220)},3400))}
+
 /* ---------- confetti ---------- */
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d'),dp=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*dp;c.height=H*dp;c.style.display='block';x.setTransform(dp,0,0,dp,0,0);
  const col=['#f8fafc','#e6cf94','#c4b5fd','#93c5fd','#86efac','#fda4af'],P=Array.from({length:150},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,w:6+Math.random()*7,h:9+Math.random()*8,vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:col[Math.random()*col.length|0]}));
